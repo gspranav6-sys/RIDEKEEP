@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- BRAND: "RideKeep" and https://www.example.com/ are placeholders. Replace them with your own brand name and domain before publishing. -->
+<title>RideKeep: Motorcycle &amp; Car Maintenance Tracker | Service Log</title>
+<meta name="description" content="Search your motorcycle, scooter or car and RideKeep sets up its maintenance schedule automatically: oil, chain lube, brake fluid, washing and more, with a day countdown for every job.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.example.com/">
+<meta name="theme-color" content="#07090D">
+<link rel="manifest" href="manifest.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RideKeep">
+<meta property="og:title" content="RideKeep: Motorcycle &amp; Car Maintenance Tracker">
+<meta property="og:description" content="Pick your vehicle. Get its service schedule instantly. Never miss an oil change, chain lube or brake service again.">
+<meta property="og:url" content="https://www.example.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RideKeep: Motorcycle &amp; Car Maintenance Tracker">
+<meta name="twitter:description" content="Search your vehicle and get a ready-made maintenance schedule with a day countdown.">
+
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "RideKeep",
+      "url": "https://www.example.com/",
+      "description": "A free maintenance tracker for motorcycles, scooters and cars. Search your vehicle to get a ready-made schedule for oil, chain lubrication, brake fluid, coolant, washing and services, with the days left until each job is due.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does RideKeep set up my vehicle's schedule?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Search for your motorcycle, scooter or car in Setup. RideKeep applies a typical maintenance schedule for that type of vehicle, such as a liquid-cooled sport bike or a diesel car. You can edit any interval to match your owner's manual." }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I service my motorcycle?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most bikes need a general service every 6 months or every 5,000 to 10,000 km, whichever comes first. Your owner's manual has the exact interval for your model." }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I lubricate my motorcycle chain?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A common rule is every 500 km, and after riding in the rain. For regular riders that is roughly every 10 days." }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I change engine oil?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Typically every 3 to 6 months or 3,000 to 10,000 km depending on the vehicle and oil type. Follow your manual if it says otherwise." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does RideKeep store my data online?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Your checklist is saved in your own browser on your own device. Nothing is uploaded to a server." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#07090D; --bg-2:#0B0F16; --card:#101722; --card-2:#151E2C; --line:rgba(255,255,255,.08);
+    --text:#EEF2F7; --muted:#93A1B5; --gold:#D6B25E; --gold-2:#F0D58C;
+    --ok:#3DDC97; --soon:#F5B942; --due:#FF5C3A;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55;
+    background-image:radial-gradient(900px 420px at 80% -80px,rgba(214,178,94,.10),transparent 60%),radial-gradient(700px 380px at -10% 0,rgba(61,120,220,.08),transparent 60%);
+    background-repeat:no-repeat}
+  h1,h2,h3,.display{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:.015em}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .gold{background:linear-gradient(120deg,var(--gold-2),var(--gold) 60%,#B88A2E);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* Top bar */
+  .top{background:rgba(7,9,13,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+  .top-inner{max-width:880px;margin:0 auto;padding:12px 18px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand svg{width:32px;height:32px;flex-shrink:0}
+  .brand span{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:27px;letter-spacing:.06em;text-transform:uppercase}
+  .brand span i{font-style:normal;color:var(--gold)}
+  .tabs{display:flex;gap:2px;margin-top:4px;overflow-x:auto}
+  .tabs button{flex:1;background:none;border:0;color:var(--muted);font:600 14px "Manrope",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:13px 10px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+  .tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--gold)}
+
+  main{max-width:880px;margin:0 auto;padding:20px 18px 8px}
+  .page{display:none}.page.active{display:block}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#141C2A 0%,#0C121B 60%,#0A0E15 100%);border:1px solid var(--line);border-radius:26px;padding:28px 22px 22px;display:grid;gap:10px;grid-template-columns:1fr;margin-bottom:28px}
+  .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+  .eyebrow{font:700 11px "Manrope",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+  .hero h1{font-size:clamp(34px,8.5vw,56px);line-height:.98;margin:0;font-weight:700;text-transform:uppercase}
+  .hero p.sub{margin:14px 0 0;color:#B3C0D2;max-width:46ch}
+  .vehchip{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 14px;border:1px solid rgba(214,178,94,.4);border-radius:999px;background:rgba(214,178,94,.08);font-weight:600;font-size:14px;color:var(--gold-2);cursor:pointer}
+  .vehchip svg{width:14px;height:14px}
+  .attention{margin:14px 0 0;font-weight:600;font-size:14px}
+  .attention.bad{color:#FFB4A3}
+  .attention.good{color:#8FE9BF}
+  .gauge{width:min(100%,300px);justify-self:center;margin-top:6px}
+  .gauge .track{stroke:#1B2434}
+  .gauge .ticks{stroke:#5F7391;opacity:.5}
+  .gauge .val{transition:stroke-dashoffset .7s ease,stroke .3s}
+  .gauge text{fill:#fff;text-anchor:middle}
+  .gauge .pct{font:700 44px "Barlow Condensed",sans-serif}
+  .gauge .lbl{font:600 11px "Manrope",sans-serif;fill:#93A1B5;letter-spacing:.12em;text-transform:uppercase}
+  .install{display:none;margin-top:14px}
+  @media (min-width:640px){
+    .hero{grid-template-columns:1.25fr 1fr;align-items:center;padding:38px 36px}
+    .gauge{margin-top:0}
+  }
+
+  /* Checklist */
+  h2.sec{font-size:28px;margin:0 0 12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  .list{list-style:none;margin:0 0 26px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 10px;border-left:4px solid var(--ok);border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row.soon{border-left-color:var(--soon)}
+  .row.due{border-left-color:var(--due)}
+  .check{position:relative;width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;cursor:pointer}
+  .check input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .check span{width:26px;height:26px;border:2px solid #3A475C;border-radius:8px;background:transparent;display:block;position:relative;transition:background .15s,border-color .15s}
+  .check input:checked + span{background:var(--ok);border-color:var(--ok)}
+  .check input:checked + span::after{content:"";position:absolute;left:7px;top:2px;width:7px;height:13px;border:solid #06130C;border-width:0 3px 3px 0;transform:rotate(45deg)}
+  .check input:focus-visible + span{outline:2px solid var(--gold);outline-offset:2px}
+  .info{flex:1;min-width:0}
+  .name{font-weight:700;font-size:16px;line-height:1.25}
+  .meta{font-size:13px;color:var(--muted);margin-top:2px}
+  .count{text-align:right;min-width:80px}
+  .count b{display:block;font:700 32px/1 "Barlow Condensed",sans-serif;color:var(--text)}
+  .count small{font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .row.due .count b{color:var(--due)}
+  .row.soon .count b{color:var(--soon)}
+  .row.done .count b{color:var(--ok)}
+  .empty{padding:20px;color:var(--muted)}
+
+  /* Stats */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+  .figures{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:16px;overflow:hidden}
+  .figures div{padding:18px 8px;text-align:center;border-right:1px solid var(--line)}
+  .figures div:last-child{border-right:0}
+  .figures b{display:block;font:700 36px/1 "Barlow Condensed",sans-serif;color:var(--gold-2)}
+  .figures span{font-size:11px;color:var(--muted);display:block;margin-top:6px;letter-spacing:.08em;text-transform:uppercase}
+  @media (max-width:480px){.figures{grid-template-columns:1fr 1fr}.figures div:nth-child(2){border-right:0}.figures div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:11px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:700;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  tr:last-child td{border-bottom:0}
+
+  /* Setup */
+  label.f{display:block;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  input[type=text],input[type=number],input[type=search]{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--text);font:500 16px "Manrope",sans-serif;-webkit-appearance:none;appearance:none}
+  input::placeholder{color:#5F6E83}
+  input[type=text]:focus,input[type=number]:focus,input[type=search]:focus{border-color:var(--gold);outline:none}
+  .irow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .irow:last-child{border-bottom:0}
+  .irow .n{flex:1;font-weight:600}
+  .irow input[type=number]{width:84px;padding:9px 10px}
+  .irow .u{color:var(--muted);font-size:14px}
+  .btn{border:0;border-radius:12px;padding:13px 20px;font:700 14px "Manrope",sans-serif;letter-spacing:.04em;cursor:pointer;background:linear-gradient(120deg,var(--gold-2),var(--gold));color:#1A1405}
+  .btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn.x{background:none;color:var(--due);padding:8px 10px;font-size:20px;border:0}
+  .addrow{display:flex;gap:10px}
+  .addrow .days{width:110px;flex-shrink:0}
+  h3.sub{font-size:22px;margin:26px 0 10px;text-transform:uppercase;letter-spacing:.05em}
+  .vres{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+  .vres button{width:100%;text-align:left;background:var(--card-2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;font:600 15px "Manrope",sans-serif;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+  .vres button small{font-weight:500;color:var(--muted);font-size:12px}
+  .vres button:hover,.vres button:focus-visible{border-color:var(--gold)}
+  .vres .none{color:var(--muted);font-size:14px;padding:4px 2px}
+  .vsel{margin-top:14px;padding:14px;border-radius:12px;background:rgba(214,178,94,.07);border:1px solid rgba(214,178,94,.35);font-size:14px;color:#D9C48E}
+  .vsel b{color:var(--gold-2);font-size:16px;display:block;margin-bottom:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--card-2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 14px;font:600 13px "Manrope",sans-serif;cursor:pointer}
+  .chip[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-2);background:rgba(214,178,94,.1)}
+  .hint{color:var(--muted);font-size:13px;margin:8px 0 0}
+
+  /* Article (SEO content) */
+  .article{max-width:880px;margin:20px auto 0;padding:8px 18px 48px}
+  .article h2{font-size:36px;line-height:1.05;margin:44px 0 12px;text-transform:uppercase}
+  .article h3{font-size:22px;margin:22px 0 6px}
+  .article p{max-width:68ch;margin:0 0 14px;color:#C2CDDB}
+  .article .tbl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:14px 0 20px;overflow-x:auto}
+  .steps{padding-left:20px;max-width:68ch;color:#C2CDDB}
+  .steps li{margin-bottom:8px}
+  .features{display:grid;gap:12px;grid-template-columns:1fr;margin-top:16px}
+  @media (min-width:640px){.features{grid-template-columns:1fr 1fr}}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .feature h3{margin:0 0 6px;font-size:22px;color:var(--gold-2);text-transform:uppercase;letter-spacing:.04em}
+  .feature p{margin:0;font-size:15px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-bottom:8px}
+  summary{font-weight:700;cursor:pointer}
+  details p{margin:10px 0 0}
+  .popular{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+  footer{border-top:1px solid var(--line);background:#05070A;color:var(--muted);padding:34px 18px calc(40px + env(safe-area-inset-bottom));font-size:14px}
+  footer .in{max-width:880px;margin:0 auto}
+  footer b{color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:22px;letter-spacing:.08em;text-transform:uppercase}
+  footer p{max-width:70ch}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="./" aria-label="RideKeep home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D58C"/><stop offset="1" stop-color="#B88A2E"/></linearGradient></defs><circle cx="16" cy="16" r="11" fill="none" stroke="url(#lg)" stroke-width="3"/><circle cx="16" cy="5" r="3.2" fill="#fff"/></svg>
+      <span>Ride<i>Keep</i></span>
+    </a>
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-home" aria-selected="true" aria-controls="home" onclick="show('home')">Home</button>
+      <button role="tab" id="tab-stats" aria-selected="false" aria-controls="stats" onclick="show('stats')">Statistics</button>
+      <button role="tab" id="tab-setup" aria-selected="false" aria-controls="setup" onclick="show('setup')">Setup</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="page active" role="tabpanel" aria-labelledby="tab-home">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Motorcycle &amp; car maintenance tracker</p>
+        <h1>Precision care for <span class="gold">every machine</span> you own.</h1>
+        <p class="sub">Pick your vehicle and RideKeep builds its service schedule. Tick each job when you do it and watch the countdown to the next one.</p>
+        <button class="vehchip" id="vehChip" type="button" onclick="show('setup')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span id="vehLabel">Choose your vehicle</span>
+        </button>
+        <p class="attention" id="attention"></p>
+        <button class="btn install" id="installBtn" type="button">Install the app</button>
+      </div>
+      <svg class="gauge" viewBox="0 0 200 120" role="img" aria-label="Vehicle health gauge" id="gaugeSvg">
+        <path class="track" d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke-width="14" stroke-linecap="round"/>
+        <path class="ticks" d="M34 100 A66 66 0 0 1 166 100" fill="none" stroke-width="6" stroke-dasharray="1.6 9.4"/>
+        <path class="val" id="gaugeVal" d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#3DDC97" stroke-width="14" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3"/>
+        <text class="pct" id="gaugePct" x="100" y="92">0%</text>
+        <text class="lbl" id="gaugeLbl" x="100" y="112">on schedule</text>
+      </svg>
+    </div>
+
+    <h2 class="sec">Maintenance checklist</h2>
+    <ul class="list" id="taskList"></ul>
+  </section>
+
+  <!-- STATISTICS -->
+  <section id="stats" class="page" role="tabpanel" aria-labelledby="tab-stats">
+    <h2 class="sec">Your numbers</h2>
+    <div class="figures">
+      <div><b id="sTotal">0</b><span>Jobs logged</span></div>
+      <div><b id="sMonth">0</b><span>This month</span></div>
+      <div><b id="sDue">0</b><span>Due now</span></div>
+      <div><b id="sTasks">0</b><span>Items tracked</span></div>
+    </div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Item</th><th>Times done</th><th>Last done</th></tr></thead>
+        <tbody id="statTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section id="setup" class="page" role="tabpanel" aria-labelledby="tab-setup">
+    <h2 class="sec">Setup</h2>
+
+    <div class="panel">
+      <label class="f">Vehicle category</label>
+      <div class="chips" id="segChips" style="margin-bottom:16px">
+        <button type="button" class="chip" data-s="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-s="moto" aria-pressed="false">Motorcycles</button>
+        <button type="button" class="chip" data-s="scooter" aria-pressed="false">Scooters</button>
+        <button type="button" class="chip" data-s="car" aria-pressed="false">Cars</button>
+        <button type="button" class="chip" data-s="electric" aria-pressed="false">Electric</button>
+      </div>
+      <label class="f" for="vq">Search your vehicle model</label>
+      <input type="search" id="vq" placeholder="e.g. Classic 350, Swift, MT-07, Model 3" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <ul class="vres" id="vres" aria-live="polite"></ul>
+      <div class="vsel" id="vsel" hidden></div>
+      <p class="hint">Can't find yours? Choose the closest type:</p>
+      <div class="chips" id="typeChips" style="margin-top:8px"></div>
+    </div>
+
+    <div class="panel">
+      <label class="f">How much do you ride?</label>
+      <div class="chips" id="usageChips">
+        <button type="button" class="chip" data-u="light" aria-pressed="false">Light (weekends)</button>
+        <button type="button" class="chip" data-u="normal" aria-pressed="true">Normal (daily commute)</button>
+        <button type="button" class="chip" data-u="heavy" aria-pressed="false">Heavy (long distance)</button>
+      </div>
+      <p class="hint">Heavier use shortens every interval. Changing this or the vehicle resets the standard intervals. Items you add yourself are kept.</p>
+    </div>
+
+    <div class="panel">
+      <label class="f" for="bikeName">Nickname (optional)</label>
+      <input type="text" id="bikeName" placeholder="e.g. My daily rider" autocomplete="off">
+    </div>
+
+    <h3 class="sub">Repeat each job every</h3>
+    <div class="panel" id="intervalList"></div>
+
+    <h3 class="sub">Add your own item</h3>
+    <div class="panel">
+      <label class="f" for="newName">Item name</label>
+      <input type="text" id="newName" placeholder="e.g. Headlight bulb" autocomplete="off" style="margin-bottom:10px">
+      <div class="addrow">
+        <input type="number" id="newDays" class="days" placeholder="Days" min="1" aria-label="Repeat every (days)">
+        <button class="btn" onclick="addTask()">Add item</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <button class="btn alt" onclick="resetAll()">Erase all data</button>
+    </div>
+  </section>
+</main>
+
+<!-- Crawlable content for search engines and first-time visitors -->
+<article class="article">
+  <h2>Built for <span class="gold">riders and drivers</span></h2>
+  <div class="features">
+    <div class="feature"><h3>Vehicle-aware schedules</h3><p>Search your motorcycle, scooter or car and get a schedule matched to its type: air-cooled, liquid-cooled, petrol, diesel or electric.</p></div>
+    <div class="feature"><h3>Day countdown</h3><p>Every job shows the days left until it is due, and turns amber and red as it gets close or overdue.</p></div>
+    <div class="feature"><h3>Private by design</h3><p>Your data lives in your browser on your device. No account, no sign-up, nothing uploaded.</p></div>
+    <div class="feature"><h3>Fully adjustable</h3><p>Change any interval to match your owner's manual, or add your own items such as spark plugs or bulbs.</p></div>
+  </div>
+
+  <h2>Maintenance schedule: <span class="gold">what to do and how often</span></h2>
+  <p>Regular upkeep keeps a vehicle safe, reliable and cheaper to run. The intervals below are typical starting points for a motorcycle. RideKeep adjusts them for scooters, cars and electric vehicles when you pick yours in Setup. Always check your owner's manual for the exact figures for your model.</p>
+
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Job</th><th>Typical interval</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Washing</td><td>Every 14 days</td><td>Removes dirt, salt and grime that cause rust and wear.</td></tr>
+        <tr><td>Chain lubrication</td><td>Every 10 days, and after rain</td><td>Reduces chain and sprocket wear and keeps the drive smooth.</td></tr>
+        <tr><td>Tyre pressure check</td><td>Every 14 days</td><td>Correct pressure improves grip, handling and tyre life.</td></tr>
+        <tr><td>Engine oil change</td><td>Every 90 to 180 days</td><td>Fresh oil protects the engine and keeps it running cleanly.</td></tr>
+        <tr><td>Air filter</td><td>Every 120 to 365 days</td><td>A clean filter helps fuel economy and throttle response.</td></tr>
+        <tr><td>Brake pad inspection</td><td>Every 90 to 180 days</td><td>Worn pads reduce stopping power.</td></tr>
+        <tr><td>Coolant (liquid-cooled)</td><td>Every 730 days</td><td>Prevents overheating and corrosion inside the engine.</td></tr>
+        <tr><td>Battery check</td><td>Every 180 days</td><td>Catches weak starts before you get stranded.</td></tr>
+        <tr><td>General service</td><td>Every 180 days</td><td>A full inspection catches small problems early.</td></tr>
+        <tr><td>Brake fluid</td><td>Every 730 days</td><td>Old fluid absorbs moisture and weakens braking.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How RideKeep <span class="gold">works</span></h2>
+  <ol class="steps">
+    <li>Open the Setup tab and search for your motorcycle, scooter or car.</li>
+    <li>RideKeep fills in a typical schedule for that vehicle. Edit any interval to match your manual.</li>
+    <li>When you finish a job, tick its box on the Home tab. Today's date is saved.</li>
+    <li>RideKeep shows the days left until each job is due and flags anything overdue in red.</li>
+  </ol>
+
+  <h2>Popular <span class="gold">vehicles</span></h2>
+  <p>Tap a vehicle to set up its schedule instantly.</p>
+  <div class="popular" id="popular"></div>
+
+  <h2>Frequently asked <span class="gold">questions</span></h2>
+  <details><summary>How does RideKeep set up my vehicle's schedule?</summary><p>Search for your vehicle in Setup. RideKeep applies a typical maintenance schedule for that type of vehicle, such as a liquid-cooled sport bike or a diesel car. You can edit any interval to match your owner's manual.</p></details>
+  <details><summary>How often should I service my motorcycle?</summary><p>Most bikes need a general service every 6 months or every 5,000 to 10,000 km, whichever comes first. Your owner's manual has the exact interval for your model.</p></details>
+  <details><summary>How often should I lubricate my motorcycle chain?</summary><p>A common rule is every 500 km, and after riding in the rain. For regular riders that is roughly every 10 days.</p></details>
+  <details><summary>How often should I change engine oil?</summary><p>Typically every 3 to 6 months or 3,000 to 10,000 km depending on the vehicle and oil type. Follow your manual if it says otherwise.</p></details>
+  <details><summary>Does RideKeep store my data online?</summary><p>No. Your checklist is saved in your own browser on your own device. Nothing is uploaded to a server.</p></details>
+</article>
+
+<footer>
+  <div class="in">
+    <b>RideKeep</b>
+    <p>A free maintenance tracker for motorcycles, scooters and cars. Your data stays on your device and is never uploaded.</p>
+    <p>Schedules are general guidance based on vehicle type. Always follow your manufacturer's owner's manual where it differs. Vehicle and brand names are trademarks of their owners and are used only to identify vehicles.</p>
+  </div>
+</footer>
+
+<script src="vehicles.js"></script>
+<script>
+var KEY = 'ridekeepData_v2';
+
+var NAMES = {
+  wash:'Washing', chain:'Chain lubrication', tyre:'Tyre pressure check', oil:'Engine oil change',
+  oilfilter:'Oil filter', air:'Air filter', cabin:'Cabin air filter', cables:'Clutch and brake cable lube',
+  brakepad:'Brake pad inspection', brakefluid:'Brake fluid', coolant:'Coolant', spark:'Spark plug',
+  fuelfilter:'Fuel filter', battery:'Battery check', service:'General service', gear:'Gear oil',
+  belt:'Drive belt and variator check', drive:'Drive belt or shaft inspection', rotation:'Tyre rotation and alignment', bmon:'Battery health check'
+};
+
+/* Typical schedules by vehicle type: id:days */
+var P = {
+  b125:{label:'Commuter motorcycle', t:'wash:14,chain:10,tyre:14,oil:90,air:120,cables:90,brakepad:120,spark:365,battery:180,service:180'},
+  b150:{label:'Sport motorcycle (air or oil cooled)', t:'wash:14,chain:10,tyre:14,oil:90,oilfilter:180,air:120,brakepad:90,brakefluid:730,spark:365,battery:180,service:180'},
+  bBig:{label:'Liquid-cooled performance or touring motorcycle', t:'wash:14,chain:7,tyre:7,oil:120,oilfilter:120,air:180,brakepad:90,brakefluid:730,coolant:730,spark:365,battery:180,service:180'},
+  bRE:{label:'Cruiser or heritage motorcycle', t:'wash:14,chain:10,tyre:14,oil:120,oilfilter:240,air:180,cables:90,brakepad:90,brakefluid:730,spark:365,battery:180,service:180'},
+  sc:{label:'Scooter', t:'wash:14,tyre:14,oil:90,gear:365,air:120,belt:365,brakepad:120,spark:365,battery:180,service:180'},
+  evs:{label:'Electric scooter or motorcycle', t:'wash:14,tyre:14,brakepad:120,brakefluid:730,bmon:90,service:180'},
+  carP:{label:'Petrol car', t:'wash:14,tyre:14,oil:180,air:365,cabin:365,spark:730,brakepad:180,brakefluid:730,coolant:730,rotation:180,battery:180,service:180'},
+  carD:{label:'Diesel car', t:'wash:14,tyre:14,oil:180,air:365,cabin:365,fuelfilter:365,brakepad:180,brakefluid:730,coolant:730,rotation:180,battery:180,service:180'},
+  ev:{label:'Electric car', t:'wash:14,tyre:14,rotation:180,brakepad:365,brakefluid:730,coolant:730,cabin:365,bmon:180,service:365'}
+};
+var TYPE_ORDER = ['b125','b150','bBig','bRE','sc','evs','carP','carD','ev'];
+var FACT = {light:1.3, normal:1, heavy:0.75};
+
+var SEGS = {all:'All', moto:'Motorcycles', scooter:'Scooters', car:'Cars', electric:'Electric'};
+function segOf(cat){
+  if(cat==='sc') return 'scooter';
+  if(cat==='carP' || cat==='carD') return 'car';
+  if(cat==='evs' || cat==='ev') return 'electric';
+  return 'moto';
+}
+
+var VEH = [];
+var SEEN = {};
+GROUPS.concat(MORE).forEach(function(g){
+  g[2].split(',').forEach(function(m){
+    var n = g[0] + ' ' + m.trim();
+    if(SEEN[n]) return;
+    SEEN[n] = 1;
+    VEH.push({name:n, cat:g[1], s:n.toLowerCase().replace(/[-–]/g,' ')});
+  });
+});
+
+var POPULAR = ['Royal Enfield Classic 350','Royal Enfield Hunter 350','Hero Splendor Plus','Honda Activa 6G','Bajaj Pulsar NS200','TVS Apache RTR 160 4V','Yamaha MT-15','KTM 390 Duke','Yamaha MT-07','Kawasaki Ninja 400','Maruti Suzuki Swift','Hyundai Creta','Tata Nexon','Mahindra Thar (Diesel)','Toyota Fortuner','Honda City','Tesla Model 3'];
+
+var state;
+
+function buildTasks(cat, usage, old, vname){
+  var f = FACT[usage] || 1;
+  var noChain = vname && NOCHAIN.indexOf(vname) >= 0;
+  var spec = P[cat].t.split(',');
+  var ov = vname && OVR[vname];
+  if(ov){
+    ov.split(',').forEach(function(o){
+      var a = o.split(':'), hit = false;
+      spec = spec.map(function(s){ if(s.split(':')[0] === a[0]){ hit = true; return o; } return s; });
+      if(!hit) spec.push(o);
+    });
+  }
+  var out = spec.map(function(p){
+    var a = p.split(':');
+    var id = a[0];
+    if(id === 'chain' && noChain){ id = 'drive'; a[1] = 180; }
+    return {id:id, name:NAMES[id], days:Math.max(1, Math.round(a[1]*f))};
+  });
+  (old || []).forEach(function(t){ if(t.custom) out.push(t); });
+  return out;
+}
+
+function load(){
+  try { state = JSON.parse(localStorage.getItem(KEY)); } catch(e){ state = null; }
+  if(!state || !state.tasks || !P[state.cat]){
+    state = {bike:'', vehicle:null, cat:'b150', usage:'normal', tasks:null, history:{}};
+    state.tasks = buildTasks(state.cat, state.usage, []);
+  }
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+function today(){
+  var d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function toDate(s){ var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
+function daysBetween(a,b){ return Math.round((toDate(b)-toDate(a))/86400000); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmt(s){ return toDate(s).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}); }
+function plural(n,w){ return n+' '+w+(n===1?'':'s'); }
+
+function hist(id){ return (state.history[id]||[]).slice().sort(); }
+function lastDone(id){ var h=hist(id); return h.length ? h[h.length-1] : null; }
+function daysLeft(t){
+  var l = lastDone(t.id);
+  if(!l) return null;
+  return t.days - daysBetween(l, today());
+}
+
+function toggle(id, checked){
+  var h = state.history[id] || [];
+  var t = today();
+  if(checked){ if(h.indexOf(t) < 0) h.push(t); }
+  else { h = h.filter(function(x){ return x !== t; }); }
+  state.history[id] = h;
+  save(); render();
+}
+
+function renderHome(){
+  var dueNames = [];
+  var rows = state.tasks.map(function(t){
+    var dl = daysLeft(t), l = lastDone(t.id), cls='', big='', small='', meta='';
+    var doneToday = (l === today());
+    meta = 'Every '+plural(t.days,'day')+(l ? '. Last done '+fmt(l)+'.' : '.');
+    if(dl === null){ cls='due'; big='–'; small='not logged yet'; dueNames.push(t.name); }
+    else if(dl < 0){ cls='due'; big=-dl; small=(dl===-1?'day overdue':'days overdue'); dueNames.push(t.name); }
+    else if(dl === 0){ cls='due'; big='0'; small='due today'; dueNames.push(t.name); }
+    else if(dl <= 3){ cls='soon'; big=dl; small=(dl===1?'day left':'days left'); }
+    else { big=dl; small='days left'; }
+    if(doneToday){ cls='done'; small='days until next'; }
+    return '<li class="row '+cls+'">' +
+      '<label class="check"><input type="checkbox" '+(doneToday?'checked':'')+' aria-label="Mark '+esc(t.name)+' as done today" onchange="toggle(\''+t.id+'\', this.checked)"><span></span></label>' +
+      '<div class="info"><div class="name">'+esc(t.name)+'</div><div class="meta">'+esc(meta)+'</div></div>' +
+      '<div class="count"><b>'+big+'</b><small>'+small+'</small></div></li>';
+  });
+  document.getElementById('taskList').innerHTML = rows.join('') || '<li class="empty">No items yet. Add some on the Setup tab.</li>';
+
+  var total = state.tasks.length;
+  var onTime = total - dueNames.length;
+  var pct = total ? Math.round(onTime/total*100) : 0;
+  var color = pct >= 80 ? '#3DDC97' : (pct >= 50 ? '#F5B942' : '#FF5C3A');
+  var val = document.getElementById('gaugeVal');
+  val.setAttribute('stroke-dashoffset', (251.3*(1-pct/100)).toFixed(1));
+  val.setAttribute('stroke', color);
+  document.getElementById('gaugePct').textContent = pct+'%';
+  document.getElementById('gaugeSvg').setAttribute('aria-label','Vehicle health: '+onTime+' of '+total+' items on schedule');
+
+  var att = document.getElementById('attention');
+  if(!total){ att.className='attention'; att.textContent=''; }
+  else if(dueNames.length){ att.className='attention bad'; att.textContent='Needs attention: '+dueNames.join(', ')+'.'; }
+  else { att.className='attention good'; att.textContent='Everything is on schedule.'; }
+
+  var lbl = state.bike ? state.bike : (state.vehicle ? state.vehicle : 'Choose your vehicle');
+  document.getElementById('vehLabel').textContent = lbl;
+  return dueNames.length;
+}
+
+function renderStats(dueCount){
+  var total=0, month=0, mp = today().slice(0,7);
+  state.tasks.forEach(function(t){
+    var h = hist(t.id); total += h.length;
+    h.forEach(function(d){ if(d.indexOf(mp)===0) month++; });
+  });
+  document.getElementById('sTotal').textContent = total;
+  document.getElementById('sDue').textContent = dueCount;
+  document.getElementById('sMonth').textContent = month;
+  document.getElementById('sTasks').textContent = state.tasks.length;
+  document.getElementById('statTable').innerHTML = state.tasks.map(function(t){
+    var l = lastDone(t.id);
+    return '<tr><td>'+esc(t.name)+'</td><td>'+hist(t.id).length+'</td><td>'+(l?fmt(l):'Not yet')+'</td></tr>';
+  }).join('');
+}
+
+function renderSetup(){
+  document.getElementById('bikeName').value = state.bike || '';
+  document.getElementById('intervalList').innerHTML = state.tasks.map(function(t){
+    return '<div class="irow"><div class="n">'+esc(t.name)+'</div>' +
+      '<input type="number" min="1" value="'+t.days+'" aria-label="Days between '+esc(t.name)+'" onchange="setDays(\''+t.id+'\', this.value)"><span class="u">days</span>' +
+      '<button class="btn x" aria-label="Remove '+esc(t.name)+'" onclick="delTask(\''+t.id+'\')">&times;</button></div>';
+  }).join('') || '<p style="margin:0;color:var(--muted)">No items. Add one below.</p>';
+
+  document.getElementById('typeChips').innerHTML = TYPE_ORDER.filter(function(k){
+    return !state.seg || state.seg === 'all' || segOf(k) === state.seg;
+  }).map(function(k){
+    var on = (!state.vehicle && state.cat === k);
+    return '<button type="button" class="chip" data-t="'+k+'" aria-pressed="'+on+'">'+esc(P[k].label)+'</button>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('#segChips .chip'), function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-s') === (state.seg || 'all') ? 'true' : 'false');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#usageChips .chip'), function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-u') === state.usage ? 'true' : 'false');
+  });
+
+  var sel = document.getElementById('vsel');
+  if(state.vehicle){
+    sel.hidden = false;
+    sel.innerHTML = '<b>'+esc(state.vehicle)+'</b>Schedule applied: '+esc(P[state.cat].label)+'. Adjust any interval below to match your owner\'s manual.';
+  } else {
+    sel.hidden = false;
+    sel.innerHTML = '<b>'+esc(P[state.cat].label)+'</b>Generic schedule applied. Search your exact vehicle above if you like.';
+  }
+}
+
+function applySchedule(){
+  state.tasks = buildTasks(state.cat, state.usage, state.tasks, state.vehicle);
+  save(); render(); renderSetup();
+}
+function pickVehicle(name){
+  var v = null;
+  for(var i=0;i<VEH.length;i++){ if(VEH[i].name === name){ v = VEH[i]; break; } }
+  if(!v) return;
+  state.vehicle = v.name; state.cat = v.cat;
+  document.getElementById('vq').value = '';
+  document.getElementById('vres').innerHTML = '';
+  applySchedule();
+}
+function pickType(cat){
+  state.vehicle = null; state.cat = cat;
+  applySchedule();
+  renderResults();
+}
+function pickCustom(name){
+  state.vehicle = name; state.cat = P[state.cat] ? state.cat : 'b150';
+  document.getElementById('vq').value = '';
+  document.getElementById('vres').innerHTML = '';
+  applySchedule();
+}
+function setUsage(u){
+  state.usage = u;
+  applySchedule();
+}
+
+function searchVehicles(q){
+  var tokens = q.toLowerCase().replace(/[-–]/g,' ').split(/\s+/).filter(Boolean);
+  if(!tokens.length) return [];
+  var seg = state.seg || 'all';
+  function wordStart(s, t){ return (' ' + s).indexOf(' ' + t) >= 0; }
+  var pool = VEH.filter(function(v){ return seg === 'all' || segOf(v.cat) === seg; });
+  var strict = pool.filter(function(v){ return tokens.every(function(t){ return wordStart(v.s, t); }); });
+  var res = strict.length ? strict : pool.filter(function(v){ return tokens.every(function(t){ return v.s.indexOf(t) >= 0; }); });
+  return res.slice(0, 10);
+}
+function renderResults(){
+  var q = document.getElementById('vq').value;
+  var box = document.getElementById('vres');
+  if(!q.trim()){ box.innerHTML = ''; return; }
+  var res = searchVehicles(q);
+  if(!res.length){
+    box.innerHTML = '<li class="none">Not in our list yet. You can still use it:</li>' +
+      '<li><button type="button" data-c="'+esc(q.trim())+'">Use "'+esc(q.trim())+'" as my vehicle<small>Applies the schedule for the type chosen below: '+esc(P[state.cat].label)+'</small></button></li>';
+    return;
+  }
+  box.innerHTML = res.map(function(v){
+    return '<li><button type="button" data-v="'+esc(v.name)+'">'+esc(v.name)+'<small>'+esc(P[v.cat].label)+'</small></button></li>';
+  }).join('');
+}
+
+function setDays(id, v){
+  v = parseInt(v,10); if(!v || v<1) return;
+  state.tasks.forEach(function(t){ if(t.id===id) t.days=v; });
+  save(); render();
+}
+function delTask(id){
+  if(!confirm('Remove this item from your list?')) return;
+  state.tasks = state.tasks.filter(function(t){ return t.id!==id; });
+  delete state.history[id];
+  save(); render(); renderSetup();
+}
+function addTask(){
+  var n = document.getElementById('newName').value.trim();
+  var d = parseInt(document.getElementById('newDays').value,10);
+  if(!n || !d || d<1){ alert('Enter an item name and the number of days between jobs.'); return; }
+  state.tasks.push({id:'c'+Date.now(), name:n, days:d, custom:true});
+  document.getElementById('newName').value=''; document.getElementById('newDays').value='';
+  save(); render(); renderSetup();
+}
+function resetAll(){
+  if(!confirm('Erase all data? This cannot be undone.')) return;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  load(); render(); renderSetup();
+}
+
+function render(){
+  var c = renderHome();
+  renderStats(c);
+}
+function show(p){
+  ['home','stats','setup'].forEach(function(id){
+    document.getElementById(id).classList.toggle('active', id===p);
+    document.getElementById('tab-'+id).setAttribute('aria-selected', id===p ? 'true' : 'false');
+  });
+  if(p==='setup') renderSetup();
+  window.scrollTo(0,0);
+}
+
+/* Events */
+document.getElementById('bikeName').addEventListener('input', function(e){
+  state.bike = e.target.value; save(); renderHome();
+});
+document.getElementById('vq').addEventListener('input', renderResults);
+document.getElementById('vq').addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){
+    var r = searchVehicles(this.value);
+    if(r.length) pickVehicle(r[0].name);
+  }
+});
+document.getElementById('vres').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-v]');
+  if(b){ pickVehicle(b.getAttribute('data-v')); return; }
+  var c = e.target.closest('button[data-c]');
+  if(c) pickCustom(c.getAttribute('data-c'));
+});
+document.getElementById('typeChips').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-t]');
+  if(b) pickType(b.getAttribute('data-t'));
+});
+document.getElementById('usageChips').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-u]');
+  if(b) setUsage(b.getAttribute('data-u'));
+});
+
+document.getElementById('segChips').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-s]');
+  if(!b) return;
+  state.seg = b.getAttribute('data-s'); save();
+  renderSetup(); renderResults();
+});
+
+/* Popular vehicles (SEO section) */
+document.getElementById('popular').innerHTML = POPULAR.map(function(n){
+  return '<button type="button" class="chip" data-p="'+esc(n)+'">'+esc(n)+'</button>';
+}).join('');
+document.getElementById('popular').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-p]');
+  if(b){ pickVehicle(b.getAttribute('data-p')); show('home'); }
+});
+
+/* Install prompt (Android / Chrome) */
+var deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault(); deferredPrompt = e;
+  document.getElementById('installBtn').style.display = 'inline-block';
+});
+document.getElementById('installBtn').addEventListener('click', function(){
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(){ deferredPrompt = null; document.getElementById('installBtn').style.display = 'none'; });
+});
+window.addEventListener('appinstalled', function(){ document.getElementById('installBtn').style.display = 'none'; });
+
+/* Service worker for offline use */
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+
+load(); render(); renderSetup();
+</script>
+</body>
+</html>
