@@ -1,0 +1,15 @@
+{
+  "name": "RideKeep: Motorcycle & Car Maintenance Tracker",
+  "short_name": "RideKeep",
+  "description": "Search your vehicle and get a ready-made maintenance schedule with a day countdown.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F1F2EF",
+  "theme_color": "#F1F2EF",
+  "categories": ["utilities", "lifestyle"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
