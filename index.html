@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- BRAND: "RideKeep" and https://www.example.com/ are placeholders. Replace them with your own brand name and domain before publishing. -->
+<title>RideKeep: Motorcycle &amp; Car Maintenance Tracker | Service Log</title>
+<meta name="description" content="Search your motorcycle, scooter or car and RideKeep sets up its maintenance schedule automatically: oil, chain lube, brake fluid, washing and more, with a day countdown for every job.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.example.com/">
+<meta name="theme-color" content="#0B0D10">
+<link rel="manifest" href="manifest.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RideKeep">
+<meta property="og:title" content="RideKeep: Motorcycle &amp; Car Maintenance Tracker">
+<meta property="og:description" content="Pick your vehicle. Get its service schedule instantly. Never miss an oil change, chain lube or brake service again.">
+<meta property="og:url" content="https://www.example.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RideKeep: Motorcycle &amp; Car Maintenance Tracker">
+<meta name="twitter:description" content="Search your vehicle and get a ready-made maintenance schedule with a day countdown.">
+
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "RideKeep",
+      "url": "https://www.example.com/",
+      "description": "A free maintenance tracker for motorcycles, scooters and cars. Search your vehicle to get a ready-made schedule for oil, chain lubrication, brake fluid, coolant, washing and services, with the days left until each job is due.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does RideKeep set up my vehicle's schedule?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Search for your motorcycle, scooter or car in Setup. RideKeep applies a typical maintenance schedule for that type of vehicle, such as a liquid-cooled sport bike or a diesel car. You can edit any interval to match your owner's manual." }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I service my motorcycle?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most bikes need a general service every 6 months or every 5,000 to 10,000 km, whichever comes first. Your owner's manual has the exact interval for your model." }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I lubricate my motorcycle chain?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A common rule is every 500 km, and after riding in the rain. For regular riders that is roughly every 10 days." }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I change engine oil?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Typically every 3 to 6 months or 3,000 to 10,000 km depending on the vehicle and oil type. Follow your manual if it says otherwise." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does RideKeep store my data online?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Your checklist is saved in your own browser on your own device. Nothing is uploaded to a server." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --paper:#F1F2EF; --surface:#FFFFFF; --ink:#101418; --ink-2:#27303A; --muted:#5C6670; --line:#DCDFDA; --line-2:#E9EBE7;
+    --ok:#1F7A55; --soon:#B87500; --due:#C8261A;
+    --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  html,body{overflow-x:clip}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  button{font-family:inherit}
+
+  /* Top bar */
+  .top{position:sticky;top:0;z-index:20;background:rgba(241,242,239,.88);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+  .top-inner{max-width:1040px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding:14px 0}
+  .brand svg{width:28px;height:28px;flex-shrink:0}
+  .brand span{font:400 29px/1 var(--serif);letter-spacing:-.01em}
+  .tabs{display:flex;gap:4px}
+  .tabs button{background:none;border:0;color:var(--muted);font:500 15px var(--sans);padding:19px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+  .tabs button:hover{color:var(--ink)}
+  .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+  @media (max-width:560px){
+    .top-inner{padding:0 16px}
+    .brand{padding:12px 0 2px}
+    .tabs{width:100%;justify-content:space-between}
+    .tabs button{flex:1;padding:12px 8px}
+  }
+
+  main{max-width:1040px;margin:0 auto;padding:28px 24px 8px}
+  @media (max-width:560px){main{padding:20px 16px 8px}}
+  .page{display:none}.page.active{display:block}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1fr;gap:32px;align-items:center;padding:8px 0 40px}
+  .hero h1{font:400 clamp(46px,11vw,88px)/.95 var(--serif);letter-spacing:-.025em;margin:0;max-width:10ch}
+  .hero p.sub{margin:20px 0 0;color:var(--muted);max-width:40ch;font-size:17px}
+  .vehchip{margin-top:28px;display:flex;align-items:center;gap:14px;width:100%;max-width:400px;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;cursor:pointer;text-align:left;color:var(--ink);transition:border-color .15s}
+  .vehchip:hover{border-color:var(--ink)}
+  .vehchip .vl{flex:1;min-width:0}
+  .vehchip small{display:block;color:var(--muted);font-size:12px;line-height:1.3}
+  .vehchip #vehLabel{display:block;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vehchip svg{width:18px;height:18px;color:var(--muted);flex-shrink:0}
+  .attention{margin:18px 0 0;font-weight:500;font-size:15px;max-width:46ch}
+  .attention.bad{color:var(--due)}
+  .attention.good{color:var(--ok)}
+  .install{display:none;margin-top:16px}
+
+  .gauge{width:min(100%,400px);justify-self:center;filter:drop-shadow(0 26px 28px rgba(16,20,24,.30))}
+  .gauge .needle{transform-origin:150px 150px;transform:rotate(-135deg);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .gauge .val{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1),stroke .3s}
+  .gauge text{fill:#fff;text-anchor:middle}
+  .gauge .pct{font:400 46px var(--serif)}
+  .gauge .lbl{font:500 11px var(--sans);fill:#8E9AA5;letter-spacing:.04em}
+  .gauge .num{font:500 9px var(--sans);fill:#77838E}
+  @media (min-width:820px){
+    .hero{grid-template-columns:1.1fr .9fr;gap:64px;padding:32px 0 64px}
+  }
+
+  /* Checklist */
+  h2.sec{font:400 36px/1.1 var(--serif);margin:8px 0 18px;letter-spacing:-.01em}
+  .list{list-style:none;margin:0 0 44px;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .row{position:relative;display:grid;grid-template-columns:44px 1fr auto;align-items:center;column-gap:14px;padding:18px 22px 22px 16px;border-bottom:1px solid var(--line-2)}
+  .row:last-child{border-bottom:0}
+  .rail{position:absolute;left:74px;right:22px;bottom:12px;height:3px;border-radius:3px;background:var(--line-2);overflow:hidden}
+  .rail i{display:block;height:100%;border-radius:3px;background:var(--ok);transition:width .6s ease}
+  .row.soon .rail i{background:var(--soon)}
+  .row.due .rail i{background:var(--due)}
+  .check{position:relative;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+  .check input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .check span{position:relative;width:26px;height:26px;border:1.5px solid #A3ABB3;border-radius:50%;background:var(--surface);display:block;transition:background .15s,border-color .15s}
+  .check input:checked + span{background:var(--ink);border-color:var(--ink)}
+  .check input:checked + span::after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .check input:focus-visible + span{outline:2px solid var(--ink);outline-offset:3px}
+  .info{min-width:0}
+  .name{font-weight:600;font-size:16px;line-height:1.3}
+  .meta{font-size:13px;color:var(--muted);margin-top:2px}
+  .count{text-align:right;min-width:96px}
+  .count b{display:block;font:400 44px/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--ink)}
+  .count small{font-size:12px;color:var(--muted)}
+  .row.due .count b{color:var(--due)}
+  .row.soon .count b{color:var(--soon)}
+  .row.done .count b{color:var(--ok)}
+  .row.new .count b{color:var(--muted)}
+  .row.new .rail i{background:#C9CEC9}
+  .empty{padding:24px;color:var(--muted)}
+  @media (max-width:480px){.row{column-gap:10px;padding-right:16px}.rail{right:16px}.count{min-width:78px}.count b{font-size:38px}}
+
+  /* Stats */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:16px}
+  .figures{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:20px;margin-bottom:16px;overflow:hidden}
+  .figures div{padding:24px 12px;text-align:center;border-right:1px solid var(--line-2)}
+  .figures div:last-child{border-right:0}
+  .figures b{display:block;font:400 52px/1 var(--serif);font-variant-numeric:tabular-nums}
+  .figures span{font-size:13px;color:var(--muted);display:block;margin-top:8px}
+  @media (max-width:480px){.figures{grid-template-columns:1fr 1fr}.figures div:nth-child(2){border-right:0}.figures div:nth-child(-n+2){border-bottom:1px solid var(--line-2)}}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:13px 8px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  th{font-weight:500;color:var(--muted);font-size:13px}
+  tr:last-child td{border-bottom:0}
+
+  /* Setup */
+  label.f{display:block;font-weight:600;font-size:14px;margin-bottom:10px}
+  input[type=text],input[type=number],input[type=search]{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:400 16px var(--sans);-webkit-appearance:none;appearance:none}
+  input::placeholder{color:#8A939B}
+  input[type=text]:focus,input[type=number]:focus,input[type=search]:focus{border-color:var(--ink);outline:none;background:var(--surface)}
+  .irow{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line-2)}
+  .irow:last-child{border-bottom:0}
+  .irow .n{flex:1;font-weight:500}
+  .irow input[type=number]{width:84px;padding:9px 10px}
+  .irow .u{color:var(--muted);font-size:14px}
+  .btn{border:0;border-radius:999px;padding:13px 26px;font:600 14px var(--sans);cursor:pointer;background:var(--ink);color:#fff;transition:background .15s}
+  .btn:hover{background:var(--ink-2)}
+  .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.alt:hover{border-color:var(--ink)}
+  .btn.x{background:none;color:var(--due);padding:6px 12px;font-size:22px;border:0;line-height:1}
+  .btn.x:hover{background:none;opacity:.7}
+  .addrow{display:flex;gap:10px}
+  .addrow .days{width:110px;flex-shrink:0}
+  h3.sub{font:400 28px/1.15 var(--serif);margin:36px 0 14px;letter-spacing:-.01em}
+  .vres{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+  .vres button{width:100%;text-align:left;background:var(--paper);border:1px solid transparent;color:var(--ink);border-radius:12px;padding:12px 15px;font:600 15px var(--sans);cursor:pointer;display:flex;flex-direction:column;gap:1px}
+  .vres button small{font-weight:400;color:var(--muted);font-size:12px}
+  .vres button:hover,.vres button:focus-visible{border-color:var(--ink);background:var(--surface)}
+  .vres .none{color:var(--muted);font-size:14px;padding:4px 2px}
+  .vsel{margin-top:16px;padding:16px 18px;border-radius:14px;background:var(--paper);border:1px solid var(--line);font-size:14px;color:var(--muted)}
+  .vsel b{color:var(--ink);font:400 24px/1.2 var(--serif);display:block;margin-bottom:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;font:500 13.5px var(--sans);cursor:pointer;transition:border-color .15s}
+  .chip:hover{border-color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .hint{color:var(--muted);font-size:13px;margin:10px 0 0}
+
+    /* Article (SEO content) */
+  .article{max-width:1040px;margin:24px auto 0;padding:0 24px 72px;border-top:1px solid var(--line)}
+  .blk{padding:64px 0 0}
+  .blk h2{font:400 clamp(32px,5vw,46px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 10px}
+  .blk .lead{color:var(--muted);max-width:56ch;margin:0 0 28px}
+  .how{list-style:none;margin:0;padding:0;display:grid;gap:0 36px;grid-template-columns:1fr;counter-reset:s}
+  .how li{border-top:1px solid var(--ink);padding:18px 0 28px;counter-increment:s;display:flex;flex-direction:column;gap:6px}
+  .how li::before{content:counter(s);font:400 32px/1 var(--serif);color:var(--muted);margin-bottom:6px}
+  .how b{font-size:17px}
+  .how span{color:var(--muted);font-size:15px;max-width:36ch}
+  @media (min-width:760px){.how{grid-template-columns:repeat(3,1fr)}}
+  .kinds{display:grid;gap:0 48px;grid-template-columns:1fr}
+  @media (min-width:700px){.kinds{grid-template-columns:1fr 1fr}}
+  .kind{border-top:1px solid var(--line);padding:20px 0 26px}
+  .kind h3{font:400 26px/1.15 var(--serif);margin:0 0 6px}
+  .kind p{margin:0;color:var(--muted);font-size:15px;max-width:44ch}
+  .tbl{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 20px;overflow-x:auto}
+  .popular{display:flex;flex-wrap:wrap;gap:8px}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:8px}
+  summary{font-weight:600;cursor:pointer}
+  details p{margin:10px 0 0;color:var(--ink-2);max-width:62ch}
+
+  footer{margin-top:24px;background:var(--ink);color:#A5AFB8;padding:44px 24px calc(48px + env(safe-area-inset-bottom));font-size:14px}
+  footer .in{max-width:1040px;margin:0 auto}
+  footer b{display:block;color:#fff;font:400 32px/1 var(--serif);margin-bottom:14px}
+  footer p{max-width:62ch;margin:0 0 10px}
+
+
+  /* ============ Midnight Copper dark theme ============ */
+  :root{
+    color-scheme:dark;
+    --paper:#0B0D10; --surface:#14181D; --ink:#F3F1EC; --ink-2:#D3CEC6; --muted:#98A1A9; --line:#252B32; --line-2:#1C2127;
+    --ok:#5BD39B; --soon:#F2B45A; --due:#FF7A6B;
+    --copper:#E2A877; --copper-2:#C98A55; --on-copper:#17110B;
+  }
+  ::selection{background:rgba(226,168,119,.35);color:#fff}
+  body{background:var(--paper)}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+    radial-gradient(60% 50% at 100% 0%,rgba(212,140,80,.20),transparent 70%),
+    radial-gradient(50% 45% at 0% 100%,rgba(212,140,80,.08),transparent 70%),
+    linear-gradient(180deg,#101317,#0A0C0F)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  :focus-visible{outline-color:var(--copper)}
+
+  .top{background:rgba(11,13,16,.72);border-bottom-color:rgba(255,255,255,.06)}
+  .tabs button:hover{color:#fff}
+  .tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--copper)}
+
+  /* Hero spotlight */
+  .hero{position:relative;isolation:isolate}
+  .hero::before{content:"";position:absolute;z-index:-1;top:-28px;bottom:-40px;left:calc(50% - 50vw);right:calc(50% - 50vw);pointer-events:none;background:
+    radial-gradient(45% 70% at 82% 10%,rgba(212,140,80,.32),transparent 70%)}
+  @media (max-width:560px){.hero::before{top:-20px;background:radial-gradient(90% 40% at 90% 0%,rgba(212,140,80,.32),transparent 70%)}}
+  .hero h1 em{font-style:italic;color:var(--copper)}
+  .hero p.sub{color:#A9B1B8}
+  .vehchip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .vehchip:hover{border-color:var(--copper)}
+  .gauge{filter:drop-shadow(0 14px 22px rgba(0,0,0,.5)) drop-shadow(0 0 48px rgba(212,140,80,.18))}
+
+  /* Cards */
+  .list,.panel,.figures,.tbl,details{background:linear-gradient(180deg,#161A20,#111419);border-color:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 24px 48px -24px rgba(0,0,0,.7)}
+  .row{border-bottom-color:rgba(255,255,255,.05)}
+  .row:hover{background:rgba(255,255,255,.02)}
+  .rail{background:rgba(255,255,255,.06)}
+  .row.new .rail i{background:#3A424B}
+  .check span{border-color:#4A545E;background:transparent}
+  .check input:checked + span{background:var(--copper);border-color:var(--copper)}
+  .check input:checked + span::after{border-color:var(--on-copper)}
+  .figures b{color:var(--copper)}
+
+  /* Controls */
+  input[type=text],input[type=number],input[type=search]{background:#0E1114;border-color:var(--line)}
+  input::placeholder{color:#626C75}
+  input[type=text]:focus,input[type=number]:focus,input[type=search]:focus{border-color:var(--copper);background:#12161A}
+  .btn{background:linear-gradient(180deg,#EBB98C,var(--copper-2));color:var(--on-copper);box-shadow:0 8px 24px -10px rgba(226,168,119,.6)}
+  .btn:hover{background:linear-gradient(180deg,#F2C79F,#D39864)}
+  .btn.alt{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}
+  .btn.alt:hover{border-color:var(--copper);background:transparent}
+  .btn.x{background:none;box-shadow:none;color:var(--due)}
+  .vres button{background:#0E1114}
+  .vres button:hover,.vres button:focus-visible{border-color:var(--copper);background:var(--surface)}
+  .vsel{background:#0E1114}
+  .vsel b{color:var(--copper)}
+  .chip{background:rgba(255,255,255,.03)}
+  .chip:hover{border-color:var(--copper)}
+  .chip[aria-pressed="true"]{background:var(--copper);border-color:var(--copper);color:var(--on-copper)}
+
+  /* Article + footer */
+  .article{border-top-color:rgba(255,255,255,.07)}
+  .how li{border-top-color:rgba(226,168,119,.45)}
+  .how li::before{color:var(--copper)}
+  .kind{border-top-color:rgba(255,255,255,.08)}
+  footer{background:#07080A;border-top:1px solid rgba(226,168,119,.18);color:#8A939B}
+  footer b{color:var(--copper)}
+
+  /* Odometer + km-aware setup rows */
+  .vres .vrow{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 16px;background:#0E1114;border:1px solid var(--line);border-radius:12px}
+  .vres .vrow .t{flex:1;min-width:0}
+  .vres .vrow b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+  .vres .vrow small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+  .vres .vrow button.btn{width:auto;flex-shrink:0;display:block;border-radius:999px;border:0;padding:10px 20px;font:600 13px var(--sans);color:var(--on-copper);background:linear-gradient(180deg,#EBB98C,var(--copper-2))}
+  .vres .vrow button.btn:hover{background:linear-gradient(180deg,#F2C79F,#D39864);border:0}
+  .garage{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;max-width:520px}
+  .garage:empty{display:none}
+  .gl{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 16px;border:1px solid var(--line);background:#0E1114;border-radius:12px;margin-top:8px}
+  .gl.on{border-color:rgba(226,168,119,.55)}
+  .gl .t{flex:1;min-width:0}
+  .gl b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+  .gl small{display:block;color:var(--muted);font-size:12px}
+  .gl .tag{font-size:12px;font-weight:600;color:var(--copper);padding:0 6px}
+  .gl button.btn{padding:9px 18px;font-size:13px}
+  .gl button.btn.x{padding:6px 10px;font-size:20px}
+  .vres .vrow{flex-wrap:wrap}
+  .vres .vrow button.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+  .vres .vrow button.btn.alt:hover{background:transparent;border-color:var(--copper)}
+  .vres .pv{flex-basis:100%;padding-top:6px}
+  .pvinfo{margin:0;color:var(--muted);font-size:13px}
+  .pvnote{margin:10px 0 0;color:var(--muted);font-size:12px}
+  .jobs{list-style:none;margin:8px 0 0;padding:0}
+  .jobs li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px}
+  .jobs em{font-style:normal;color:var(--muted);text-align:right}
+  .jl{margin:16px 0 0;font-weight:600;font-size:13px;color:var(--ink)}
+  .addrow{flex-wrap:wrap}
+  .irow{flex-wrap:wrap}
+  .irow input[type=number]{width:92px}
+  @media (max-width:560px){.irow{position:relative}.irow .n{flex-basis:100%;padding-right:40px}.irow .btn.x{position:absolute;top:2px;right:-6px}}
+
+  /* ===== Rentals tab ===== */
+  .rsub{margin:-6px 0 20px;color:var(--muted);max-width:60ch}
+  .rtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+  .rtile{background:linear-gradient(180deg,#161A20,#111419);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:18px 8px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+  .rtile b{display:block;font:400 44px/1 var(--serif);font-variant-numeric:tabular-nums}
+  .rtile span{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+  .rtile.g b{color:var(--ok)}.rtile.r b{color:var(--due)}.rtile.b b{color:var(--copper)}.rtile.a b{color:var(--soon)}
+  .rchips{margin-bottom:16px}
+  .rnote.bad{background:rgba(255,122,107,.12);border-color:rgba(255,122,107,.35);color:var(--due)}
+  .rnote{margin:0 0 14px;padding:12px 16px;border-radius:12px;background:rgba(91,211,155,.12);border:1px solid rgba(91,211,155,.3);color:var(--ok);font-size:14px}
+  .rh0{font:400 26px/1.1 var(--serif);margin:0 0 6px}
+  .rh{font:600 14px/1.3 var(--sans);margin:22px 0 12px}
+
+  .gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .car{display:flex;flex-direction:column;align-items:center;gap:5px;padding:16px 10px 14px;border-radius:16px;border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.02);color:var(--ink);font:inherit;cursor:pointer;text-align:center;min-width:0}
+  .car b{font-size:15px;line-height:1.2}
+  .car small{color:var(--muted);font-size:12px}
+  .car small.bk{color:var(--copper);font-weight:600}
+  .car svg{color:#E9E5DC}
+  .car.in{border-style:solid;border-color:rgba(91,211,155,.4)}
+  .car.out svg{opacity:.18}
+  .car.out{border-color:rgba(255,122,107,.4)}
+  .car:hover{border-color:var(--copper)}
+  .car.sel{border-color:var(--copper);box-shadow:0 0 0 1px var(--copper) inset,0 12px 30px -16px rgba(226,168,119,.5)}
+  .badge{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.03em;padding:5px 8px;border-radius:7px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .badge.bi{background:rgba(91,211,155,.14);color:var(--ok)}
+  .badge.bo{background:rgba(255,122,107,.14);color:var(--due)}
+  .badge.late{background:var(--due);color:#1B0A07}
+  .badge.warn{background:rgba(242,180,90,.16);color:var(--soon)}
+
+  .rdet .rdh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .rdh b{font:400 26px/1.1 var(--serif);display:block}
+  .rdh small{color:var(--muted)}
+  .rda{display:flex;align-items:center;gap:8px}
+  .rda .btn,.rrow .btn{padding:9px 18px;font-size:13px}
+  .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+  .rwide{grid-column:1/-1}
+  .rbtn{grid-column:1/-1}
+  .sugbox{display:grid;gap:6px;margin-top:8px}
+  .sugbox:empty{display:none}
+  .sugrow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:10px 12px 10px 14px;border-radius:12px;border:1px solid var(--line);background:#0E1114;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+  .sugrow:hover,.sugrow:focus-visible{border-color:var(--copper)}
+  .sugrow b{display:block;font-size:15px;font-weight:600}
+  .sugrow small{display:block;color:var(--muted);font-size:12px}
+  .sugrow .sb{flex-shrink:0;padding:8px 18px;border-radius:999px;background:linear-gradient(180deg,#EBB98C,#C98A55);color:#17110B;font:600 13px var(--sans)}
+  .rl{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  .rin{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0E1114;color:var(--ink);font:400 16px var(--sans);-webkit-appearance:none;appearance:none;min-width:0}
+  select.rin{background-image:linear-gradient(45deg,transparent 50%,#98A1A9 50%),linear-gradient(135deg,#98A1A9 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+  .rin:focus{border-color:var(--copper);outline:none;background-color:#12161A}
+  .rchk label{display:flex;align-items:center;gap:10px;font-size:14px;padding:10px 0}
+  .rchk input{width:20px;height:20px;accent-color:#E2A877}
+  .kvs{margin-top:16px}
+  .kv{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px}
+  .kv span{color:var(--muted)}
+  .kv b{text-align:right;font-weight:600}
+  .kv a{color:var(--copper)}
+  .neg{color:var(--due)}.pos{color:var(--ok)}
+  .rrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07)}
+  .rrow:first-of-type{border-top:0}
+  .rrow b{font-size:15px}
+  .rrow small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .rrow .badge{flex-shrink:0}
+  .rbackup{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+  .rbackup .btn{padding:10px 20px;font-size:13px;cursor:pointer}
+  .rbackup .hint{flex-basis:100%;margin:6px 0 0}
+
+  .gridwrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+  .gridtab{border-collapse:separate;border-spacing:3px;width:100%;min-width:520px}
+  .gridtab th{font:600 11px/1.3 var(--sans);color:var(--muted);text-align:center;padding:2px 0}
+  .gridtab th span{color:var(--ink);font-size:13px}
+  .gridtab th.sun{color:var(--due)}
+  .gridtab th.cn{text-align:left;font-size:13px;color:var(--ink);white-space:nowrap;padding-right:10px;width:1%}
+  .gridtab td{height:26px;border-radius:6px;background:rgba(255,255,255,.05)}
+  .gridtab td.go{background:var(--due)}
+  .gridtab td.gb{background:#5B8CFF}
+  .legend{margin:12px 0 0;font-size:12px;color:var(--muted);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-3px;margin-right:5px}
+  .lo{background:var(--due)}.lb{background:#5B8CFF}.lf{background:rgba(255,255,255,.1)}
+
+  .atot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+  .atot span{display:block;font-size:12px;color:var(--muted)}
+  .atot b{display:block;font:400 28px/1.2 var(--serif);margin-top:4px;font-variant-numeric:tabular-nums}
+  .acar{padding:14px 0;border-top:1px solid rgba(255,255,255,.07);display:grid;grid-template-columns:repeat(4,1fr);gap:8px 12px}
+  .acar:first-of-type{border-top:0}
+  .acar .nm{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .acar .nm b{font-size:16px}.acar .nm span{font:400 22px var(--serif);font-variant-numeric:tabular-nums}
+  .acar div span{display:block;font-size:11px;color:var(--muted)}
+  .acar div b{font-size:14px;font-variant-numeric:tabular-nums}
+  .rcar{padding:16px 0;border-top:1px solid rgba(255,255,255,.07)}
+  .rcar:first-of-type{border-top:0;padding-top:0}
+  .rcar>b{display:block;font-size:16px}
+  .rcar>small{display:block;color:var(--muted);font-size:12px;margin:2px 0 12px}
+  @media (max-width:560px){
+    .rtiles{grid-template-columns:repeat(2,1fr)}
+    .acar{grid-template-columns:repeat(2,1fr)}
+    .atot b{font-size:22px}
+  }
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style id="infoStyle">
+  #paNote{position:fixed;left:16px;right:16px;bottom:16px;z-index:150;margin:0 auto;max-width:520px;box-shadow:0 12px 40px rgba(0,0,0,.6);background:#10261D}
+  #paNote.bad{background:#2A1512}
+  .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+  .pick{display:flex;gap:10px;flex-wrap:wrap}
+  .pick label.btn,.dbt label.btn{position:relative;display:inline-block;cursor:pointer}
+  .phs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .ph{position:relative;display:inline-block}
+  .phb{padding:0;border:0;background:none;cursor:pointer;display:block;border-radius:10px}
+  .ph .dth{width:64px;height:64px}
+  .phx{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:#1A1F26;color:var(--due);font-size:16px;line-height:1;cursor:pointer;padding:0}
+  .nophoto{margin-top:6px}
+  .dbt label.btn{display:inline-block;cursor:pointer}
+  .nrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+  .nrow:first-of-type{border-top:0}
+  .ntx{flex:1;min-width:160px}
+  .ntx small{display:block;color:var(--muted);font-size:12px}
+  .ntx b.nval{display:block;font:600 19px/1.4 var(--sans);letter-spacing:.06em;font-variant-numeric:tabular-nums;word-break:break-all;margin-bottom:4px}
+  .ntx b.nval.open{color:var(--copper)}
+  .drow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+  .drow:first-of-type{border-top:0}
+  .dth{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#0E1114;border:1px solid var(--line);flex-shrink:0}
+  .dth.pdf{display:flex;align-items:center;justify-content:center;font:700 13px var(--sans);color:var(--due)}
+  .dtx{flex:1;min-width:160px}
+  .dtx b{display:block;font-size:15px}
+  .dtx small{display:block;color:var(--muted);font-size:12px;margin:2px 0 6px;word-break:break-all}
+  .dbt{display:flex;gap:8px;flex-wrap:wrap;flex-basis:100%}
+  .dbt .btn{padding:9px 16px;font-size:13px}
+  input[type=file].rin{padding:10px 12px}
+  .dview{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px}
+  .dview img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+  .dvx{position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:28px;cursor:pointer}
+  /* ===== Info (i) buttons ===== */
+  .ib{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:7px;border:1.4px solid currentColor;border-radius:50%;font:italic 700 12px/1 Georgia,"Times New Roman",serif;color:var(--copper);opacity:.9;cursor:pointer;vertical-align:middle;flex-shrink:0;text-transform:none;letter-spacing:0;-webkit-user-select:none;user-select:none}
+  .ib:hover,.ib:focus-visible{opacity:1;background:rgba(226,168,119,.18)}
+  .btn .ib,.chip .ib,.sugrow .ib{color:inherit;margin-left:8px;width:16px;height:16px;font-size:11px}
+  .ib.ib{display:inline-flex;margin:0 0 0 7px;padding:0;width:18px;height:18px;font:italic 700 12px/1 Georgia,"Times New Roman",serif;color:var(--copper);text-align:center}
+  .btn .ib.ib,.chip .ib.ib,.sugrow .ib.ib{color:inherit;margin-left:8px;width:16px;height:16px;font-size:11px}
+  th .ib.ib{width:16px;height:16px;font-size:11px}
+  th .ib{width:16px;height:16px;font-size:11px}
+  .ibk-back{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .ibk-back.open{display:flex}
+  .ibk-sheet{width:100%;max-width:520px;background:linear-gradient(180deg,#1A1F26,#12161B);border:1px solid rgba(226,168,119,.35);border-radius:22px 22px 0 0;padding:22px 22px 26px;box-shadow:0 -20px 60px rgba(0,0,0,.6);color:var(--ink);max-height:80vh;overflow:auto}
+  .ibk-sheet h4{margin:0 28px 10px 0;font:400 24px/1.15 var(--serif)}
+  .ibk-sheet p{margin:0 0 18px;font-size:15.5px;line-height:1.6;color:var(--ink-2)}
+  .ibk-sheet p[lang=ml]{font-size:16px;line-height:1.75}
+  .ibk-row{display:flex;gap:10px;flex-wrap:wrap}
+  .ibk-row button{font:600 13px var(--sans);padding:10px 18px;border-radius:999px;cursor:pointer}
+  .ibk-lang{background:linear-gradient(180deg,#EBB98C,var(--copper-2));color:var(--on-copper);border:0}
+  .ibk-close{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .ibk-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;background:none;color:var(--muted);font-size:26px;cursor:pointer}
+  .ibk-sheet{position:relative}
+  @media (min-width:700px){.ibk-back{align-items:center}.ibk-sheet{border-radius:22px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="./" aria-label="RideKeep home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#14181D" stroke="#E2A877" stroke-width="1.4"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#E9ECEE" stroke-width="1.6" stroke-dasharray="1.2 2.2"/><path d="M16 16 L16 7" stroke="#FF4B3A" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#E9ECEE"/></svg>
+      <span>RideKeep</span>
+    </a>
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-home" aria-selected="true" aria-controls="home" onclick="show('home')">Home</button>
+      <button role="tab" id="tab-stats" aria-selected="false" aria-controls="stats" onclick="show('stats')">Statistics</button>
+      <button role="tab" id="tab-rent" aria-selected="false" aria-controls="rent" onclick="show('rent')">Rentals</button>
+      <button role="tab" id="tab-papers" aria-selected="false" aria-controls="papers" onclick="show('papers')">Papers</button>
+      <button role="tab" id="tab-setup" aria-selected="false" aria-controls="setup" onclick="show('setup')">Setup</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="page active" role="tabpanel" aria-labelledby="tab-home">
+    <div class="hero">
+      <div>
+        <h1>Every service, on <em>schedule.</em></h1>
+        <p class="sub">Search your motorcycle, scooter or car and get its maintenance plan. Tick jobs off as you go and see how many days remain.</p>
+        <button class="vehchip" id="vehChip" type="button" onclick="show('setup')">
+          <span class="vl"><small>Your vehicle</small><span id="vehLabel">Choose your vehicle</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <div class="garage" id="garageHome" role="group" aria-label="My vehicles"></div>
+        <p class="attention" id="attention"></p>
+        <button class="btn install" id="installBtn" type="button">Install the app</button>
+      </div>
+      <svg class="gauge" viewBox="0 0 300 300" role="img" aria-label="Vehicle health gauge" id="gaugeSvg">
+        <defs>
+          <radialGradient id="face" cx="50%" cy="36%" r="78%"><stop offset="0" stop-color="#1D262E"/><stop offset="1" stop-color="#090D11"/></radialGradient>
+          <linearGradient id="bezel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C8893"/><stop offset=".45" stop-color="#252D34"/><stop offset="1" stop-color="#626D78"/></linearGradient>
+        </defs>
+        <circle cx="150" cy="150" r="148" fill="url(#bezel)"/>
+        <circle cx="150" cy="150" r="141" fill="url(#face)"/>
+        <g id="ticks"></g>
+        <path d="M70.8 229.2 A112 112 0 1 1 229.2 229.2" fill="none" stroke="#27313B" stroke-width="7" stroke-linecap="round"/>
+        <path class="val" id="gaugeVal" pathLength="100" d="M70.8 229.2 A112 112 0 1 1 229.2 229.2" fill="none" stroke="#5BD39B" stroke-width="7" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" style="opacity:0"/>
+        <g class="needle" id="needle"><path d="M147.4 152 L150 62 L152.6 152 Z" fill="#FF4B3A"/></g>
+        <circle cx="150" cy="150" r="10" fill="#0A0E12" stroke="#3C4650" stroke-width="2"/>
+        <circle cx="150" cy="150" r="3.2" fill="#FF4B3A"/>
+        <text class="pct" id="gaugePct" x="150" y="216">0%</text>
+        <text class="lbl" id="gaugeLbl" x="150" y="236">on schedule</text>
+      </svg>
+    </div>
+
+    <h2 class="sec">Maintenance checklist</h2>
+    <ul class="list" id="taskList"></ul>
+  </section>
+
+  <!-- STATISTICS -->
+  <section id="stats" class="page" role="tabpanel" aria-labelledby="tab-stats">
+    <h2 class="sec">Your numbers</h2>
+    <div class="figures">
+      <div><b id="sTotal">0</b><span>Jobs logged</span></div>
+      <div><b id="sMonth">0</b><span>This month</span></div>
+      <div><b id="sDue">0</b><span>Due now</span></div>
+      <div><b id="sTasks">0</b><span>Items tracked</span></div>
+    </div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Item</th><th>Times done</th><th>Last done</th></tr></thead>
+        <tbody id="statTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section id="rent" class="page" role="tabpanel" aria-labelledby="tab-rent">
+    <h2 class="sec">Rentals</h2>
+    <p class="rsub">Run a car rental business from one place: who has which car, advance bookings, profit for each car, and reminders for insurance, pollution check and service.</p>
+    <div class="rtiles" id="rentTiles"></div>
+    <div class="chips rchips" id="rentChips" role="group" aria-label="Rentals sections"></div>
+    <p class="rnote" id="rentNote" role="status" hidden></p>
+    <div id="rentBody"></div>
+  </section>
+
+  <!-- MY PAPERS -->
+  <section id="papers" class="page" role="tabpanel" aria-labelledby="tab-papers">
+    <h2 class="sec">My papers</h2>
+    <p class="rsub">Keep your own papers in the app. For each one you can save the number, the expiry date and photos: Aadhaar, driving licence, RC book, insurance, pollution certificate and more.</p>
+    <p class="rnote" id="paNote" role="status" hidden></p>
+    <div id="paBody"></div>
+  </section>
+
+  <section id="setup" class="page" role="tabpanel" aria-labelledby="tab-setup">
+    <h2 class="sec">Setup</h2>
+
+    <div class="panel" id="garageSetup"></div>
+
+    <div class="panel">
+      <label class="f">Vehicle category</label>
+      <div class="chips" id="segChips" style="margin-bottom:16px">
+        <button type="button" class="chip" data-s="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-s="moto" aria-pressed="false">Motorcycles</button>
+        <button type="button" class="chip" data-s="scooter" aria-pressed="false">Scooters</button>
+        <button type="button" class="chip" data-s="car" aria-pressed="false">Cars</button>
+        <button type="button" class="chip" data-s="electric" aria-pressed="false">Electric</button>
+      </div>
+      <label class="f" for="vq">Search your vehicle model</label>
+      <input type="search" id="vq" placeholder="e.g. Classic 350, Swift, MT-07, Model 3" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <ul class="vres" id="vres" aria-live="polite"></ul>
+      <div class="vsel" id="vsel" hidden></div>
+      <p class="hint">Can't find yours? Choose the closest type:</p>
+      <div class="chips" id="typeChips" style="margin-top:8px"></div>
+    </div>
+
+    <div class="panel">
+      <label class="f">How much do you ride?</label>
+      <div class="chips" id="usageChips">
+        <button type="button" class="chip" data-u="light" aria-pressed="false">Light (weekends)</button>
+        <button type="button" class="chip" data-u="normal" aria-pressed="true">Normal (daily commute)</button>
+        <button type="button" class="chip" data-u="heavy" aria-pressed="false">Heavy (long distance)</button>
+      </div>
+      <p class="hint">Heavier use shortens every interval. Changing this or the vehicle resets the standard intervals. Items you add yourself are kept.</p>
+      <label class="f" for="kpdIn" style="margin-top:20px">About how many km do you ride per day?</label>
+      <input type="number" id="kpdIn" min="1" inputmode="numeric" placeholder="35" aria-label="Kilometres per day">
+      <p class="hint">Leave it blank to use the estimate for your riding style. This is how kilometre jobs, like an oil change every 3,000 km, are counted down in days.</p>
+    </div>
+
+    <div class="panel">
+      <label class="f" for="bikeName">Nickname (optional)</label>
+      <input type="text" id="bikeName" placeholder="e.g. My daily rider" autocomplete="off">
+    </div>
+
+    <h3 class="sub">Repeat each job every</h3>
+    <div class="panel" id="intervalList"></div>
+    <p class="hint" style="margin:-4px 0 16px">Set days, kilometres or both. A job comes due when the first one is reached. Jobs set in kilometres are turned into days using how far you ride each day.</p>
+
+    <h3 class="sub">Add your own item</h3>
+    <div class="panel">
+      <label class="f" for="newName">Item name</label>
+      <input type="text" id="newName" placeholder="e.g. Headlight bulb" autocomplete="off" style="margin-bottom:10px">
+      <div class="addrow">
+        <input type="number" id="newDays" class="days" placeholder="Days" min="1" aria-label="Repeat every (days)">
+        <input type="number" id="newKm" class="days" placeholder="km" min="1" aria-label="Repeat every (kilometres)">
+        <button class="btn" onclick="addTask()">Add item</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <button class="btn alt" onclick="resetAll()">Erase all data</button>
+    </div>
+  </section>
+</main>
+
+<!-- Crawlable content for search engines and first-time visitors -->
+<article class="article">
+  <section class="blk" id="how">
+    <h2>How it works</h2>
+    <p class="lead">Set up once. After that, one tap per job.</p>
+    <ol class="how">
+      <li><b>Choose your vehicle</b><span>Search your motorcycle, scooter or car in Setup. More than 1,600 models are listed.</span></li>
+      <li><b>Get its schedule</b><span>Washing, oil, chain, brakes, coolant and more are filled in for your type of vehicle. Change any interval to match your manual.</span></li>
+      <li><b>Tick jobs off</b><span>Tick a job when it is done. You see the days left until the next one, and overdue jobs turn red.</span></li>
+    </ol>
+  </section>
+
+  <section class="blk" id="vehicles">
+    <h2>Made for every kind of vehicle</h2>
+    <p class="lead">The schedule changes with what you ride or drive.</p>
+    <div class="kinds">
+      <div class="kind"><h3>Motorcycles</h3><p>Chain lubrication, oil and filter, brake pads and fluid, coolant for liquid-cooled engines. Belt and shaft drive bikes skip the chain.</p></div>
+      <div class="kind"><h3>Scooters</h3><p>Oil, gear oil, air filter, drive belt and variator checks.</p></div>
+      <div class="kind"><h3>Cars</h3><p>Separate petrol and diesel schedules with oil, filters, tyre rotation, brakes, coolant and spark plugs or fuel filter.</p></div>
+      <div class="kind"><h3>Electric vehicles</h3><p>No oil or chain. Battery health checks, brakes, coolant, tyres and cabin filter instead.</p></div>
+    </div>
+  </section>
+
+  <section class="blk" id="schedule">
+    <h2>Typical maintenance intervals</h2>
+    <p class="lead">Starting points for a motorcycle. Your owner's manual has the exact figures for your model.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Job</th><th>How often</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td>Washing</td><td>Every 14 days</td><td>Removes dirt and salt that cause rust and wear.</td></tr>
+          <tr><td>Chain lubrication</td><td>Every 10 days, and after rain</td><td>Reduces chain and sprocket wear.</td></tr>
+          <tr><td>Tyre pressure</td><td>Every 14 days</td><td>Better grip, handling and tyre life.</td></tr>
+          <tr><td>Engine oil</td><td>Every 90 to 180 days</td><td>Protects the engine and keeps it clean.</td></tr>
+          <tr><td>Air filter</td><td>Every 120 to 365 days</td><td>Helps fuel economy and throttle response.</td></tr>
+          <tr><td>Brake pads</td><td>Every 90 to 180 days</td><td>Worn pads reduce stopping power.</td></tr>
+          <tr><td>Coolant</td><td>Every 730 days</td><td>Prevents overheating and corrosion.</td></tr>
+          <tr><td>Battery</td><td>Every 180 days</td><td>Catches weak starts early.</td></tr>
+          <tr><td>General service</td><td>Every 180 days</td><td>A full inspection finds small problems early.</td></tr>
+          <tr><td>Brake fluid</td><td>Every 730 days</td><td>Old fluid absorbs moisture and weakens braking.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="blk" id="popular-vehicles">
+    <h2>Popular vehicles</h2>
+    <p class="lead">Tap a vehicle to load its schedule.</p>
+    <div class="popular" id="popular"></div>
+  </section>
+
+  <section class="blk" id="faq">
+    <h2>Questions</h2>
+    <details><summary>How does RideKeep set up my vehicle's schedule?</summary><p>Search for your vehicle in Setup. RideKeep applies a typical maintenance schedule for that type of vehicle, such as a liquid-cooled sport bike or a diesel car. You can edit any interval to match your owner's manual.</p></details>
+    <details><summary>How often should I service my motorcycle?</summary><p>Most bikes need a general service every 6 months or every 5,000 to 10,000 km, whichever comes first. Your owner's manual has the exact interval for your model.</p></details>
+    <details><summary>How often should I lubricate my motorcycle chain?</summary><p>A common rule is every 500 km, and after riding in the rain. For regular riders that is roughly every 10 days.</p></details>
+    <details><summary>How often should I change engine oil?</summary><p>Typically every 3 to 6 months or 3,000 to 10,000 km depending on the vehicle and oil type. Follow your manual if it says otherwise.</p></details>
+    <details><summary>Does RideKeep store my data online?</summary><p>No. Your checklist is saved in your own browser on your own device. Nothing is uploaded to a server.</p></details>
+  </section>
+</article>
+
+<footer>
+  <div class="in">
+    <b>RideKeep</b>
+    <p>A free maintenance tracker for motorcycles, scooters and cars. Your data stays on your device and is never uploaded.</p>
+    <p>Schedules are general guidance based on vehicle type. Always follow your manufacturer's owner's manual where it differs. Vehicle and brand names are trademarks of their owners and are used only to identify vehicles.</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   RideKeep vehicle database (inside index.html)
+   Edit this block freely.
+
+   ADD A VEHICLE: add a line inside GROUPS or MORE:
+     ['Brand', 'type', 'Model A,Model B,Model C'],
+   type codes:
+     b125 commuter bike | b150 sport bike (air/oil cooled) | bBig liquid-cooled/performance/touring
+     bRE cruiser/heritage | sc scooter | evs electric scooter/bike
+     carP petrol car | carD diesel car | ev electric car
+
+   EXACT INTERVALS FOR ONE MODEL (from its owner's manual), in days:
+     in OVR add:  'Yamaha R15 V4': 'oil:120,coolant:730',
+   job ids: wash chain tyre oil oilfilter air cabin cables brakepad brakefluid
+            coolant spark fuelfilter battery service gear belt rotation bmon drive
+
+   BELT/SHAFT DRIVE bikes (no chain): add the full name to NOCHAIN.
+   ============================================================ */
+/* Vehicle database: [brand, type, comma-separated models] */
+var GROUPS = [
+ ['Hero','b125','Splendor Plus,Super Splendor,HF Deluxe,Passion Pro,Glamour,Xtreme 125R'],
+ ['Hero','b150','Xtreme 160R,Xpulse 200 4V,Xtreme 200S'],
+ ['Hero','bBig','Karizma XMR 210'],
+ ['Hero','sc','Maestro Edge 125,Destini 125,Pleasure Plus,Xoom 110'],
+ ['Honda','b125','Shine 125,Shine 100,SP 125,Livo'],
+ ['Honda','b150','Unicorn,Hornet 2.0,CB200X,SP 160'],
+ ['Honda','bRE','CB350,CB350RS'],
+ ['Honda','bBig','CB300R,CB500X,CB650R,CBR650R,Africa Twin,CBR1000RR-R,Gold Wing'],
+ ['Honda','sc','Activa 6G,Activa 125,Dio,Dio 125'],
+ ['TVS','b125','Raider 125,Radeon,Star City Plus,Sport'],
+ ['TVS','b150','Apache RTR 160,Apache RTR 160 4V,Apache RTR 180,Apache RTR 200 4V'],
+ ['TVS','bBig','Apache RR 310,Apache RTR 310'],
+ ['TVS','sc','Jupiter,Jupiter 125,Ntorq 125,Scooty Pep Plus,Zest'],
+ ['TVS','evs','iQube'],
+ ['Bajaj','b125','Platina 100,Platina 110,CT 110,CT 125X,Pulsar 125,Freedom 125'],
+ ['Bajaj','b150','Pulsar 150,Pulsar N150,Pulsar N160,Pulsar P150,Avenger Street 160,Avenger Cruise 220,Pulsar 220F'],
+ ['Bajaj','bBig','Pulsar NS200,Pulsar NS160,Pulsar RS200,Pulsar N250,Pulsar F250,Dominar 250,Dominar 400,Pulsar NS400Z'],
+ ['Bajaj','evs','Chetak'],
+ ['Yamaha','b150','FZ-S Fi,FZ-X,FZ 25,Fazer 25'],
+ ['Yamaha','bBig','R15 V4,R15M,MT-15,R3,MT-03,MT-07,MT-09,YZF-R6,YZF-R1,Tenere 700'],
+ ['Yamaha','sc','Fascino 125,RayZR 125,Aerox 155'],
+ ['Suzuki','b150','Gixxer,Gixxer SF,Gixxer 250,Gixxer SF 250,V-Strom SX'],
+ ['Suzuki','bBig','V-Strom 650,V-Strom 1050,GSX-R750,GSX-R1000,Hayabusa,GSX-8S'],
+ ['Suzuki','sc','Access 125,Burgman Street,Avenis'],
+ ['KTM','bBig','125 Duke,200 Duke,250 Duke,390 Duke,890 Duke,RC 125,RC 200,RC 390,250 Adventure,390 Adventure,1290 Super Adventure'],
+ ['Royal Enfield','bRE','Classic 350,Bullet 350,Hunter 350,Meteor 350,Himalayan 411,Scram 411,Interceptor 650,Continental GT 650,Super Meteor 650,Shotgun 650,Bear 650,Classic 650'],
+ ['Royal Enfield','bBig','Himalayan 450,Guerrilla 450'],
+ ['Kawasaki','bBig','Ninja 300,Ninja 400,Ninja 500,Ninja 650,Ninja ZX-6R,Ninja ZX-10R,Ninja H2,Z400,Z650,Z900,Versys 650,Versys 1000,Vulcan S,W175'],
+ ['Harley-Davidson','bRE','X440,Iron 883,Fat Boy,Street Glide,Road King,Softail Standard'],
+ ['Harley-Davidson','bBig','Street 750,Sportster S,Nightster,Pan America 1250,LiveWire'],
+ ['Triumph','bBig','Speed 400,Scrambler 400 X,Speed twin 900,Street Triple,Speed Triple,Bonneville T100,Bonneville T120,Tiger 900,Tiger 1200,Trident 660,Rocket 3'],
+ ['Ducati','bBig','Monster,Panigale V2,Panigale V4,Scrambler,Multistrada V4,Streetfighter V2,Diavel,Hypermotard,DesertX'],
+ ['BMW','bBig','G 310 R,G 310 GS,F 850 GS,R 1250 GS,R nineT,S 1000 RR,S 1000 R,M 1000 RR,K 1600 GT'],
+ ['Jawa','bBig','42,Perak,350,42 Bobber'],
+ ['Yezdi','bBig','Roadster,Scrambler,Adventure'],
+ ['Aprilia','bBig','RS 457,Tuono 457,RSV4,Tuono V4'],
+ ['Aprilia','sc','SR 160,SR 125,Storm 125'],
+ ['Vespa','sc','LX 125,SXL 150,VXL 150,Elegante 150'],
+ ['Husqvarna','bBig','Svartpilen 250,Vitpilen 250,Svartpilen 401'],
+ ['Ola','evs','S1 Pro,S1 Air,S1 X'],
+ ['Ather','evs','450X,450S,Rizta'],
+ ['Revolt','evs','RV400'],
+
+ ['Maruti Suzuki','carP','Alto K10,S-Presso,Celerio,WagonR,Swift,Dzire,Baleno,Ignis,Fronx,Brezza,Grand Vitara,Ertiga,XL6,Jimny,Eeco,Ciaz,Invicto'],
+ ['Hyundai','carP','Grand i10 Nios,i20,i20 N Line,Aura,Exter,Venue,Verna,Creta,Alcazar,Tucson'],
+ ['Hyundai','carD','Creta (Diesel),Venue (Diesel),Verna (Diesel),Alcazar (Diesel)'],
+ ['Hyundai','ev','Ioniq 5,Kona Electric'],
+ ['Tata','carP','Tiago,Tigor,Altroz,Punch,Nexon,Curvv'],
+ ['Tata','carD','Nexon (Diesel),Altroz (Diesel),Harrier,Safari,Curvv (Diesel)'],
+ ['Tata','ev','Nexon EV,Punch EV,Tiago EV,Tigor EV,Curvv EV'],
+ ['Mahindra','carP','Thar (Petrol),XUV700 (Petrol),XUV 3XO,XUV300,Scorpio-N (Petrol)'],
+ ['Mahindra','carD','Thar (Diesel),XUV700 (Diesel),Scorpio-N (Diesel),Scorpio Classic,Bolero,Bolero Neo,Marazzo,XUV 3XO (Diesel)'],
+ ['Mahindra','ev','XUV400,BE 6,XEV 9e'],
+ ['Toyota','carP','Glanza,Urban Cruiser Hyryder,Innova Hycross,Camry,Corolla,Yaris,Etios'],
+ ['Toyota','carD','Innova Crysta,Fortuner,Hilux,Land Cruiser'],
+ ['Honda','carP','City,Amaze,Elevate,Civic,Accord,CR-V,Jazz,WR-V'],
+ ['Kia','carP','Seltos,Sonet,Carens,Carnival'],
+ ['Kia','carD','Seltos (Diesel),Sonet (Diesel),Carens (Diesel)'],
+ ['Kia','ev','EV6,EV9,Carens Clavis EV'],
+ ['Renault','carP','Kwid,Triber,Kiger,Duster'],
+ ['Nissan','carP','Magnite,Kicks,Micra,Sunny'],
+ ['Skoda','carP','Kushaq,Slavia,Kylaq,Octavia,Superb,Kodiaq'],
+ ['Volkswagen','carP','Polo,Virtus,Taigun,Tiguan,Vento,Golf'],
+ ['MG','carP','Hector,Astor,Gloster'],
+ ['MG','ev','ZS EV,Comet EV,Windsor EV'],
+ ['Citroen','carP','C3,C3 Aircross,Basalt'],
+ ['Jeep','carD','Compass,Meridian,Wrangler'],
+ ['Ford','carP','Figo,EcoSport,Mustang,F-150'],
+ ['Ford','carD','Endeavour,EcoSport (Diesel),Ranger'],
+ ['Tesla','ev','Model 3,Model Y,Model S,Model X,Cybertruck'],
+ ['BYD','ev','Atto 3,Seal,Sealion 7,Dolphin,Emax 7'],
+ ['Nissan','ev','Leaf,Ariya'],
+ ['BMW','carP','2 Series,3 Series,5 Series,7 Series,X1,X3,X5,X7'],
+ ['Mercedes-Benz','carP','A-Class,C-Class,E-Class,S-Class,GLA,GLC,GLE,GLS'],
+ ['Audi','carP','A3,A4,A6,Q3,Q5,Q7'],
+ ['Volvo','carP','XC40,XC60,XC90,S90'],
+ ['Land Rover','carD','Defender,Discovery,Range Rover Evoque,Range Rover Velar'],
+ ['Porsche','carP','911,Cayenne,Macan,Panamera,718 Cayman'],
+ ['Lexus','carP','ES,NX,RX,LX']
+];
+
+/* Per-model overrides from the manufacturer's manual: 'Full Vehicle Name': 'id:days,id:days'
+   Ids: wash chain tyre oil oilfilter air cabin cables brakepad brakefluid coolant spark fuelfilter battery service gear belt rotation bmon drive
+   Example: 'Yamaha R15 V4': 'oil:120,coolant:730'  (values are in days) */
+var OVR = {
+};
+
+/* Vehicles with belt or shaft drive instead of a chain */
+var NOCHAIN = ['Harley-Davidson Fat Boy','Harley-Davidson Street Glide','Harley-Davidson Road King','Harley-Davidson Softail Standard','Harley-Davidson Iron 883','Harley-Davidson Sportster S','Harley-Davidson Nightster','Honda Gold Wing','BMW R 1250 GS','BMW R nineT','BMW K 1600 GT','BMW R 1300 GS','BMW R 1250 RT','BMW R 1250 R','BMW R 1250 RS','BMW R 18','BMW R 12 nineT','BMW R 12','BMW R 1200 GS','BMW R 1200 RT','Triumph Rocket 3','Moto Guzzi V7 Stone','Moto Guzzi V7 Special','Moto Guzzi V9 Bobber','Moto Guzzi V9 Roamer','Moto Guzzi V85 TT','Moto Guzzi V100 Mandello','Moto Guzzi California 1400','Moto Guzzi Audace','Moto Guzzi Stelvio'];
+
+
+var MORE = [
+ /* Motorcycles and scooters */
+ ['Yamaha','b125','Factor 125,YBR 125,Libero 125,Sirius'],
+ ['Yamaha','b150','FZ V3,FZ-S V3,Saluto,XTZ 150 Crosser,Fazer 150,Sniper 150,Exciter 150,Exciter 155,MX King,V-Ixion,Byson,Xabre'],
+ ['Yamaha','bBig','R15 V3,R15S,R7,XSR155,XSR700,XSR900,Tracer 7,Tracer 9 GT,Fazer 250,XTZ 250 Lander,MT-125,YZF-R125,XT250,WR155R'],
+ ['Yamaha','sc','NMAX 155,XMAX 300,Mio i 125,TMAX,Lexi,Janus,Grande,FreeGo,Nozza,Fino,Filano,Mio Gravis,Force 155,Jog,BWS 125,Majesty S,Tricity 125,Tricity 155,Tricity 300,Zuma 125'],
+ ['Honda','b125','CB125R,CB125F,CD 110 Dream,Dream Yuga,CG 125,Biz 125,Pop 110i,Wave 110,Wave 125,Wave Alpha,Supra X 125,Blade 125,Revo,Win 100,Future 125,Super Cub 110,Super Cub 125,Super Cub C125,Monkey,Dax'],
+ ['Honda','b150','CB Hornet 160R,CB Unicorn 160,CBR 150R,CB150R,XR150L,CG 150 Titan,CG 160 Titan,Bros 160,Fan 160,NXR 160'],
+ ['Honda','bBig','CBR250R,CBR300R,CRF250L,CRF300L,Rebel 300,Rebel 500,Rebel 1100,CB500F,CBR500R,CB650F,CB750 Hornet,XL750 Transalp,NC750X,CB1000R,CB1000 Hornet,CBR600RR,CBR1000RR,CB 300F Twister,XRE 300'],
+ ['Honda','sc','Forza 350,Forza 750,PCX 125,PCX 160,ADV 160,SH 125,SH 350,Vario 125,Vario 160,Scoopy,Grazia,Aviator,Activa 5G,Activa 3G,Click 125,Click 160,Beat,Genio,Giorno,Ruckus,Metropolitan,Zoomer X'],
+ ['Honda','evs','EM1 e:,Activa e:,QC1'],
+ ['Hero','b125','Passion Plus,Splendor iSmart,CD Deluxe,Glamour Xtec,HF 100'],
+ ['Hero','b150','Hunk,Xpulse 200T,Achiever 150'],
+ ['Hero','bRE','Mavrick 440'],
+ ['Hero','evs','Vida V1,Vida V2,Vida VX2'],
+ ['TVS','b150','Apache RTR 165 RP,Ronin'],
+ ['TVS','sc','Zest 110,Wego,Pep Plus'],
+ ['TVS','evs','iQube S,iQube ST,Orbiter'],
+ ['Bajaj','b125','Pulsar NS125,Pulsar 135,Discover 125,Discover 100,Bajaj V15,CT 100,Boxer BM 150'],
+ ['Bajaj','b150','Pulsar 180,Pulsar 180F,Discover 150,V12'],
+ ['Bajaj','evs','Chetak 2901,Chetak 3501,Chetak Premium'],
+ ['Royal Enfield','bRE','Thunderbird 350,Thunderbird 500,Classic 500,Bullet 500,Electra,Goan Classic 350'],
+ ['Royal Enfield','evs','Flying Flea C6,Flying Flea S6'],
+ ['Kawasaki','bBig','Ninja 250,Z250,Z300,Z500,Z1000,Z H2,Ninja ZX-4R,Ninja ZX-25R,Ninja 1000SX,Ninja H2 SX,Versys 300,Versys-X 300,KLX230,KLX300,KLR650,Eliminator 400,Eliminator 500,Vulcan 900,Vulcan 1700,Concours 14'],
+ ['Kawasaki','evs','Ninja e-1,Z e-1'],
+ ['Suzuki','b125','Hayate 125,Smash 115,Shogun 125'],
+ ['Suzuki','b150','Intruder 150,Gixxer 155,GSX-R150,GSX-S150,Raider R150,Satria F150'],
+ ['Suzuki','bBig','GSX-250R,GSX-S750,GSX-S950,GSX-S1000,GSX-S1000GT,GSX-8R,DL250,V-Strom 800 DE,SV650,Katana,Boulevard M109R'],
+ ['Suzuki','sc','Address 110,Burgman 400,Burgman 650'],
+ ['KTM','bBig','690 SMC R,690 Enduro R,790 Duke,790 Adventure,890 Adventure,990 Duke,1290 Super Duke R,1390 Super Duke R'],
+ ['Husqvarna','bBig','Vitpilen 401,Norden 901,701 Enduro,701 Supermoto,Svartpilen 801,Vitpilen 801'],
+ ['Triumph','bBig','Thruxton RS,Speed Twin 1200,Scrambler 1200,Scrambler 900,Bonneville Bobber,Bonneville Speedmaster,Street Twin,Street Scrambler,Tiger Sport 660,Tiger 850 Sport,Tiger 1200 GT,Daytona 660,Street Triple RS,Speed Triple 1200 RS'],
+ ['Ducati','bBig','Monster 937,Monster SP,Monster 821,Panigale V4 S,Panigale V4 R,Panigale V2 S,Streetfighter V4,Hypermotard 950,Hypermotard 698 Mono,Multistrada V2,Multistrada V4 S,Multistrada 950,DesertX Rally,Scrambler Icon,Scrambler Full Throttle,Scrambler Nightshift,Supersport 950,XDiavel,Diavel V4'],
+ ['BMW','bBig','G 310 RR,F 750 GS,F 900 R,F 900 XR,F 900 GS,R 1300 GS,R 1250 RT,R 1250 R,R 1250 RS,R 18,R 12 nineT,R 12,S 1000 XR,M 1000 R,R 1200 GS,R 1200 RT,K 1300 R'],
+ ['BMW','sc','C 400 GT,C 400 X,C 650 Sport'],
+ ['BMW','evs','CE 04'],
+ ['Indian','bRE','Scout,Scout Bobber,Chief,Chief Dark Horse,Super Chief,Chieftain,Springfield,Roadmaster,Challenger,Pursuit,FTR,Sport Chief,101 Scout,Scout Rogue'],
+ ['Moto Guzzi','bRE','V7 Stone,V7 Special,V9 Bobber,V9 Roamer,V85 TT,California 1400,Audace'],
+ ['Moto Guzzi','bBig','V100 Mandello,Stelvio'],
+ ['MV Agusta','bBig','Brutale 800,Brutale 1000,F3 800,F4,Dragster 800,Turismo Veloce,Superveloce 800,Enduro Veloce,Rush 1000,Lucky Explorer 9.5'],
+ ['Benelli','bBig','TNT 25,TNT 300,TNT 600i,TRK 251,TRK 502,TRK 502X,TRK 702,Leoncino 250,Leoncino 500,Leoncino 800,502C,752S,302S'],
+ ['Benelli','bRE','Imperiale 400'],
+ ['CFMoto','bBig','250NK,300NK,300SR,450SR,450MT,650NK,650MT,650GT,700CL-X,800MT,800NK'],
+ ['Keeway','b125','SR125,RKF 125'],
+ ['Keeway','bBig','K-Light 250V,V302C,K300N,K300 SF,SR250'],
+ ['QJ Motor','bBig','SRK 400,SRV 300,SRT 550,SRK 600,SRV 550'],
+ ['Zontes','bBig','350 T,350 D,350 R,350 X,310 T,310 X,310 V'],
+ ['Voge','bBig','300 DS,300R,500 DS,525 R,650 DS,300 Rally'],
+ ['Piaggio','sc','Liberty 125,Medley 125,Beverly 300,MP3 500,Zip,Fly'],
+ ['Kymco','sc','Agility 125,Like 125,Downtown 350i,Xciting 400i,People S 125,AK 550,Super 8,Dink'],
+ ['SYM','sc','Jet 14,Symphony,Cruisym 300,Joyride,Maxsym 400,Fiddle'],
+ ['Peugeot','sc','Kisbee,Django,Speedfight,Pulsion'],
+ ['Vespa','sc','Primavera,Sprint,GTS 300,GTS 125,946'],
+ /* Electric motorcycles and scooters */
+ ['Zero','evs','SR/F,SR/S,S,DS,DSR,FX,FXS,SR,DSR/X'],
+ ['Energica','evs','Ego,Eva Ribelle,Experia,Eva EsseEsse9'],
+ ['LiveWire','evs','One,S2 Del Mar,S2 Mulholland'],
+ ['Sur-Ron','evs','Light Bee X,Storm Bee,Ultra Bee'],
+ ['Ultraviolette','evs','F77,F77 Mach 2,Tesseract'],
+ ['Revolt','evs','RV400 BRZ,RV1'],
+ ['Oben','evs','Rorr'],
+ ['Tork','evs','Kratos,Kratos R'],
+ ['Matter','evs','Aera 5000'],
+ ['Ola','evs','Roadster X,Roadster,Roadster Pro,S1 Pro Plus,S1 Pro Gen 3'],
+ ['Ather','evs','450 Apex,450S,Rizta Z'],
+ ['Simple Energy','evs','One,Dot One'],
+ ['River','evs','Indie'],
+ ['Okinawa','evs','Praise Pro,iPraise+,R30,Okhi-90'],
+ ['Ampere','evs','Magnus EX,Magnus Neo,Reo,Nexus,Primus'],
+ ['Pure EV','evs','EPluto 7G,ETrance Neo'],
+ ['Kinetic Green','evs','Zulu,E-Luna'],
+ ['Yadea','evs','C1S,G5,T9'],
+ ['NIU','evs','NQi GTS,NQi Sport,MQi+ Sport,UQi GT,KQi3 Sport,XQi3'],
+ ['Gogoro','evs','S2,S3,Viva,Crossover,Pulse'],
+ ['Segway','evs','E110,E125,E300'],
+ ['Super Soco','evs','CPx,TC Max,TS Street Hunter,CUx'],
+ ['Horwin','evs','EK3,SK3,SK5'],
+ ['Silence','evs','S01,S04'],
+ ['Stark','evs','VARG'],
+ ['Damon','evs','HyperSport'],
+ ['Lightning','evs','LS-218'],
+ /* Cars: petrol, diesel and hybrid */
+ ['Maruti Suzuki','carP','Maruti 800,Zen,Esteem,Omni,Gypsy,A-Star,Ritz,Estilo,Alto 800,Baleno RS,Victoris'],
+ ['Maruti Suzuki','carD','Swift (Diesel),Dzire (Diesel),Ertiga (Diesel),Vitara Brezza (Diesel),S-Cross (Diesel),Ciaz (Diesel),Baleno (Diesel)'],
+ ['Suzuki','carP','Swift (Global),Vitara,S-Cross,SX4,Jimny (Global),Ignis (Global),Baleno (Global),Celerio (Global),Ertiga (Global),Spacia,Hustler,Every,Solio,Alto (Japan),Across'],
+ ['Hyundai','carP','Eon,Santro,Xcent,Elite i20,Accent,Elantra,Sonata,Kona,Santa Fe,Palisade,Bayon,i30,i10,Staria,Veloster,Getz'],
+ ['Hyundai','carD','Elantra (Diesel),Santa Fe (Diesel),Tucson (Diesel),Palisade (Diesel),i20 (Diesel),Grand i10 (Diesel)'],
+ ['Kia','carP','Picanto,Rio,Ceed,Forte,K5,K8,Sportage,Sorento,Telluride,Stinger,Soul,Stonic,Niro,Syros'],
+ ['Kia','carD','Sportage (Diesel),Sorento (Diesel),Carnival (Diesel),Ceed (Diesel)'],
+ ['Tata','carP','Nano,Zest,Bolt,Indica,Sierra'],
+ ['Tata','carD','Hexa,Sumo,Aria,Indigo,Indica (Diesel),Sierra (Diesel)'],
+ ['Mahindra','carP','KUV100,XUV500 (Petrol),Alturas G4 (Petrol)'],
+ ['Mahindra','carD','TUV300,Xylo,Quanto,Verito,Alturas G4,XUV500,Scorpio,Scorpio Getaway,Bolero Camper'],
+ ['Toyota','carP','Corolla Cross,Corolla Altis,RAV4,Highlander,Land Cruiser Prado,Yaris Cross,Aygo X,C-HR,Crown,Prius,Supra,GR86,GR Yaris,GR Corolla,Tacoma,Tundra,Sienna,4Runner,Sequoia,Vios,Avanza,Rush,Raize,Veloz,Agya,Alphard,Vellfire,Hiace,Land Cruiser 70'],
+ ['Toyota','carD','Hilux Revo,Land Cruiser 300,Land Cruiser Prado (Diesel),Innova (Diesel),Fortuner Legender,Corolla (Diesel),Avensis (Diesel)'],
+ ['Honda','carP','Brio,HR-V,BR-V,Civic Type R,Pilot,Passport,Odyssey,Ridgeline,Fit,Insight,Legend,N-Box,Vezel,Freed,Stepwgn,Mobilio'],
+ ['Mazda','carP','Mazda2,Mazda3,Mazda6,CX-3,CX-30,CX-5,CX-50,CX-60,CX-70,CX-80,CX-90,MX-5 Miata,RX-8'],
+ ['Mazda','carD','CX-5 (Diesel),Mazda6 (Diesel),BT-50'],
+ ['Mitsubishi','carP','Lancer,Mirage,Attrage,Outlander,Eclipse Cross,ASX,Xpander,Xforce,Pajero Sport'],
+ ['Mitsubishi','carD','Pajero Sport (Diesel),Triton,L200,Pajero,Montero'],
+ ['Subaru','carP','Impreza,Legacy,Outback,Forester,Crosstrek,XV,WRX,BRZ,Ascent,Levorg'],
+ ['Isuzu','carD','D-Max,MU-X,D-Max V-Cross'],
+ ['Chevrolet','carP','Spark,Sail,Beat,Cruze,Aveo,Malibu,Camaro,Corvette,Trailblazer,Equinox,Traverse,Tahoe,Suburban,Silverado 1500,Colorado,Captiva,Tracker,Onix,Cobalt'],
+ ['Chevrolet','carD','Trailblazer (Diesel),Colorado (Diesel),Silverado 2500HD,Cruze (Diesel),Captiva (Diesel)'],
+ ['Dodge','carP','Charger,Challenger,Durango,Journey,Dart'],
+ ['Ram','carP','1500'],
+ ['Ram','carD','2500,3500'],
+ ['Chrysler','carP','300,Pacifica,Voyager'],
+ ['Jeep','carP','Wrangler (Petrol),Grand Cherokee,Cherokee,Renegade,Gladiator,Compass (Petrol)'],
+ ['Ford','carP','Fiesta,Focus,Mondeo,Fusion,Escape,Edge,Explorer,Bronco,Bronco Sport,Maverick,Puma,Kuga,Ranger Raptor,Expedition,Transit'],
+ ['Ford','carD','Transit (Diesel),F-250 Super Duty,Everest,Kuga (Diesel),Fiesta (Diesel),Figo (Diesel)'],
+ ['Nissan','carP','Altima,Sentra,Versa,Rogue,Murano,Pathfinder,Frontier,Titan,Juke,Qashqai,X-Trail,Note,370Z,GT-R,Z,Patrol'],
+ ['Nissan','carD','Navara,Patrol (Diesel),Terra,Qashqai (Diesel),X-Trail (Diesel)'],
+ ['Renault','carP','Clio,Captur,Megane,Arkana,Austral,Koleos,Sandero,Logan,Symbioz,Fluence,Pulse,Scala'],
+ ['Renault','carD','Duster (Diesel),Captur (Diesel),Megane (Diesel),Koleos (Diesel),Kadjar (Diesel)'],
+ ['Dacia','carP','Sandero,Sandero Stepway,Duster,Jogger,Logan,Bigster'],
+ ['Peugeot','carP','108,208,2008,308,3008,408,5008,508,Rifter,Partner'],
+ ['Peugeot','carD','308 (Diesel),3008 (Diesel),508 (Diesel),5008 (Diesel),208 (Diesel)'],
+ ['Citroen','carP','C1,C4,C5 Aircross,C5 X,Berlingo'],
+ ['Fiat','carP','Panda,500,500X,Tipo,Punto,Linea,Doblo,Strada,Toro,Argo,Mobi,Pulse,Fastback'],
+ ['Alfa Romeo','carP','Giulia,Stelvio,Giulietta,Tonale,MiTo,4C,Junior'],
+ ['Opel','carP','Corsa,Astra,Mokka,Grandland,Crossland,Insignia'],
+ ['Vauxhall','carP','Corsa,Astra,Mokka,Grandland,Crossland,Insignia'],
+ ['Seat','carP','Ibiza,Leon,Arona,Ateca,Tarraco,Alhambra'],
+ ['Cupra','carP','Formentor,Leon,Ateca'],
+ ['Mini','carP','Cooper,Cooper S,Clubman,Countryman,John Cooper Works'],
+ ['Skoda','carP','Fabia,Scala,Kamiq,Karoq,Rapid'],
+ ['Volkswagen','carP','Golf GTI,Passat,Jetta,Arteon,T-Roc,T-Cross,Touareg,Caddy,Up,Polo GTI,Atlas,Taos,Beetle,Lavida,Santana'],
+ ['Volkswagen','carD','Amarok,Passat (Diesel),Tiguan (Diesel),Touareg (Diesel),Golf (Diesel),Transporter T6'],
+ ['Mercedes-Benz','carP','B-Class,CLA,CLS,GLB,G-Class,AMG GT,SL,SLC,V-Class,CLE,GLC Coupe,Maybach S-Class'],
+ ['Mercedes-Benz','carD','C 220d,E 220d,GLC 220d,GLE 300d,Sprinter'],
+ ['BMW','carP','1 Series,4 Series,6 Series,8 Series,X2,X4,X6,Z4,M2,M3,M4,M5,XM,i8'],
+ ['BMW','carD','320d,330d,520d,X3 xDrive20d,X5 xDrive30d'],
+ ['Audi','carP','A1,A5,A7,A8,Q2,Q8,TT,R8,RS3,RS5,RS6,RS7,S3,S4,S5,RS Q8'],
+ ['Audi','carD','A4 TDI,A6 TDI,Q5 TDI,Q7 TDI'],
+ ['Volvo','carP','S60,V60,V90,XC70'],
+ ['Volvo','carD','XC60 (Diesel),XC90 (Diesel),V60 (Diesel)'],
+ ['Jaguar','carP','XE,XF,XJ,F-Pace,E-Pace,F-Type'],
+ ['Land Rover','carD','Range Rover,Range Rover Sport,Discovery Sport'],
+ ['Porsche','carP','718 Boxster,911 GT3,Cayenne Coupe'],
+ ['Lexus','carP','IS,GS,LS,UX,GX,RC,LC'],
+ ['Genesis','carP','G70,G80,G90,GV70,GV80'],
+ ['Infiniti','carP','Q50,Q60,QX50,QX60,QX80'],
+ ['Acura','carP','ILX,TLX,RDX,MDX,Integra,NSX'],
+ ['Cadillac','carP','CT4,CT5,XT4,XT5,XT6,Escalade'],
+ ['Lincoln','carP','Corsair,Nautilus,Aviator,Navigator'],
+ ['Buick','carP','Encore,Enclave,Envision'],
+ ['GMC','carP','Sierra 1500,Yukon,Acadia,Terrain,Canyon'],
+ ['Ferrari','carP','296 GTB,F8 Tributo,SF90,Roma,Portofino,812 Superfast,Purosangue,488 GTB,458 Italia,California,12Cilindri'],
+ ['Lamborghini','carP','Huracan,Urus,Aventador,Revuelto,Gallardo'],
+ ['Maserati','carP','Ghibli,Levante,Quattroporte,MC20,GranTurismo,Grecale'],
+ ['Bentley','carP','Continental GT,Flying Spur,Bentayga'],
+ ['Rolls-Royce','carP','Ghost,Phantom,Cullinan,Wraith,Dawn'],
+ ['Aston Martin','carP','DB11,DB12,Vantage,DBX,DBS'],
+ ['McLaren','carP','720S,750S,570S,GT,Artura'],
+ ['Lotus','carP','Emira,Evora,Elise,Exige'],
+ ['Geely','carP','Coolray,Emgrand,Azkarra,Okavango,Monjaro,Tugella,Atlas'],
+ ['Chery','carP','Tiggo 4,Tiggo 7 Pro,Tiggo 8,Arrizo 5,Omoda 5,Jaecoo 7'],
+ ['Haval','carP','H6,Jolion,Dargo,H9'],
+ ['GWM','carD','Tank 300,Tank 500'],
+ ['Changan','carP','CS35 Plus,CS55 Plus,CS75 Plus,Alsvin,Hunter'],
+ ['Proton','carP','Saga,Persona,X50,X70,X90,Exora,Iriz,S70'],
+ ['Perodua','carP','Myvi,Axia,Bezza,Alza,Aruz,Ativa,Kancil'],
+ ['MG','carP','MG3,MG5,ZS,HS'],
+ ['Datsun','carP','Go,Redi-Go,Go Plus'],
+ ['Force','carD','Gurkha,Trax'],
+ /* Electric cars */
+ ['Tesla','ev','Roadster,Cybertruck,Semi'],
+ ['Rivian','ev','R1T,R1S,R2'],
+ ['Lucid','ev','Air,Gravity'],
+ ['Polestar','ev','2,3,4'],
+ ['Volvo','ev','EX30,EX40,EC40,EX90,C40 Recharge'],
+ ['Hyundai','ev','Ioniq 6,Ioniq 9,Inster,Creta Electric'],
+ ['Kia','ev','EV3,EV5,Niro EV,Soul EV'],
+ ['Genesis','ev','GV60,GV70 Electrified,G80 Electrified'],
+ ['BMW','ev','i3,i4,i5,i7,iX,iX1,iX3'],
+ ['Mercedes-Benz','ev','EQA,EQB,EQC,EQE,EQS,EQS SUV,CLA Electric'],
+ ['Audi','ev','Q4 e-tron,Q8 e-tron,e-tron GT,Q6 e-tron,A6 e-tron'],
+ ['Porsche','ev','Taycan,Macan Electric'],
+ ['Volkswagen','ev','ID.3,ID.4,ID.5,ID.7,ID. Buzz,e-Golf'],
+ ['Skoda','ev','Enyaq,Elroq'],
+ ['Cupra','ev','Born,Tavascan'],
+ ['Renault','ev','Zoe,Megane E-Tech,5 E-Tech,4 E-Tech'],
+ ['Peugeot','ev','e-208,e-2008,e-308,e-3008'],
+ ['Citroen','ev','e-C3,e-C4,Ami'],
+ ['Fiat','ev','500e'],
+ ['Mini','ev','Cooper SE,Countryman E,Aceman'],
+ ['Toyota','ev','bZ4X,bZ3,Urban Cruiser EV'],
+ ['Lexus','ev','RZ,UX 300e'],
+ ['Subaru','ev','Solterra'],
+ ['Mazda','ev','MX-30,6e'],
+ ['Honda','ev','e,e:Ny1,Prologue'],
+ ['Chevrolet','ev','Bolt EV,Bolt EUV,Equinox EV,Silverado EV,Blazer EV'],
+ ['Ford','ev','Mustang Mach-E,F-150 Lightning'],
+ ['Cadillac','ev','Lyriq,Optiq,Escalade IQ,Celestiq'],
+ ['GMC','ev','Hummer EV,Sierra EV'],
+ ['Jeep','ev','Wagoneer S,Avenger'],
+ ['Jaguar','ev','I-Pace'],
+ ['Lotus','ev','Eletre,Emeya'],
+ ['Rolls-Royce','ev','Spectre'],
+ ['NIO','ev','ET5,ET7,EL6,EL7,ES6,ES8,ET9'],
+ ['XPeng','ev','G6,G9,P7,P7+,Mona M03'],
+ ['Zeekr','ev','001,007,009,X'],
+ ['BYD','ev','Han,Tang,Seagull'],
+ ['Wuling','ev','Air EV,Mini EV,Bingo,Cloud EV'],
+ ['Leapmotor','ev','C10,T03,B10'],
+ ['MG','ev','MG4,MG5 EV,Cyberster'],
+ ['VinFast','ev','VF 3,VF 5,VF 6,VF 7,VF 8,VF 9,VF e34'],
+ ['Smart','ev','#1,#3,EQ fortwo'],
+ ['Ora','ev','Funky Cat'],
+ ['Dacia','ev','Spring'],
+ ['Opel','ev','Corsa-e,Mokka-e,Astra Electric'],
+ ['Fisker','ev','Ocean'],
+ ['Maruti Suzuki','ev','e Vitara'],
+ ['Mahindra','ev','e2o,Verito Electric'],
+ ['Nissan','ev','Leaf e+']
+];
+
+
+</script>
+<script>
+var KEY = 'ridekeepData_v2';
+
+var NAMES = {
+  wash:'Washing', chain:'Chain lubrication', tyre:'Tyre pressure check', oil:'Engine oil change',
+  oilfilter:'Oil filter', air:'Air filter', cabin:'Cabin air filter', cables:'Clutch and brake cable lube',
+  brakepad:'Brake pad inspection', brakefluid:'Brake fluid', coolant:'Coolant', spark:'Spark plug',
+  fuelfilter:'Fuel filter', battery:'Battery check', service:'General service', gear:'Gear oil',
+  belt:'Drive belt and variator check', drive:'Drive belt or shaft inspection', rotation:'Tyre rotation and alignment', bmon:'Battery health check'
+};
+
+/* Typical schedules by vehicle type: id:days */
+var P = {
+  b125:{label:'Commuter motorcycle', t:'wash:14,chain:10,tyre:14,oil:90,air:120,cables:90,brakepad:120,spark:365,battery:180,service:180'},
+  b150:{label:'Sport motorcycle (air or oil cooled)', t:'wash:14,chain:10,tyre:14,oil:90,oilfilter:180,air:120,brakepad:90,brakefluid:730,spark:365,battery:180,service:180'},
+  bBig:{label:'Liquid-cooled performance or touring motorcycle', t:'wash:14,chain:7,tyre:7,oil:120,oilfilter:120,air:180,brakepad:90,brakefluid:730,coolant:730,spark:365,battery:180,service:180'},
+  bRE:{label:'Cruiser or heritage motorcycle', t:'wash:14,chain:10,tyre:14,oil:120,oilfilter:240,air:180,cables:90,brakepad:90,brakefluid:730,spark:365,battery:180,service:180'},
+  sc:{label:'Scooter', t:'wash:14,tyre:14,oil:90,gear:365,air:120,belt:365,brakepad:120,spark:365,battery:180,service:180'},
+  evs:{label:'Electric scooter or motorcycle', t:'wash:14,tyre:14,brakepad:120,brakefluid:730,bmon:90,service:180'},
+  carP:{label:'Petrol car', t:'wash:14,tyre:14,oil:180,air:365,cabin:365,spark:730,brakepad:180,brakefluid:730,coolant:730,rotation:180,battery:180,service:180'},
+  carD:{label:'Diesel car', t:'wash:14,tyre:14,oil:180,air:365,cabin:365,fuelfilter:365,brakepad:180,brakefluid:730,coolant:730,rotation:180,battery:180,service:180'},
+  ev:{label:'Electric car', t:'wash:14,tyre:14,rotation:180,brakepad:365,brakefluid:730,coolant:730,cabin:365,bmon:180,service:365'}
+};
+/* ---- Vehicle profile: worked out automatically from the vehicle name and type ---- */
+var KPD = {light:15, normal:35, heavy:70};          /* default km ridden per day */
+var LUX = ['BMW','Mercedes-Benz','Audi','Volvo','Land Rover','Porsche','Lexus','Jaguar','Mini','Maserati','Bentley','Rolls-Royce','Ferrari','Lamborghini','Aston Martin','McLaren','Genesis','Cadillac','Lotus'];
+var LIQ = /R15|MT-?15|Duke|RC ?\d{3}|Ninja|Dominar|NS ?(200|250|400)|RS ?200|Karizma XMR|Svartpilen|Vitpilen/i;
+function ccClass(cc){ return cc<=125 ? 0 : cc<=250 ? 1 : cc<=450 ? 2 : cc<=800 ? 3 : 4; }
+function profileOf(name, cat){
+  var n = name || '';
+  var p = {cat:cat, cc:null, cls:0, liquid:false, lux:false, tesla:false};
+  if(cat==='b125' || cat==='b150' || cat==='bBig' || cat==='bRE' || cat==='sc'){
+    var m = n.match(/\d{2,4}/g) || [];
+    for(var i=0;i<m.length;i++){ var v = +m[i]; if(v >= 50 && v <= 2500){ p.cc = v; break; } }
+    var dflt = {b125:110, b150:150, bBig:1000, bRE:350, sc:110}[cat];
+    if(p.cc === null && /R15|MT-?15/i.test(n)){ p.cc = 155; }
+    p.cls = ccClass(p.cc === null ? dflt : p.cc);
+    p.liquid = (cat === 'bBig') || LIQ.test(n);
+  }
+  if(cat==='carP' || cat==='carD' || cat==='ev'){
+    LUX.forEach(function(b){ if(n.indexOf(b+' ') === 0) p.lux = true; });
+    p.tesla = (n.indexOf('Tesla ') === 0);
+  }
+  return p;
+}
+/* Kilometre interval for a job, by vehicle profile (null = this job is time based only) */
+function kmFor(p, id){
+  var c = p.cat, k = p.cls, map = {};
+  if(c==='b125' || c==='b150' || c==='bBig' || c==='bRE'){
+    var oil = [3000,4000,5000,6000,8000][k];
+    map = {chain:500, oil:oil, oilfilter:oil*2, air:[8000,10000,10000,12000,12000][k], brakepad:10000,
+           spark:[10000,12000,15000,20000,24000][k], service:[5000,5000,6000,8000,10000][k], coolant:40000};
+  } else if(c==='sc'){
+    map = {oil:[3000,4000,4000,5000,5000][k], gear:10000, air:8000, belt:20000, brakepad:10000, spark:10000, service:[5000,5000,6000,6000,6000][k]};
+  } else if(c==='evs'){
+    map = {brakepad:10000, service:6000};
+  } else if(c==='carP' || c==='carD'){
+    map = p.lux
+      ? {oil:10000, air:30000, cabin:20000, spark:40000, fuelfilter:30000, brakepad:20000, rotation:10000, service:15000}
+      : {oil:10000, air:15000, cabin:15000, spark:30000, fuelfilter:20000, brakepad:20000, coolant:40000, rotation:10000, service:10000};
+  } else if(c==='ev'){
+    map = {rotation:10000, brakepad:30000, service:10000};
+  }
+  return map.hasOwnProperty(id) ? map[id] : null;
+}
+function describeVehicle(p, noChain){
+  var f = [], c = p.cat;
+  if(c==='evs') f.push('No engine oil or spark plugs');
+  else if(c==='ev') f.push(p.tesla ? 'No engine oil and no fixed service schedule from the maker' : 'No engine oil to change');
+  else if(c==='carP' || c==='carD') f.push(p.lux ? 'Premium brand: yearly service with longer gaps' : 'Service about every 10,000 km or 6 months');
+  else {
+    f.push(p.cc ? 'About '+p.cc+' cc' : ['Up to 125 cc','126 to 250 cc','251 to 450 cc','451 to 800 cc','Over 800 cc'][p.cls]);
+    f.push(p.liquid ? 'liquid-cooled (coolant included)' : 'air or oil cooled');
+    f.push(c==='sc' ? 'belt drive with gear oil' : (noChain ? 'belt or shaft drive (no chain lube)' : 'chain drive'));
+  }
+  return f.join(' · ');
+}
+var TYPE_ORDER = ['b125','b150','bBig','bRE','sc','evs','carP','carD','ev'];
+var FACT = {light:1.3, normal:1, heavy:0.75};
+
+var SEGS = {all:'All', moto:'Motorcycles', scooter:'Scooters', car:'Cars', electric:'Electric'};
+function segOf(cat){
+  if(cat==='sc') return 'scooter';
+  if(cat==='carP' || cat==='carD') return 'car';
+  if(cat==='evs' || cat==='ev') return 'electric';
+  return 'moto';
+}
+
+var VEH = [];
+var SEEN = {};
+GROUPS.concat(MORE).forEach(function(g){
+  g[2].split(',').forEach(function(m){
+    var n = g[0] + ' ' + m.trim();
+    if(SEEN[n]) return;
+    SEEN[n] = 1;
+    VEH.push({name:n, cat:g[1], model:m.trim(), s:n.toLowerCase().replace(/[-–]/g,' ')});
+  });
+});
+
+var POPULAR = ['Royal Enfield Classic 350','Royal Enfield Hunter 350','Hero Splendor Plus','Honda Activa 6G','Bajaj Pulsar NS200','TVS Apache RTR 160 4V','Yamaha MT-15','KTM 390 Duke','Yamaha MT-07','Kawasaki Ninja 400','Maruti Suzuki Swift','Hyundai Creta','Tata Nexon','Mahindra Thar (Diesel)','Toyota Fortuner','Honda City','Tesla Model 3'];
+
+var state;
+
+function buildTasks(cat, usage, old, vname){
+  var f = FACT[usage] || 1;
+  var noChain = vname && NOCHAIN.indexOf(vname) >= 0;
+  var p = profileOf(vname, cat);
+  var spec = P[cat].t.split(',');
+  var ov = vname && OVR[vname];
+  if(ov){
+    ov.split(',').forEach(function(o){
+      var a = o.split(':'), hit = false;
+      spec = spec.map(function(s){ if(s.split(':')[0] === a[0]){ hit = true; return o; } return s; });
+      if(!hit) spec.push(o);
+    });
+  }
+  if(p.liquid && (cat==='b125' || cat==='b150') && !/(^|,)coolant:/.test(spec.join(','))) spec.push('coolant:730');
+  if(p.tesla) spec = spec.filter(function(s){ return s.split(':')[0] !== 'service'; });
+  var out = spec.map(function(sp){
+    var a = sp.split(':');
+    var id = a[0], days = +a[1];
+    if(id === 'chain' && noChain){ id = 'drive'; days = 180; }
+    if(p.lux && (id==='oil' || id==='service')) days = 365;
+    var km = kmFor(p, id);
+    return {id:id, name:NAMES[id], days:Math.max(1, Math.round(km ? days : days*f)), km:km};
+  });
+  (old || []).forEach(function(t){ if(t.custom) out.push(t); });
+  return out;
+}
+
+function load(){
+  try { state = JSON.parse(localStorage.getItem(KEY)); } catch(e){ state = null; }
+  if(!state || !state.tasks || !P[state.cat]){
+    state = {bike:'', vehicle:null, cat:'b150', usage:'normal', tasks:null, history:{}, kpd:null, garage:{}, key:'t:b150'};
+    state.tasks = buildTasks(state.cat, state.usage, []);
+  }
+  /* Upgrade data saved before kilometre tracking existed */
+  if(state.kpd === undefined) state.kpd = null;
+  if(!state.garage) state.garage = {};
+  if(!state.key) state.key = keyOf(state.vehicle, state.cat);
+  var f0 = FACT[state.usage] || 1, pr0 = profileOf(state.vehicle, state.cat);
+  state.tasks.forEach(function(t){
+    if(t.km === undefined) t.km = t.custom ? null : kmFor(pr0, t.id);
+  });
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+function today(){
+  var d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function toDate(s){ var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
+function daysBetween(a,b){ return Math.round((toDate(b)-toDate(a))/86400000); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmt(s){ return toDate(s).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}); }
+function plural(n,w){ return n+' '+w+(n===1?'':'s'); }
+
+function hist(id){ return (state.history[id]||[]).slice().sort(); }
+function lastDone(id){ var h=hist(id); return h.length ? h[h.length-1] : null; }
+function daysLeft(t){
+  var l = lastDone(t.id);
+  if(!l) return null;
+  return effDays(t) - daysBetween(l, today());
+}
+
+function fmtKm(n){ return Math.round(n).toLocaleString(); }
+function kpd(){ return state.kpd > 0 ? state.kpd : (KPD[state.usage] || 35); }
+/* Days between jobs: a km rule is turned into days using km ridden per day; the sooner of the two wins */
+function effDays(t){
+  var a = t.days || null, b = t.km ? Math.max(1, Math.round(t.km / kpd())) : null;
+  if(a && b) return Math.min(a, b);
+  return a || b || 1;
+}
+
+function toggle(id, checked){
+  var h = state.history[id] || [];
+  var t = today();
+  if(checked){ if(h.indexOf(t) < 0) h.push(t); }
+  else { h = h.filter(function(x){ return x !== t; }); }
+  state.history[id] = h;
+  save(); render();
+}
+
+function renderHome(){
+  var dueNames = [];
+  var rows = state.tasks.map(function(t){
+    var dl = daysLeft(t), l = lastDone(t.id), cls='', big='', small='', meta='';
+    var doneToday = (l === today());
+    var eff = effDays(t);
+    var parts = [];
+    if(t.km) parts.push(fmtKm(t.km)+' km');
+    if(t.days) parts.push(plural(t.days,'day'));
+    meta = 'Every '+parts.join(' or ');
+    if(t.km && t.days && eff < t.days) meta += ' (about '+plural(eff,'day')+' for you)';
+    else if(t.km && !t.days) meta += ' (about '+plural(eff,'day')+' for you)';
+    meta += l ? '. Last done '+fmt(l)+'.' : '.';
+    if(dl === null){ cls='due new'; big='–'; small='not logged yet'; dueNames.push(t.name); }
+    else if(dl < 0){ cls='due'; big=-dl; small=(dl===-1?'day overdue':'days overdue'); dueNames.push(t.name); }
+    else if(dl === 0){ cls='due'; big='0'; small='due today'; dueNames.push(t.name); }
+    else if(dl <= 3){ cls='soon'; big=dl; small=(dl===1?'day left':'days left'); }
+    else { big=dl; small='days left'; }
+    if(doneToday){ cls='done'; small='days until next'; }
+    var el = (dl === null) ? 100 : Math.max(0, Math.min(100, Math.round((eff - dl) / eff * 100)));
+    return '<li class="row '+cls+'">' +
+      '<label class="check"><input type="checkbox" '+(doneToday?'checked':'')+' aria-label="Mark '+esc(t.name)+' as done today" onchange="toggle(\'' + t.id + '\', this.checked)"><span></span></label>' +
+      '<div class="info"><div class="name">'+esc(t.name)+'</div><div class="meta">'+esc(meta)+'</div></div>' +
+      '<div class="count"><b>'+big+'</b><small>'+small+'</small></div>' +
+      '<div class="rail"><i style="width:'+el+'%"></i></div></li>';
+  });
+  document.getElementById('taskList').innerHTML = rows.join('') || '<li class="empty">No items yet. Add some on the Setup tab.</li>';
+
+  var total = state.tasks.length;
+  var onTime = total - dueNames.length;
+  var pct = total ? Math.round(onTime/total*100) : 0;
+  var color = pct >= 80 ? '#5BD39B' : (pct >= 50 ? '#F0B429' : '#FF6A57');
+  var val = document.getElementById('gaugeVal');
+  val.setAttribute('stroke-dashoffset', (100 - pct).toFixed(1));
+  val.setAttribute('stroke', color);
+  val.style.opacity = pct ? 1 : 0;
+  document.getElementById('needle').style.transform = 'rotate(' + (-135 + pct*2.7).toFixed(1) + 'deg)';
+  document.getElementById('gaugePct').textContent = pct+'%';
+  document.getElementById('gaugeSvg').setAttribute('aria-label','Vehicle health: '+onTime+' of '+total+' items on schedule');
+
+  var att = document.getElementById('attention');
+  if(!total){ att.className='attention'; att.textContent=''; }
+  else if(dueNames.length){ att.className='attention bad'; att.textContent='Needs attention: '+dueNames.slice(0,3).join(', ')+(dueNames.length>3 ? ' and '+(dueNames.length-3)+' more' : '')+'.'; }
+  else { att.className='attention good'; att.textContent='Everything is on schedule.'; }
+
+  document.querySelector('#vehChip small').textContent = state.vehicle ? P[state.cat].label : 'Your vehicle';
+  var lbl = state.bike ? state.bike : (state.vehicle ? state.vehicle : 'Choose your vehicle');
+  document.getElementById('vehLabel').textContent = lbl;
+  return dueNames.length;
+}
+
+function renderStats(dueCount){
+  var total=0, month=0, mp = today().slice(0,7);
+  state.tasks.forEach(function(t){
+    var h = hist(t.id); total += h.length;
+    h.forEach(function(d){ if(d.indexOf(mp)===0) month++; });
+  });
+  document.getElementById('sTotal').textContent = total;
+  document.getElementById('sDue').textContent = dueCount;
+  document.getElementById('sMonth').textContent = month;
+  document.getElementById('sTasks').textContent = state.tasks.length;
+  document.getElementById('statTable').innerHTML = state.tasks.map(function(t){
+    var l = lastDone(t.id);
+    return '<tr><td>'+esc(t.name)+'</td><td>'+hist(t.id).length+'</td><td>'+(l?fmt(l):'Not yet')+'</td></tr>';
+  }).join('');
+}
+
+function renderSetup(){
+  document.getElementById('bikeName').value = state.bike || '';
+  document.getElementById('intervalList').innerHTML = state.tasks.map(function(t){
+    return '<div class="irow"><div class="n">'+esc(t.name)+'</div>' +
+      '<input type="number" min="1" value="'+(t.days||'')+'" placeholder="–" aria-label="Days between '+esc(t.name)+'" onchange="setInt(\''+t.id+'\', \'days\', this.value)"><span class="u">days</span>' +
+      '<input type="number" min="1" value="'+(t.km||'')+'" placeholder="–" aria-label="Kilometres between '+esc(t.name)+'" onchange="setInt(\''+t.id+'\', \'km\', this.value)"><span class="u">km</span>' +
+      '<button class="btn x" aria-label="Remove '+esc(t.name)+'" onclick="delTask(\''+t.id+'\')">&times;</button></div>';
+  }).join('') || '<p style="margin:0;color:var(--muted)">No items. Add one below.</p>';
+
+  document.getElementById('typeChips').innerHTML = TYPE_ORDER.filter(function(k){
+    return !state.seg || state.seg === 'all' || segOf(k) === state.seg;
+  }).map(function(k){
+    var on = (!state.vehicle && state.cat === k);
+    return '<button type="button" class="chip" data-t="'+k+'" aria-pressed="'+on+'">'+esc(P[k].label)+'</button>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('#segChips .chip'), function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-s') === (state.seg || 'all') ? 'true' : 'false');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#usageChips .chip'), function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-u') === state.usage ? 'true' : 'false');
+  });
+
+  var sel = document.getElementById('vsel');
+  sel.hidden = false;
+  var pr = profileOf(state.vehicle, state.cat);
+  var oilT = state.tasks.filter(function(t){ return t.id === 'oil'; })[0];
+  var oilTxt = oilT ? ' Engine oil: every '+(oilT.km ? fmtKm(oilT.km)+' km or ' : '')+plural(oilT.days,'day')+'.' : '';
+  var info = describeVehicle(pr, state.vehicle && NOCHAIN.indexOf(state.vehicle) >= 0);
+  sel.innerHTML = '<b>'+esc(state.vehicle || P[state.cat].label)+'</b>' +
+    (state.vehicle ? esc(P[state.cat].label)+'. ' : 'Generic schedule applied. Search your exact vehicle above to tailor it. ') +
+    esc(info)+'.'+esc(oilTxt)+' Adjust any interval below to match your owner\'s manual.' +
+    '<p class="jl">All '+state.tasks.length+' jobs for this vehicle</p>'+jobsList(state.tasks)+
+    '<button type="button" class="btn" style="margin-top:14px" onclick="show(\'home\')">View my checklist</button>';
+  var kEl = document.getElementById('kpdIn');
+  kEl.placeholder = KPD[state.usage] || 35;
+  if(document.activeElement !== kEl) kEl.value = state.kpd || '';
+}
+
+function applySchedule(){
+  state.tasks = buildTasks(state.cat, state.usage, state.tasks, state.vehicle);
+  save(); render(); renderSetup();
+}
+
+/* ---- My vehicles: each vehicle keeps its own checklist, ticks and intervals (up to 3) ---- */
+var MAX_VEH = 3;
+function keyOf(v, cat){ return v ? 'v:'+v : 't:'+cat; }
+function labelOf(e){ return e.bike || e.vehicle || P[e.cat].label; }
+function snapshot(){
+  if(!state.key) return;
+  var used = Object.keys(state.history).some(function(k){ return state.history[k].length; }) ||
+             state.tasks.some(function(t){ return t.custom; }) || !!state.bike;
+  if(state.key.indexOf('t:') === 0 && !used){ delete state.garage[state.key]; return; }   /* empty generic slot is not worth keeping */
+  state.garage[state.key] = {vehicle:state.vehicle, cat:state.cat, usage:state.usage, kpd:state.kpd, bike:state.bike, tasks:state.tasks, history:state.history, t:Date.now()};
+}
+function switchTo(vehicle, cat){
+  var key = keyOf(vehicle, cat);
+  if(key === state.key) return true;
+  snapshot();
+  var saved = state.garage[key];
+  if(!saved){
+    var others = Object.keys(state.garage).filter(function(k){ return k !== key; });
+    if(others.length >= MAX_VEH){
+      others.sort(function(a,b){ return state.garage[a].t - state.garage[b].t; });
+      var oldest = state.garage[others[0]];
+      if(!confirm('You can keep up to '+MAX_VEH+' vehicles. Replace "'+labelOf(oldest)+'" and its history?')) return false;
+      delete state.garage[others[0]];
+    }
+    state.vehicle = vehicle; state.cat = cat; state.bike = ''; state.history = {};
+    state.tasks = buildTasks(cat, state.usage, [], vehicle);
+  } else {
+    state.vehicle = saved.vehicle; state.cat = saved.cat; state.usage = saved.usage; state.kpd = saved.kpd;
+    state.bike = saved.bike; state.tasks = saved.tasks; state.history = saved.history;
+  }
+  state.key = key;
+  return true;
+}
+function garageList(){
+  var keys = Object.keys(state.garage);
+  if(keys.indexOf(state.key) < 0) keys.push(state.key);
+  return keys.map(function(k){
+    var e = (k === state.key) ? state : state.garage[k];
+    return {key:k, label:labelOf(e), type:P[e.cat].label, active:(k === state.key)};
+  });
+}
+function switchKey(k){
+  var e = state.garage[k]; if(!e) return;
+  if(switchTo(e.vehicle, e.cat)){ save(); render(); renderSetup(); }
+}
+function removeVehicle(k){
+  var list = garageList();
+  if(list.length < 2) return;
+  var name = list.filter(function(x){ return x.key === k; })[0].label;
+  if(!confirm('Remove "'+name+'" and its history?')) return;
+  if(k === state.key){
+    var next = list.filter(function(x){ return x.key !== k; })[0];
+    var e = state.garage[next.key];
+    delete state.garage[k];
+    state.vehicle = e.vehicle; state.cat = e.cat; state.usage = e.usage; state.kpd = e.kpd;
+    state.bike = e.bike; state.tasks = e.tasks; state.history = e.history; state.key = next.key;
+  } else {
+    delete state.garage[k];
+  }
+  save(); render(); renderSetup();
+}
+function renderGarage(){
+  var list = garageList();
+  document.getElementById('garageHome').innerHTML = list.length < 2 ? '' : list.map(function(g){
+    return '<button type="button" class="chip" data-g="'+esc(g.key)+'" aria-pressed="'+g.active+'">'+esc(g.label)+'</button>';
+  }).join('');
+  var box = document.getElementById('garageSetup');
+  box.innerHTML = '<label class="f">My vehicles ('+list.length+' of '+MAX_VEH+')</label>' +
+    list.map(function(g){
+      return '<div class="gl'+(g.active?' on':'')+'"><div class="t"><b>'+esc(g.label)+'</b><small>'+esc(g.type)+'</small></div>' +
+        (g.active ? '<span class="tag">Selected</span>' : '<button type="button" class="btn alt" data-g="'+esc(g.key)+'">Switch</button>') +
+        (list.length > 1 ? '<button type="button" class="btn x" data-rm="'+esc(g.key)+'" aria-label="Remove '+esc(g.label)+'">&times;</button>' : '') + '</div>';
+    }).join('') +
+    '<p class="hint">Each vehicle keeps its own checklist and ticks. '+(list.length < MAX_VEH ? 'To add another, search for it below and press Select.' : 'You can keep '+MAX_VEH+'. Adding a new one replaces the oldest.')+'</p>';
+}
+
+function pickVehicle(name){
+  var v = null;
+  for(var i=0;i<VEH.length;i++){ if(VEH[i].name === name){ v = VEH[i]; break; } }
+  if(!v) return;
+  document.getElementById('vq').value = '';
+  document.getElementById('vres').innerHTML = '';
+  if(switchTo(v.name, v.cat)){ save(); render(); renderSetup(); focusCard(); }
+}
+function pickType(cat){
+  if(switchTo(null, cat)){ save(); render(); renderSetup(); }
+  renderResults();
+}
+function pickCustom(name){
+  document.getElementById('vq').value = '';
+  document.getElementById('vres').innerHTML = '';
+  if(switchTo(name, P[state.cat] ? state.cat : 'b150')){ save(); render(); renderSetup(); focusCard(); }
+}
+function focusCard(){
+  setTimeout(function(){ var c = document.getElementById('vsel'); if(c && c.scrollIntoView) c.scrollIntoView({behavior:'smooth', block:'center'}); }, 60);
+}
+function setUsage(u){
+  state.usage = u;
+  applySchedule();
+}
+
+/* Apply a vehicle automatically when what was typed is an exact name, or matches only one vehicle */
+var autoTimer = null;
+function normName(x){ return String(x).toLowerCase().replace(/[-–]/g,' ').replace(/\s+/g,' ').trim(); }
+function autoPick(q, minLen){
+  q = (q || '').trim();
+  if(q.length < minLen) return;
+  var nq = normName(q), exact = null;
+  for(var i=0;i<VEH.length;i++){ if(normName(VEH[i].name) === nq){ exact = VEH[i]; break; } }
+  var hit = exact;
+  if(!hit){   /* the model name alone matches exactly, e.g. "classic 350" */
+    var byModel = VEH.filter(function(v){ return normName(v.model) === nq; });
+    if(byModel.length === 1) hit = byModel[0];
+  }
+  if(!hit){
+    var res = searchVehicles(q);
+    if(res.length === 1) hit = res[0];
+  }
+  if(hit && state.vehicle !== hit.name) pickVehicle(hit.name);
+}
+function scheduleAutoPick(q, minLen){
+  clearTimeout(autoTimer);
+  autoTimer = setTimeout(function(){ autoPick(q, minLen); }, 450);
+}
+
+function searchVehicles(q){
+  var tokens = q.toLowerCase().replace(/[-–]/g,' ').split(/\s+/).filter(Boolean);
+  if(!tokens.length) return [];
+  var seg = state.seg || 'all';
+  function wordStart(s, t){ return (' ' + s).indexOf(' ' + t) >= 0; }
+  var pool = VEH.filter(function(v){ return seg === 'all' || segOf(v.cat) === seg; });
+  var strict = pool.filter(function(v){ return tokens.every(function(t){ return wordStart(v.s, t); }); });
+  var res = strict.length ? strict : pool.filter(function(v){ return tokens.every(function(t){ return v.s.indexOf(t) >= 0; }); });
+  return res.slice(0, 10);
+}
+function intervalText(t){
+  var a = [];
+  if(t.km) a.push(fmtKm(t.km)+' km');
+  if(t.days) a.push(plural(t.days,'day'));
+  return a.join(' or ');
+}
+function jobsList(tasks){
+  return '<ul class="jobs">'+tasks.map(function(t){
+    return '<li><span>'+esc(t.name)+'</span><em>'+esc(intervalText(t))+'</em></li>';
+  }).join('')+'</ul>';
+}
+/* Preview of what a vehicle's checklist would contain, without selecting it */
+function jobsPreview(vehicle, cat){
+  var info = describeVehicle(profileOf(vehicle, cat), vehicle && NOCHAIN.indexOf(vehicle) >= 0);
+  var tasks = buildTasks(cat, state.usage, [], vehicle);
+  return '<p class="pvinfo">'+esc(info)+'</p>'+jobsList(tasks)+'<p class="pvnote">'+tasks.length+' jobs. Press Select to use this checklist.</p>';
+}
+
+function renderResults(){
+  var q = document.getElementById('vq').value;
+  var box = document.getElementById('vres');
+  if(!q.trim()){ box.innerHTML = ''; return; }
+  var res = searchVehicles(q);
+  if(!res.length){
+    box.innerHTML = '<li class="none">Not in our list yet. You can still use it:</li>' +
+      '<li class="vrow"><div class="t"><b>'+esc(q.trim())+'</b><small>Uses the schedule for the type chosen below: '+esc(P[state.cat].label)+'</small></div><button type="button" class="btn alt" data-dc="'+esc(q.trim())+'">Details</button><button type="button" class="btn" data-c="'+esc(q.trim())+'">Select</button><div class="pv" hidden></div></li>';
+    return;
+  }
+  box.innerHTML = res.map(function(v){
+    return '<li class="vrow"><div class="t"><b>'+esc(v.name)+'</b><small>'+esc(P[v.cat].label)+'</small></div><button type="button" class="btn alt" data-d="'+esc(v.name)+'" aria-expanded="false" aria-label="Show details for '+esc(v.name)+'">Details</button><button type="button" class="btn" data-v="'+esc(v.name)+'" aria-label="Select '+esc(v.name)+'">Select</button><div class="pv" hidden></div></li>';
+  }).join('');
+}
+
+function setInt(id, field, v){
+  v = parseInt(v,10);
+  var other = (field === 'days') ? 'km' : 'days';
+  state.tasks.forEach(function(t){
+    if(t.id !== id) return;
+    if(!v || v < 1){ if(t[other]) t[field] = null; }   /* blank clears it, but one rule must remain */
+    else t[field] = v;
+  });
+  save(); render(); renderSetup();
+}
+function delTask(id){
+  if(!confirm('Remove this item from your list?')) return;
+  state.tasks = state.tasks.filter(function(t){ return t.id!==id; });
+  delete state.history[id];
+  save(); render(); renderSetup();
+}
+function addTask(){
+  var n = document.getElementById('newName').value.trim();
+  var d = parseInt(document.getElementById('newDays').value,10) || null;
+  var k = parseInt(document.getElementById('newKm').value,10) || null;
+  if(!n || (!d && !k)){ alert('Enter an item name and how often it repeats, in days, kilometres or both.'); return; }
+  state.tasks.push({id:'c'+Date.now(), name:n, days:d, km:k, custom:true});
+  document.getElementById('newName').value=''; document.getElementById('newDays').value=''; document.getElementById('newKm').value='';
+  save(); render(); renderSetup();
+}
+function resetAll(){
+  if(!confirm('Erase all data? This cannot be undone.')) return;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  load(); render(); renderSetup();
+}
+
+function render(){
+  renderGarage();
+  var c = renderHome();
+  renderStats(c);
+}
+function show(p){
+  ['home','stats','rent','papers','setup'].forEach(function(id){
+    document.getElementById(id).classList.toggle('active', id===p);
+    document.getElementById('tab-'+id).setAttribute('aria-selected', id===p ? 'true' : 'false');
+  });
+  if(p==='setup') renderSetup();
+  if(p==='rent' && window.rentRender) window.rentRender();
+  if(p==='papers' && window.papersRender) window.papersRender();
+  window.scrollTo(0,0);
+}
+
+/* Events */
+document.getElementById('bikeName').addEventListener('input', function(e){
+  state.bike = e.target.value; save(); render();
+});
+document.getElementById('kpdIn').addEventListener('input', function(e){
+  var v = parseInt(e.target.value, 10);
+  state.kpd = (v > 0) ? v : null;
+  save(); render();
+});
+document.getElementById('vq').addEventListener('input', function(e){
+  renderResults();
+});
+document.getElementById('garageHome').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-g]'); if(b) switchKey(b.getAttribute('data-g'));
+});
+document.getElementById('garageSetup').addEventListener('click', function(e){
+  var r = e.target.closest('button[data-rm]'); if(r){ removeVehicle(r.getAttribute('data-rm')); return; }
+  var b = e.target.closest('button[data-g]'); if(b) switchKey(b.getAttribute('data-g'));
+});
+document.getElementById('vq').addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){
+    var r = searchVehicles(this.value);
+    if(r.length) pickVehicle(r[0].name);
+  }
+});
+document.getElementById('vres').addEventListener('click', function(e){
+  var d = e.target.closest('button[data-d], button[data-dc]');
+  if(d){
+    var pv = d.closest('li').querySelector('.pv');
+    var open = pv.hidden;
+    if(open && !pv.innerHTML){
+      var nm = d.getAttribute('data-d'), cat = state.cat;
+      if(nm){ for(var i=0;i<VEH.length;i++){ if(VEH[i].name === nm){ cat = VEH[i].cat; break; } } }
+      else { nm = d.getAttribute('data-dc'); }
+      pv.innerHTML = jobsPreview(nm, cat);
+    }
+    pv.hidden = !open;
+    d.textContent = open ? 'Hide' : 'Details';
+    d.setAttribute('aria-expanded', open ? 'true' : 'false');
+    return;
+  }
+  var b = e.target.closest('button[data-v]');
+  if(b){ pickVehicle(b.getAttribute('data-v')); return; }
+  var c = e.target.closest('button[data-c]');
+  if(c) pickCustom(c.getAttribute('data-c'));
+});
+document.getElementById('typeChips').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-t]');
+  if(b) pickType(b.getAttribute('data-t'));
+});
+document.getElementById('usageChips').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-u]');
+  if(b) setUsage(b.getAttribute('data-u'));
+});
+
+document.getElementById('segChips').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-s]');
+  if(!b) return;
+  state.seg = b.getAttribute('data-s'); save();
+  renderSetup(); renderResults();
+});
+
+/* Popular vehicles (SEO section) */
+document.getElementById('popular').innerHTML = POPULAR.map(function(n){
+  return '<button type="button" class="chip" data-p="'+esc(n)+'">'+esc(n)+'</button>';
+}).join('');
+document.getElementById('popular').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-p]');
+  if(b){ pickVehicle(b.getAttribute('data-p')); show('home'); }
+});
+
+/* Install prompt (Android / Chrome) */
+var deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault(); deferredPrompt = e;
+  document.getElementById('installBtn').style.display = 'inline-block';
+});
+document.getElementById('installBtn').addEventListener('click', function(){
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(){ deferredPrompt = null; document.getElementById('installBtn').style.display = 'none'; });
+});
+window.addEventListener('appinstalled', function(){ document.getElementById('installBtn').style.display = 'none'; });
+
+/* Service worker for offline use */
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+
+function buildDial(){
+  var g = document.getElementById('ticks'); if(!g) return;
+  var s = '', i, a, major;
+  for(i=0;i<=40;i++){
+    major = (i%4===0); a = (-135 + i*6.75) * Math.PI/180;
+    var r1 = major ? 121 : 125, r2 = 131;
+    s += '<line x1="'+(150+r1*Math.sin(a)).toFixed(1)+'" y1="'+(150-r1*Math.cos(a)).toFixed(1)+'" x2="'+(150+r2*Math.sin(a)).toFixed(1)+'" y2="'+(150-r2*Math.cos(a)).toFixed(1)+'" stroke="'+(major?'#9AA6B0':'#4A555F')+'" stroke-width="'+(major?1.6:1)+'"/>';
+  }
+  [0,25,50,75,100].forEach(function(v){
+    var b = (-135 + v*2.7) * Math.PI/180;
+    s += '<text class="num" x="'+(150+92*Math.sin(b)).toFixed(1)+'" y="'+(150-92*Math.cos(b)+3).toFixed(1)+'">'+v+'</text>';
+  });
+  g.innerHTML = s;
+}
+buildDial();
+load(); render(); renderSetup();
+</script>
+<script>
+/* ===== Rentals: garage board, trips, advance bookings, per-car accounts, reminders ===== */
+(function(){
+'use strict';
+var RK = 'ridekeepRent_v1', R = null, view = 'garage', sel = null, period = 180, pre = null, noteTimer = null;
+var TYPES = ['Service','Brake','Tyre','Fuel','Insurance','Repair','Other'];
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- small helpers ---------- */
+function p2(n){ return String(n).padStart(2,'0'); }
+function uid(){ return Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-4); }
+function ymd(d){ return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()); }
+function nowLocal(addHours){ var d = new Date(Date.now() + (addHours||0)*3600000); return ymd(d)+'T'+p2(d.getHours())+':'+p2(d.getMinutes()); }
+function addDays(s,n){ var d = toDate(s); d.setDate(d.getDate()+n); return ymd(d); }
+function fmtDT(s){ return new Date(s).toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}); }
+function fmtD(s){ return toDate(s.slice(0,10)).toLocaleDateString(undefined,{day:'numeric',month:'short'}); }
+function inr(n){ n = Math.round(n||0); return (n<0?'-':'')+'₹'+Math.abs(n).toLocaleString('en-IN'); }
+function num(v){ var n = parseFloat(v); return isFinite(n) ? n : null; }
+function dn(c){ return c.short || c.name; }
+function firstName(s){ return String(s).trim().split(/\s+/)[0]; }
+
+function load(){
+  try { R = JSON.parse(localStorage.getItem(RK)); } catch(e){ R = null; }
+  if(!R || !Array.isArray(R.cars)) R = {cars:[]};
+  R.trips = R.trips || []; R.bookings = R.bookings || []; R.exp = R.exp || [];
+}
+function save(){ try { localStorage.setItem(RK, JSON.stringify(R)); } catch(e){} }
+function note(msg, bad){
+  var n = $('rentNote'); if(!n) return;
+  n.textContent = msg; n.hidden = !msg; n.className = 'rnote' + (bad ? ' bad' : '');
+  clearTimeout(noteTimer);
+  if(msg){ try{ n.scrollIntoView({block:'nearest'}); }catch(e){} noteTimer = setTimeout(function(){ n.hidden = true; }, bad ? 7000 : 3500); }
+}
+var armed = null, armTimer = null;
+function twice(key, msg){
+  if(armed===key){ armed = null; clearTimeout(armTimer); return true; }
+  armed = key; clearTimeout(armTimer); armTimer = setTimeout(function(){ armed = null; }, 6000);
+  note(msg+' Tap the same button again to confirm.', true); return false;
+}
+
+function carOf(id){ for(var i=0;i<R.cars.length;i++) if(R.cars[i].id===id) return R.cars[i]; return null; }
+function activeTrip(id){ for(var i=0;i<R.trips.length;i++) if(R.trips[i].car===id && !R.trips[i].ret) return R.trips[i]; return null; }
+function curKm(id){
+  var m = 0;
+  R.trips.forEach(function(t){ if(t.car!==id) return; if(+t.kmOut>m) m=+t.kmOut; if(+t.kmIn>m) m=+t.kmIn; });
+  return m || null;
+}
+function nextBooking(id){
+  var td = today(), best = null;
+  R.bookings.forEach(function(b){ if(b.car===id && b.to>=td && (!best || b.from<best.from)) best = b; });
+  return best;
+}
+/* Anything already planned for this car between two dates? */
+function conflicts(carId, from, to, skipBooking){
+  var msg = [], td = today();
+  R.bookings.forEach(function(b){
+    if(b.car===carId && b.id!==skipBooking && b.from<=to && from<=b.to) msg.push('Booked for '+b.renter+', '+fmtD(b.from)+' to '+fmtD(b.to));
+  });
+  var t = activeTrip(carId);
+  if(t){
+    var end = t.due ? t.due.slice(0,10) : td; if(end<td) end = td;
+    if(t.out.slice(0,10)<=to && from<=end) msg.push('Out with '+t.renter+' until '+fmtD(end));
+  }
+  return msg;
+}
+
+/* ---------- reminders ---------- */
+function reminders(){
+  var out = [], td = today(), now = nowLocal();
+  R.cars.forEach(function(c){
+    [['ins','Insurance'],['poll','Pollution check']].forEach(function(k){
+      if(!c[k[0]]) return;
+      var d = daysBetween(td, c[k[0]]);
+      out.push({sev:d<0?2:(d<=15?1:0), key:d, title:k[1]+' · '+dn(c),
+        txt:d<0 ? 'expired '+plural(-d,'day')+' ago' : (d===0 ? 'expires today' : plural(d,'day')+' left')});
+    });
+    var km = curKm(c.id);
+    if(c.svc && km){
+      var left = c.svc - km;
+      out.push({sev:left<=0?2:(left<=1000?1:0), key:left/60, title:'Service · '+dn(c),
+        txt:left<=0 ? (-left).toLocaleString('en-IN')+' km overdue' : left.toLocaleString('en-IN')+' km left'});
+    }
+    var t = activeTrip(c.id);
+    if(t && t.due && t.due < now){
+      var h = Math.round((Date.now() - new Date(t.due).getTime())/3600000);
+      out.push({sev:2, key:-1000, title:'Late return · '+dn(c)+' ('+firstName(t.renter)+')',
+        txt:'due '+fmtDT(t.due)+', '+(h>=48 ? plural(Math.round(h/24),'day') : plural(h,'hour'))+' late'});
+    }
+  });
+  out.sort(function(a,b){ return (b.sev-a.sev) || (a.key-b.key); });
+  return out;
+}
+
+/* ---------- pieces of markup ---------- */
+var CAR_SVG = '<svg viewBox="0 0 40 70" width="30" height="52" aria-hidden="true"><rect x="3" y="2" width="34" height="66" rx="13" fill="currentColor"/><rect x="9" y="13" width="22" height="13" rx="4" fill="rgba(0,0,0,.35)"/><rect x="9" y="44" width="22" height="12" rx="4" fill="rgba(0,0,0,.28)"/></svg>';
+function fld(label, input, cls){ return '<div class="'+(cls||'')+'"><label class="rl">'+label+'</label>'+input+'</div>'; }
+function inp(name, type, val, extra){ return '<input class="rin" name="'+name+'" type="'+type+'" value="'+esc(val==null?'':val)+'" '+(extra||'')+'>'; }
+function tile(n, label, tone){ return '<div class="rtile '+tone+'"><b>'+n+'</b><span>'+label+'</span></div>'; }
+
+function carTile(c){
+  var t = activeTrip(c.id), bk = nextBooking(c.id), late = t && t.due && t.due < nowLocal();
+  return '<button type="button" class="car '+(t?'out':'in')+(sel===c.id?' sel':'')+'" data-act="sel" data-id="'+c.id+'" aria-pressed="'+(sel===c.id)+'">' +
+    CAR_SVG +
+    '<span class="badge '+(t?(late?'late':'bo'):'bi')+'">'+(t ? (late?'LATE':'OUT')+' · '+esc(firstName(t.renter)) : 'IN ✓')+'</span>' +
+    '<b>'+esc(dn(c))+'</b><small>'+esc(c.reg||'')+'</small>' +
+    (bk ? '<small class="bk">Booked '+fmtD(bk.from)+'</small>' : '') + '</button>';
+}
+
+var QUICK = ['Toyota Innova Crysta','Maruti Suzuki Swift','Maruti Suzuki Ertiga','Maruti Suzuki Dzire','Maruti Suzuki Baleno','Hyundai Creta','Mahindra XUV700 (Diesel)','Maruti Suzuki Brezza','Hyundai i20','Mahindra Thar (Diesel)','Toyota Fortuner','Maruti Suzuki Alto K10'];
+function vehByName(n){ for(var i=0;i<VEH.length;i++) if(VEH[i].name.toLowerCase()===String(n).trim().toLowerCase()) return VEH[i]; return null; }
+function addCarForm(){
+  var have = {}; R.cars.forEach(function(c){ have[c.name] = 1; });
+  var quick = QUICK.map(vehByName).filter(function(v){ return v && !have[v.name]; });
+  return '<form data-f="addcar" autocomplete="off"><div class="rgrid">' +
+    '<div class="rwide"><label class="rl">Car name. Start typing and pick it from the list</label>'+inp('name','text','','required maxlength="60" data-sug placeholder="e.g. Innova, Swift, Creta" autocomplete="off"')+'<div class="sugbox" id="rentSug"></div></div>' +
+    fld('Registration no. (optional)', inp('reg','text','','placeholder="e.g. KL-08 AB 1234" maxlength="20"')) +
+    '<div class="rbtn"><button class="btn" type="submit">Add car</button></div></div></form>' +
+    (quick.length ? '<p class="rl" style="margin:18px 0 8px">Or tap to add quickly</p><div class="chips">'+quick.map(function(v){
+      return '<button type="button" class="chip" data-act="addveh" data-n="'+esc(v.name)+'">+ '+esc(v.model)+'</button>';
+    }).join('')+'</div>' : '');
+}
+function emptyAdd(why){
+  return '<div class="panel"><h3 class="rh0">Add your cars first</h3><p class="hint" style="margin:0 0 16px">'+why+'</p>' + addCarForm() +
+    '<p style="margin:18px 0 0"><button type="button" class="btn alt" data-act="sample">Load sample data to try it</button></p></div>';
+}
+function sugRows(q){
+  q = q.trim(); if(q.length<2) return '';
+  var res = searchVehicles(q).slice(0,6), exact = vehByName(q);
+  return res.map(function(v){
+    return '<button type="button" class="sugrow" data-act="addveh" data-n="'+esc(v.name)+'"><span><b>'+esc(v.name)+'</b><small>'+esc(P[v.cat].label)+'</small></span><span class="sb">Add</span></button>';
+  }).join('') + (exact ? '' : '<button type="button" class="sugrow" data-act="addfree" data-n="'+esc(q)+'"><span><b>'+esc(q)+'</b><small>Add exactly as typed</small></span><span class="sb">Add</span></button>');
+}
+
+function detail(c){
+  var t = activeTrip(c.id), h = '<div class="panel rdet"><div class="rdh"><div><b>'+esc(c.name)+'</b><small>'+esc(c.reg||'')+'</small></div>' +
+    '<div class="rda"><button type="button" class="btn alt" data-act="close">Close</button><button type="button" class="btn x" data-act="delcar" data-id="'+c.id+'">Remove car</button></div></div>';
+  if(t){
+    var late = t.due && t.due < nowLocal();
+    h += '<div class="kvs">' +
+      '<div class="kv"><span>Taken by</span><b>'+esc(t.renter)+(t.phone ? ' · <a href="tel:'+esc(t.phone)+'">'+esc(t.phone)+'</a>' : '')+'</b></div>' +
+      '<div class="kv"><span>Out since</span><b>'+fmtDT(t.out)+'</b></div>' +
+      '<div class="kv"><span>Due back</span><b class="'+(late?'neg':'')+'">'+(t.due ? fmtDT(t.due) : 'not set')+(late?' (late)':'')+'</b></div>' +
+      '<div class="kv"><span>Rent / deposit</span><b>'+inr(t.rent)+' / '+inr(t.deposit)+'</b></div>' +
+      (t.kmOut ? '<div class="kv"><span>Km out</span><b>'+(+t.kmOut).toLocaleString('en-IN')+'</b></div>' : '') +
+      (t.dmgOut ? '<div class="kv"><span>Condition before</span><b>'+esc(t.dmgOut)+'</b></div>' : '') + '</div>' +
+      '<h4 class="rh">Car came back</h4><form data-f="ret" class="rgrid"><input type="hidden" name="id" value="'+t.id+'">' +
+      fld('Returned at', inp('ret','datetime-local',nowLocal(),'required')) +
+      fld('Km now', inp('kmIn','number','','min="0" inputmode="numeric" placeholder="'+(t.kmOut||'')+'"')) +
+      fld('Rent received (₹)', inp('got','number',t.rent||'','min="0" inputmode="numeric"')) +
+      (t.deposit ? '<div class="rchk"><label><input type="checkbox" name="depBack" checked> Deposit '+inr(t.deposit)+' returned</label></div>' : '') +
+      fld('Condition on return', inp('dmgIn','text','','placeholder="Any damage? (compare with before)" maxlength="120"'), 'rwide') +
+      '<div class="rbtn"><button class="btn" type="submit">Mark returned</button></div></form>';
+  } else {
+    var upcoming = R.bookings.filter(function(b){ return b.car===c.id && b.to>=today(); }).sort(function(a,b){ return a.from<b.from?-1:1; });
+    if(upcoming.length){
+      h += '<h4 class="rh">Booked for this car</h4>' + upcoming.map(function(b){
+        return '<div class="rrow"><div><b>'+esc(b.renter)+'</b><small>'+fmtD(b.from)+' to '+fmtD(b.to)+(b.adv?' · advance '+inr(b.adv):'')+'</small></div>' +
+          '<button type="button" class="btn alt" data-act="frombook" data-id="'+b.id+'">Give out now</button></div>';
+      }).join('');
+    }
+    var p = (pre && pre.car===c.id) ? pre : {};
+    h += '<h4 class="rh">Give the car out</h4><form data-f="out" class="rgrid"><input type="hidden" name="id" value="'+c.id+'"><input type="hidden" name="bid" value="'+esc(p.bid||'')+'">' +
+      fld('Taken by', inp('renter','text',p.renter||'','required maxlength="40" placeholder="Name"')) +
+      fld('Phone', inp('phone','tel',p.phone||'','maxlength="20" inputmode="tel"')) +
+      fld('Out', inp('out','datetime-local',nowLocal(),'required')) +
+      fld('Due back', inp('due','datetime-local',p.due||nowLocal(24),'required')) +
+      fld('Rent (₹)', inp('rent','number',p.rent||'','min="0" inputmode="numeric"')) +
+      fld('Deposit (₹)', inp('deposit','number','','min="0" inputmode="numeric"')) +
+      fld('Km now', inp('kmOut','number',curKm(c.id)||'','min="0" inputmode="numeric"')) +
+      fld('Condition before', inp('dmgOut','text','','placeholder="Scratches, fuel level…" maxlength="120"'), 'rwide') +
+      '<div class="rbtn"><button class="btn" type="submit">Give out</button></div></form>';
+  }
+  return h + '</div>';
+}
+
+function backupRow(){
+  return '<div class="rbackup"><button type="button" class="btn alt" data-act="export">Download backup</button>' +
+    '<label class="btn alt">Restore backup<input type="file" accept="application/json" data-imp hidden></label>' +
+    '<button type="button" class="btn x" data-act="clear">Clear rental data</button>' +
+    '<p class="hint">Rental data is saved only in this browser. Download a backup now and then.</p></div>';
+}
+
+/* ---------- views ---------- */
+function garageView(){
+  if(!R.cars.length) return emptyAdd('Add the cars you rent out. Each one gets a tile that shows whether it is in the garage or out, and who has it.');
+  var h = '<div class="panel"><div class="gg">'+R.cars.map(carTile).join('')+'</div><p class="hint" style="margin:14px 0 0">Tap a car to give it out or mark it returned.</p></div>';
+  if(sel && carOf(sel)) h += detail(carOf(sel));
+  h += '<div class="panel"><label class="f">Add a car</label>'+addCarForm()+'</div>' + backupRow();
+  return h;
+}
+
+function carOptions(selected){
+  return R.cars.map(function(c){ return '<option value="'+c.id+'"'+(c.id===selected?' selected':'')+'>'+esc(dn(c))+(c.reg?' ('+esc(c.reg)+')':'')+'</option>'; }).join('');
+}
+function bookView(){
+  if(!R.cars.length) return emptyAdd('Add a car and you can book it in advance, see which days it is free, and avoid double bookings.');
+  var td = today(), days = [], i;
+  for(i=0;i<14;i++) days.push(addDays(td,i));
+  var head = '<tr><th></th>'+days.map(function(d){
+    var dt = toDate(d); return '<th class="'+(dt.getDay()===0?'sun':'')+'">'+['S','M','T','W','T','F','S'][dt.getDay()]+'<br><span>'+dt.getDate()+'</span></th>';
+  }).join('')+'</tr>';
+  var rows = R.cars.map(function(c){
+    var t = activeTrip(c.id), end = t ? (t.due ? t.due.slice(0,10) : td) : null; if(end && end<td) end = td;
+    return '<tr><th class="cn">'+esc(dn(c))+'</th>' + days.map(function(d){
+      var st = '', title = '';
+      if(t && t.out.slice(0,10)<=d && d<=end){ st = 'o'; title = 'Out with '+t.renter; }
+      R.bookings.forEach(function(b){ if(b.car===c.id && b.from<=d && d<=b.to){ if(!st) st = 'b'; title = (title?title+'; ':'')+'Booked: '+b.renter; } });
+      return '<td class="g'+st+'" title="'+esc(title)+'"></td>';
+    }).join('') + '</tr>';
+  }).join('');
+  var list = R.bookings.filter(function(b){ return b.to>=td; }).sort(function(a,b){ return a.from<b.from?-1:1; });
+  return '<div class="panel"><label class="f">Next 14 days</label><div class="gridwrap"><table class="gridtab">'+head+rows+'</table></div>' +
+    '<p class="legend"><i class="lo"></i> Out <i class="lb"></i> Booked <i class="lf"></i> Free</p></div>' +
+    '<div class="panel"><label class="f">New advance booking</label><form data-f="book" class="rgrid">' +
+      fld('Car', '<select class="rin" name="car" required>'+carOptions()+'</select>') +
+      fld('Customer', inp('renter','text','','required maxlength="40" placeholder="Name"')) +
+      fld('Phone', inp('phone','tel','','maxlength="20" inputmode="tel"')) +
+      fld('From', inp('from','date',td,'required')) + fld('To', inp('to','date',addDays(td,1),'required')) +
+      fld('Advance (₹)', inp('adv','number','','min="0" inputmode="numeric"')) +
+      '<div class="rbtn"><button class="btn" type="submit">Save booking</button></div></form></div>' +
+    '<div class="panel"><label class="f">Upcoming bookings ('+list.length+')</label>' +
+      (list.length ? list.map(function(b){
+        var c = carOf(b.car);
+        return '<div class="rrow"><div><b>'+esc(c?dn(c):'Car removed')+' · '+esc(b.renter)+'</b><small>'+fmtD(b.from)+' to '+fmtD(b.to)+(b.adv?' · advance '+inr(b.adv):'')+(b.phone?' · '+esc(b.phone):'')+'</small></div>' +
+          '<button type="button" class="btn x" data-act="delbook" data-id="'+b.id+'" aria-label="Cancel booking">&times;</button></div>';
+      }).join('') : '<p class="hint" style="margin:0">No advance bookings yet.</p>') + '</div>';
+}
+
+function acctView(){
+  if(!R.cars.length) return emptyAdd('Add a car to see its rent, expenses and profit.');
+  var since = period ? addDays(today(), -period) : '0000-00-00';
+  var rows = R.cars.map(function(c){
+    var rent = 0, exp = 0, km = 0, n = 0;
+    R.trips.forEach(function(t){
+      if(t.car!==c.id || !t.ret || t.ret.slice(0,10)<since) return;
+      rent += +t.got||0; n++;
+      if(+t.kmIn>0 && +t.kmOut>0 && +t.kmIn>=+t.kmOut) km += +t.kmIn - +t.kmOut;
+    });
+    R.exp.forEach(function(e){ if(e.car===c.id && e.date>=since) exp += +e.amt||0; });
+    return {c:c, rent:rent, exp:exp, km:km, n:n, profit:rent-exp};
+  }).sort(function(a,b){ return b.profit-a.profit; });
+  var tr = 0, te = 0; rows.forEach(function(r){ tr += r.rent; te += r.exp; });
+  var chips = [[30,'30 days'],[180,'6 months'],[0,'All time']].map(function(p){
+    return '<button type="button" class="chip" data-act="period" data-p="'+p[0]+'" aria-pressed="'+(period===p[0])+'">'+p[1]+'</button>';
+  }).join('');
+  var recent = R.exp.filter(function(e){ return e.date>=since; }).sort(function(a,b){ return a.date<b.date?1:-1; }).slice(0,8);
+  return '<div class="panel"><div class="chips" style="margin-bottom:16px">'+chips+'</div>' +
+    '<div class="atot"><div><span>Rent in</span><b class="pos">'+inr(tr)+'</b></div><div><span>Spent</span><b class="neg">'+inr(te)+'</b></div><div><span>Profit</span><b class="'+(tr-te<0?'neg':'pos')+'">'+inr(tr-te)+'</b></div></div></div>' +
+    '<div class="panel"><label class="f">Profit by car</label>' + rows.map(function(r){
+      return '<div class="acar"><div class="nm"><b>'+esc(dn(r.c))+'</b><span class="'+(r.profit<0?'neg':'pos')+'">'+(r.profit<0?'':'+')+inr(r.profit)+'</span></div>' +
+        '<div><span>Rent in</span><b>'+inr(r.rent)+'</b></div><div><span>Spent</span><b>'+inr(r.exp)+'</b></div><div><span>Trips</span><b>'+r.n+'</b></div><div><span>Km run</span><b>'+r.km.toLocaleString('en-IN')+'</b></div></div>';
+    }).join('') + '</div>' +
+    '<div class="panel"><label class="f">Add an expense</label><form data-f="exp" class="rgrid">' +
+      fld('Car','<select class="rin" name="car" required>'+carOptions()+'</select>') +
+      fld('Type','<select class="rin" name="type">'+TYPES.map(function(t){ return '<option>'+t+'</option>'; }).join('')+'</select>') +
+      fld('Amount (₹)', inp('amt','number','','required min="1" inputmode="numeric"')) +
+      fld('Date', inp('date','date',today(),'required')) +
+      fld('Note', inp('note','text','','maxlength="80" placeholder="Optional"'), 'rwide') +
+      '<div class="rbtn"><button class="btn" type="submit">Add expense</button></div></form></div>' +
+    (recent.length ? '<div class="panel"><label class="f">Recent expenses</label>' + recent.map(function(e){
+      var c = carOf(e.car);
+      return '<div class="rrow"><div><b>'+esc(e.type)+' · '+esc(c?dn(c):'Car removed')+'</b><small>'+fmtD(e.date)+(e.note?' · '+esc(e.note):'')+'</small></div><div class="rda"><b class="neg">-'+inr(e.amt).replace('-','')+'</b>' +
+        '<button type="button" class="btn x" data-act="delexp" data-id="'+e.id+'" aria-label="Delete expense">&times;</button></div></div>';
+    }).join('') + '</div>' : '');
+}
+
+function remView(){
+  if(!R.cars.length) return emptyAdd('Add a car, then set its insurance, pollution and service dates to get reminders.');
+  var rem = reminders();
+  var list = rem.length ? rem.map(function(r){
+    return '<div class="rrow rem s'+r.sev+'"><div><b>'+esc(r.title)+'</b></div><span class="badge '+(r.sev===2?'late':(r.sev===1?'warn':'bi'))+'">'+esc(r.txt)+'</span></div>';
+  }).join('') : '<p class="hint" style="margin:0">Nothing to track yet. Set the dates below.</p>';
+  var cars = R.cars.map(function(c){
+    var km = curKm(c.id);
+    return '<div class="rcar"><b>'+esc(dn(c))+'</b><small>'+(km ? 'Current km '+km.toLocaleString('en-IN')+' (from your trips)' : 'Current km not known yet')+'</small>' +
+      '<div class="rgrid">' + fld('Registration no.', '<input class="rin" type="text" maxlength="20" data-rem="reg" data-id="'+c.id+'" value="'+esc(c.reg||'')+'">') + fld('Insurance expires', '<input class="rin" type="date" data-rem="ins" data-id="'+c.id+'" value="'+esc(c.ins||'')+'">') +
+      fld('Pollution check expires', '<input class="rin" type="date" data-rem="poll" data-id="'+c.id+'" value="'+esc(c.poll||'')+'">') +
+      fld('Next service at (km)', '<input class="rin" type="number" min="0" inputmode="numeric" data-rem="svc" data-id="'+c.id+'" value="'+esc(c.svc||'')+'">') + '</div></div>';
+  }).join('');
+  return '<div class="panel"><label class="f">Reminders</label>'+list+'</div>' +
+    (R.cars.length ? '<div class="panel"><label class="f">Dates for each car</label>'+cars+'<p class="hint">Reminders turn amber 15 days before a date, or 1,000 km before a service.</p></div>' : '');
+}
+
+/* ---------- Documents: licence, Aadhaar, RC book, pollution, insurance and other papers ---------- */
+/* Files are kept only in this browser (IndexedDB). Nothing is sent to any server. */
+var DOCS = [], docsOK = true, DBP = null, thumbURL = {};
+var DOCTYPES = ['RC book','Insurance','Pollution (PUC)','Fitness certificate','Permit','Road tax','Driving licence','Aadhaar','Rental agreement','Service bill','Other'];
+function dbOpen(){
+  if(DBP) return DBP;
+  DBP = new Promise(function(res, rej){
+    if(!window.indexedDB){ rej(new Error('no idb')); return; }
+    var q = indexedDB.open('ridekeepDocs_v1', 1);
+    q.onupgradeneeded = function(){ q.result.createObjectStore('docs', {keyPath:'id'}); };
+    q.onsuccess = function(){ res(q.result); };
+    q.onerror = function(){ rej(q.error); };
+  });
+  return DBP;
+}
+function dbDo(mode, fn){
+  return dbOpen().then(function(db){ return new Promise(function(res, rej){
+    var tx = db.transaction('docs', mode), st = tx.objectStore('docs'), out = fn(st);
+    tx.oncomplete = function(){ res(out && out.result); }; tx.onerror = function(){ rej(tx.error); }; tx.onabort = function(){ rej(tx.error); };
+  }); });
+}
+function docsLoad(){
+  dbDo('readonly', function(st){ return st.getAll(); }).then(function(all){
+    DOCS = all || []; if(view==='docs') render();
+  }).catch(function(){ docsOK = false; if(view==='docs') render(); });
+}
+function docsDropFolder(folder){
+  var del = DOCS.filter(function(d){ return d.folder===folder; });
+  DOCS = DOCS.filter(function(d){ return d.folder!==folder; });
+  del.forEach(function(d){ dbDo('readwrite', function(st){ return st.delete(d.id); }).catch(function(){}); });
+}
+function docsDropAll(){
+  DOCS = []; dbDo('readwrite', function(st){ return st.clear(); }).catch(function(){});
+}
+function shrinkImage(file){
+  return new Promise(function(res){
+    if(!/^image\//.test(file.type) || file.size < 1200000) { res(file); return; }
+    var url = URL.createObjectURL(file), im = new Image();
+    im.onload = function(){
+      try {
+        var m = 2000, s = Math.min(1, m/Math.max(im.naturalWidth, im.naturalHeight));
+        var c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth*s); c.height = Math.round(im.naturalHeight*s);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        c.toBlob(function(b){ URL.revokeObjectURL(url); res(b && b.size < file.size ? b : file); }, 'image/jpeg', 0.85);
+      } catch(e){ URL.revokeObjectURL(url); res(file); }
+    };
+    im.onerror = function(){ URL.revokeObjectURL(url); res(file); };
+    im.src = url;
+  });
+}
+function addDoc(v, file){
+  note('Saving…');
+  shrinkImage(file).then(function(blob){
+    var rec = {id:uid(), folder:v.folder, type:v.type, label:v.label, exp:v.exp, name:file.name, mime:blob.type || file.type, size:blob.size, added:Date.now(), blob:blob};
+    return dbDo('readwrite', function(st){ return st.put(rec); }).then(function(){
+      DOCS.push(rec);
+      if(navigator.storage && navigator.storage.persist){ try { navigator.storage.persist(); } catch(e){} }
+      note(rec.type+' saved'); render();
+    });
+  }).catch(function(){ note('Could not save the file. The browser may be out of space or in private mode.', true); });
+}
+function docOf(id){ return DOCS.filter(function(d){ return d.id===id; })[0]; }
+function folderName(f){ if(f==='other') return 'Customers and other papers'; var c = carOf(f); return c ? dn(c)+(c.reg?' ('+c.reg+')':'') : 'Removed car'; }
+function sizeTxt(n){ return n>=1048576 ? (n/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(n/1024))+' KB'; }
+function expBadge(e){
+  if(!e) return '';
+  var dl = daysBetween(today(), e);
+  if(dl<0) return '<span class="badge late">Expired '+plural(-dl,'day')+' ago</span>';
+  if(dl<=30) return '<span class="badge warn">Expires in '+plural(dl,'day')+'</span>';
+  return '<span class="badge bi">Valid till '+toDate(e).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+'</span>';
+}
+function thumbOf(d){
+  if(/^image\//.test(d.mime)){
+    if(!thumbURL[d.id]) thumbURL[d.id] = URL.createObjectURL(d.blob);
+    return '<img class="dth" alt="" src="'+thumbURL[d.id]+'">';
+  }
+  return '<span class="dth pdf">PDF</span>';
+}
+function docRow(d){
+  return '<div class="drow">'+thumbOf(d)+'<div class="dtx"><b>'+esc(d.type)+(d.label?' · '+esc(d.label):'')+'</b><small>'+esc(d.name)+' · '+sizeTxt(d.size)+'</small>'+expBadge(d.exp)+'</div>' +
+    '<div class="dbt"><button type="button" class="btn alt" data-act="docview" data-id="'+d.id+'">View</button>' +
+    '<button type="button" class="btn alt" data-act="docdl" data-id="'+d.id+'">Download</button>' +
+    '<button type="button" class="btn x" data-act="docdel" data-id="'+d.id+'">Delete</button></div></div>';
+}
+function docsView(){
+  if(!docsOK) return '<div class="panel"><p class="hint" style="margin:0">This browser cannot save files here. Private or incognito mode often blocks it. Open the site in a normal window.</p></div>';
+  var folders = R.cars.map(function(c){ return c.id; }).concat(['other']);
+  var opts = folders.map(function(f){ return '<option value="'+f+'">'+esc(folderName(f))+'</option>'; }).join('');
+  var types = DOCTYPES.map(function(t){ return '<option>'+t+'</option>'; }).join('');
+  var h = '<div class="panel"><label class="f">Add a paper</label><form data-f="doc" class="rgrid">' +
+    fld('Folder', '<select class="rin" name="folder">'+opts+'</select>') +
+    fld('Paper type', '<select class="rin" name="type">'+types+'</select>') +
+    fld('Name or note', inp('label','text','','maxlength="60" placeholder="e.g. Rafi, front and back"'), 'rwide') +
+    fld('Expires on (optional)', inp('exp','date','','')) +
+    fld('File (photo or PDF)', '<input class="rin" name="file" type="file" accept="image/*,application/pdf" required>', 'rwide') +
+    '<div class="rbtn"><button class="btn" type="submit">Save paper</button></div></form>' +
+    '<p class="hint" style="margin:14px 0 0">Papers stay on this phone only. They are not uploaded anywhere and are not part of the backup file.</p></div>';
+  var any = false;
+  folders.concat(DOCS.map(function(d){ return d.folder; })).filter(function(f,i,a){ return a.indexOf(f)===i; }).forEach(function(f){
+    var list = DOCS.filter(function(d){ return d.folder===f; }).sort(function(a,b){ return b.added-a.added; });
+    if(!list.length) return; any = true;
+    h += '<div class="panel"><label class="f">'+esc(folderName(f))+' ('+list.length+')</label>'+list.map(docRow).join('')+'</div>';
+  });
+  if(!any) h += '<div class="panel"><p class="hint" style="margin:0">No papers saved yet. Add a licence, Aadhaar, RC book, insurance or pollution certificate above.</p></div>';
+  return h;
+}
+function docOpen(d){
+  var url = URL.createObjectURL(d.blob);
+  if(/^image\//.test(d.mime)){
+    var o = document.createElement('div'); o.className = 'dview';
+    o.innerHTML = '<button type="button" class="dvx" aria-label="Close">&times;</button><img alt="">'; o.querySelector('img').src = url;
+    var shut = function(){ o.remove(); URL.revokeObjectURL(url); document.removeEventListener('keydown', esc2); };
+    var esc2 = function(e){ if(e.key==='Escape') shut(); };
+    o.addEventListener('click', shut); document.addEventListener('keydown', esc2); document.body.appendChild(o);
+  } else {
+    var w = window.open(url, '_blank'); if(!w){ docSave(d); }
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+  }
+}
+function docSave(d){
+  var url = URL.createObjectURL(d.blob), a = document.createElement('a'), ext = (d.name.match(/\.[A-Za-z0-9]{2,5}$/)||[''])[0] || (d.mime==='application/pdf' ? '.pdf' : '.jpg');
+  a.href = url; a.download = (d.type+(d.label?' '+d.label:'')).replace(/[^A-Za-z0-9 _-]/g,'').trim().replace(/\s+/g,'-')+ext;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+}
+
+/* ---------- main render ---------- */
+function render(){
+  if(!R) load();
+  var outN = R.cars.filter(function(c){ return activeTrip(c.id); }).length;
+  var upc = R.bookings.filter(function(b){ return b.to>=today(); }).length;
+  var att = reminders().filter(function(r){ return r.sev>0; }).length;
+  $('rentTiles').innerHTML = tile(R.cars.length-outN,'In garage','g') + tile(outN,'Out','r') + tile(upc,'Advance bookings','b') + tile(att,'Needs attention','a');
+  var vs = [['garage','Garage'],['book','Bookings'],['acct','Accounts'],['rem','Reminders'],['docs','Documents']];
+  $('rentChips').innerHTML = vs.map(function(v){
+    return '<button type="button" class="chip" data-act="view" data-v="'+v[0]+'" aria-pressed="'+(view===v[0])+'">'+v[1]+(v[0]==='rem' && att ? ' ('+att+')' : '')+'</button>';
+  }).join('');
+  $('rentBody').innerHTML = ({garage:garageView, book:bookView, acct:acctView, rem:remView, docs:docsView})[view]();
+}
+
+/* ---------- sample data ---------- */
+function sample(){
+  var td = today(), n = function(d){ return addDays(td,d); }, T = function(d,h){ return n(d)+'T'+p2(h)+':00'; };
+  var cars = [['Innova','KL-08 AX 2001',20,40,28000,27200],['Swift','KL-08 BC 4512',5,12,41000,36000],['Ertiga','KL-07 CD 7788',60,75,25000,14000],['i20','KL-08 DE 1290',-3,30,30000,19000],
+              ['Baleno','KL-11 FG 3345',200,150,38000,30000],['Dzire','KL-08 HJ 9021',90,15,26000,16500],['Creta','KL-14 KL 6677',10,200,34000,24000],['XUV','KL-08 MN 1456',120,60,22000,9000]];
+  R = {cars:[], trips:[], bookings:[], exp:[]};
+  cars.forEach(function(x,i){
+    var id = 's'+i; R.cars.push({id:id, name:x[0], reg:x[1], ins:n(x[2]), poll:n(x[3]), svc:x[4]});
+    var km = x[5] - 4*900;
+    for(var k=0;k<4;k++){
+      var d0 = 150 - k*38 - i*3, len = 2 + (i+k)%4, rent = (i===0 ? 2600 : 3200 + i*350) * len / 2;
+      R.trips.push({id:uid(), car:id, renter:['Rafi','Nisar','Joseph','Shan','Rahim','Biju'][(i+k)%6], phone:'', out:T(-d0,9), due:T(-d0+len,9), ret:T(-d0+len,19),
+        rent:rent, got:rent, deposit:5000, depBack:true, kmOut:km, kmIn:km+900, dmgOut:'', dmgIn:''});
+      km += 900;
+    }
+  });
+  var act = [[1,'Rafi',2,1],[3,'Nisar',1,1],[5,'Joseph',3,-1],[7,'Shan',2,2]];
+  act.forEach(function(a){
+    var i = a[0], id = 's'+i;
+    R.trips.push({id:uid(), car:id, renter:a[1], phone:'98470 12345', out:T(-a[2],9), due:T(a[3],9), ret:null, rent:5200, got:0, deposit:5000, depBack:false, kmOut:curKm(id), kmIn:null, dmgOut:'Small scratch on rear bumper', dmgIn:''});
+  });
+  R.bookings.push({id:uid(), car:'s0', renter:'Shaji', phone:'', from:n(1), to:n(3), adv:2000},
+                  {id:uid(), car:'s2', renter:'Ali', phone:'', from:n(5), to:n(7), adv:1500},
+                  {id:uid(), car:'s6', renter:'Anil', phone:'', from:n(2), to:n(2), adv:1000});
+  R.exp.push({id:uid(), car:'s0', type:'Brake', amt:14000, date:n(-60), note:'Pads and discs'},
+             {id:uid(), car:'s0', type:'Tyre', amt:18000, date:n(-45), note:'Set of 4'},
+             {id:uid(), car:'s0', type:'Service', amt:9000, date:n(-30), note:''},
+             {id:uid(), car:'s1', type:'Service', amt:4500, date:n(-40), note:''},
+             {id:uid(), car:'s2', type:'Tyre', amt:6000, date:n(-25), note:''},
+             {id:uid(), car:'s3', type:'Service', amt:3800, date:n(-20), note:''});
+  save();
+}
+
+/* ---------- events ---------- */
+function onAct(b){
+  var act = b.getAttribute('data-act'), id = b.getAttribute('data-id');
+  if(act==='view'){ view = b.getAttribute('data-v'); }
+  else if(act==='sel'){ sel = (sel===id) ? null : id; pre = null; }
+  else if(act==='close'){ sel = null; pre = null; }
+  else if(act==='period'){ period = +b.getAttribute('data-p'); }
+  else if(act==='delcar'){
+    var c = carOf(id); if(!c || !twice('delcar'+id,'Remove '+dn(c)+' and all its trips, bookings, expenses and saved papers?')) return;
+    R.cars = R.cars.filter(function(x){ return x.id!==id; });
+    R.trips = R.trips.filter(function(x){ return x.car!==id; });
+    R.bookings = R.bookings.filter(function(x){ return x.car!==id; });
+    R.exp = R.exp.filter(function(x){ return x.car!==id; });
+    docsDropFolder(id);
+    sel = null; save(); note('Car removed');
+  }
+  else if(act==='frombook'){
+    var bk = R.bookings.filter(function(x){ return x.id===id; })[0]; if(!bk) return;
+    pre = {car:bk.car, bid:bk.id, renter:bk.renter, phone:bk.phone, due:bk.to+'T18:00', rent:''};
+  }
+  else if(act==='delbook'){ if(!twice('delbook'+id,'Cancel this booking?')) return; R.bookings = R.bookings.filter(function(x){ return x.id!==id; }); save(); note('Booking cancelled'); }
+  else if(act==='delexp'){ R.exp = R.exp.filter(function(x){ return x.id!==id; }); save(); }
+  else if(act==='addveh' || act==='addfree'){
+    var nm = b.getAttribute('data-n'), v = (act==='addveh') ? vehByName(nm) : null;
+    R.cars.push(v ? {id:uid(), name:v.name, short:v.model, cat:v.cat, reg:''} : {id:uid(), name:nm, reg:''});
+    note((v ? v.model : nm)+' added'); save(); render();
+    var nf = document.querySelector('#rentBody input[data-sug]'); if(nf) nf.focus();
+    return;
+  }
+  else if(act==='docview'){ var dv = docOf(id); if(dv) docOpen(dv); return; }
+  else if(act==='docdl'){ var dd = docOf(id); if(dd) docSave(dd); return; }
+  else if(act==='docdel'){
+    var dx = docOf(id); if(!dx || !twice('docdel'+id,'Delete this '+dx.type+'? Tap Delete again to confirm.')) return;
+    DOCS = DOCS.filter(function(x){ return x.id!==id; }); if(thumbURL[id]){ URL.revokeObjectURL(thumbURL[id]); delete thumbURL[id]; }
+    dbDo('readwrite', function(st){ return st.delete(id); }).catch(function(){}); note('Paper deleted');
+  }
+  else if(act==='sample'){ sample(); note('Sample data loaded. You can clear it from the Garage tab.'); }
+  else if(act==='clear'){ if(!twice('clear','Erase all rental data and saved papers? This cannot be undone.')) return; R = {cars:[],trips:[],bookings:[],exp:[]}; docsDropAll(); sel = null; save(); }
+  else if(act==='export'){
+    var blob = new Blob([JSON.stringify(R,null,1)], {type:'application/json'}), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'ridekeep-rentals-backup.json'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000); return;
+  }
+  render();
+  if(act==='frombook'){ var f = document.querySelector('#rentBody form[data-f="out"]'); if(f) f.scrollIntoView({behavior:'smooth', block:'center'}); }
+}
+
+function onSubmit(f){
+  var d = new FormData(f), t = f.getAttribute('data-f'), g = function(k){ return String(d.get(k)==null ? '' : d.get(k)).trim(); };
+  if(t==='doc'){
+    var fl = d.get('file');
+    if(!fl || !fl.size){ note('Choose a photo or PDF first.', true); return; }
+    if(fl.size > 25*1048576){ note('That file is over 25 MB. Choose a smaller one.', true); return; }
+    if(!(/^image\//.test(fl.type) || fl.type==='application/pdf')){ note('Only photos and PDF files can be saved.', true); return; }
+    addDoc({folder:g('folder'), type:g('type'), label:g('label'), exp:g('exp')||null}, fl); return;
+  }
+  if(t==='addcar'){
+    var vm = vehByName(g('name'));
+    R.cars.push(vm ? {id:uid(), name:vm.name, short:vm.model, cat:vm.cat, reg:g('reg')} : {id:uid(), name:g('name'), reg:g('reg')}); note((vm ? vm.model : g('name'))+' added');
+  }
+  else if(t==='out'){
+    var id = g('id'), out = g('out'), due = g('due');
+    if(due < out){ note('Due back must be after the out time.', true); return; }
+    var cf = conflicts(id, out.slice(0,10), due.slice(0,10), g('bid'));
+    if(cf.length && !twice('out'+id,'This car is already planned in that time: '+cf.join('; ')+'.')) return;
+    R.trips.push({id:uid(), car:id, renter:g('renter'), phone:g('phone'), out:out, due:due, ret:null, rent:num(g('rent'))||0, got:0, deposit:num(g('deposit'))||0, depBack:false,
+      kmOut:num(g('kmOut')), kmIn:null, dmgOut:g('dmgOut'), dmgIn:''});
+    if(g('bid')) R.bookings = R.bookings.filter(function(b){ return b.id!==g('bid'); });
+    pre = null; sel = null; note(dn(carOf(id))+' is out with '+g('renter'));
+  }
+  else if(t==='ret'){
+    var tr = R.trips.filter(function(x){ return x.id===g('id'); })[0]; if(!tr) return;
+    var kmIn = num(g('kmIn'));
+    if(kmIn!=null && tr.kmOut && kmIn < tr.kmOut){ note('Km now cannot be less than km when it went out ('+tr.kmOut+').', true); return; }
+    if(g('ret') < tr.out){ note('Return time is before the out time.', true); return; }
+    tr.ret = g('ret'); tr.kmIn = kmIn; tr.got = num(g('got'))||0; tr.depBack = !!d.get('depBack'); tr.dmgIn = g('dmgIn');
+    sel = null; note('Returned. '+inr(tr.got)+' added to rent in.');
+  }
+  else if(t==='book'){
+    var from = g('from'), to = g('to');
+    if(to < from){ note('The "To" date is before the "From" date.', true); return; }
+    var c2 = conflicts(g('car'), from, to);
+    if(c2.length){ note('Cannot save, the car is already taken: '+c2.join('; '), true); return; }
+    R.bookings.push({id:uid(), car:g('car'), renter:g('renter'), phone:g('phone'), from:from, to:to, adv:num(g('adv'))||0}); note('Booking saved');
+  }
+  else if(t==='exp'){
+    R.exp.push({id:uid(), car:g('car'), type:g('type'), amt:num(g('amt'))||0, date:g('date'), note:g('note')}); note('Expense added');
+  }
+  save(); render();
+}
+
+function init(){
+  load(); docsLoad();
+  var root = $('rent'); if(!root) return;
+  root.addEventListener('click', function(e){ var b = e.target.closest('button[data-act]'); if(b){ onAct(b); } });
+  root.addEventListener('submit', function(e){ var f = e.target.closest('form[data-f]'); if(f){ e.preventDefault(); onSubmit(f); } });
+  root.addEventListener('input', function(e){
+    if(e.target.matches('input[data-sug]')){ var box = $('rentSug'); if(box) box.innerHTML = sugRows(e.target.value); }
+  });
+  root.addEventListener('change', function(e){
+    var r = e.target.closest('[data-rem]');
+    if(r){
+      var c = carOf(r.getAttribute('data-id')); if(!c) return;
+      var k = r.getAttribute('data-rem');
+      c[k] = (k==='svc') ? (num(r.value) || null) : (r.value || null);
+      save(); var y = window.scrollY; render(); window.scrollTo(0,y); return;
+    }
+    if(e.target.matches('input[data-imp]')){
+      var file = e.target.files[0]; if(!file) return;
+      var fr = new FileReader();
+      fr.onload = function(){
+        try {
+          var j = JSON.parse(fr.result);
+          if(!j || !Array.isArray(j.cars)) throw new Error('bad');
+          if(!twice('imp','Replace your current rental data with this backup?')) return;
+          R = j; R.trips = R.trips||[]; R.bookings = R.bookings||[]; R.exp = R.exp||[]; sel = null; save(); render(); note('Backup restored');
+        } catch(err){ note('That file is not a RideKeep rentals backup.', true); }
+      };
+      fr.readAsText(file);
+    }
+  });
+}
+window.rentRender = function(){ if(!R) load(); render(); };
+init();
+})();
+</script>
+<script id="papersScript">
+/* ===== My papers: personal ID numbers + files, kept only in this browser ===== */
+(function(){
+var loose = [], NK = 'ridekeepMe_v1', M = {nums:[]}, FILES = [], filesOK = true, shown = {}, editing = null, thumbs = {}, DBP = null, nt = null;
+var PRESETS = ['Aadhaar','Driving licence','PAN card','Voter ID','Passport','RC book','Insurance','Pollution certificate','Fitness certificate','Permit','Road tax receipt'];
+var $ = function(id){ return document.getElementById(id); };
+function uid(){ return Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-4); }
+function loadN(){ try { var j = JSON.parse(localStorage.getItem(NK)||'null'); if(j && Array.isArray(j.nums)) M = j; } catch(e){} }
+function saveN(){ try { localStorage.setItem(NK, JSON.stringify(M)); } catch(e){ note('Could not save. The browser storage may be full or blocked.', true); } }
+function note(msg, bad){
+  var n = $('paNote'); n.textContent = msg; n.className = 'rnote'+(bad?' bad':''); n.hidden = false;
+  clearTimeout(nt); nt = setTimeout(function(){ n.hidden = true; }, 3500);
+}
+var armed = {};
+function twice(k, msg){ if(armed[k]){ delete armed[k]; return true; } armed[k] = 1; note(msg); setTimeout(function(){ delete armed[k]; }, 4000); return false; }
+function mask(v){ var s = String(v).replace(/\s+/g,''); if(s.length<=4) return '••••'; return '•••• '+s.slice(-4); }
+function fmtVal(label, v){ var s = String(v); if(/aadhaar/i.test(label) && /^\d{12}$/.test(s.replace(/\s+/g,''))) return s.replace(/\s+/g,'').replace(/(\d{4})(?=\d)/g,'$1 '); return s; }
+function expBadge(e){
+  if(!e) return '';
+  var dl = daysBetween(today(), e);
+  if(dl<0) return '<span class="badge late">Expired '+plural(-dl,'day')+' ago</span>';
+  if(dl<=30) return '<span class="badge warn">Expires in '+plural(dl,'day')+'</span>';
+  return '<span class="badge bi">Valid till '+toDate(e).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+'</span>';
+}
+/* ---- files (IndexedDB) ---- */
+function dbOpen(){
+  if(DBP) return DBP;
+  DBP = new Promise(function(res, rej){
+    if(!window.indexedDB){ rej(new Error('no idb')); return; }
+    var q = indexedDB.open('ridekeepPapers_v1', 1);
+    q.onupgradeneeded = function(){ q.result.createObjectStore('files', {keyPath:'id'}); };
+    q.onsuccess = function(){ res(q.result); }; q.onerror = function(){ rej(q.error); };
+  });
+  return DBP;
+}
+function dbDo(mode, fn){
+  return dbOpen().then(function(db){ return new Promise(function(res, rej){
+    var tx = db.transaction('files', mode), out = fn(tx.objectStore('files'));
+    tx.oncomplete = function(){ res(out && out.result); }; tx.onerror = tx.onabort = function(){ rej(tx.error); };
+  }); });
+}
+function loadF(){ dbDo('readonly', function(s){ return s.getAll(); }).then(function(a){ FILES = a||[]; if(active()) draw(); }).catch(function(){ filesOK = false; if(active()) draw(); }); }
+function active(){ return $('papers').classList.contains('active'); }
+function shrink(file){
+  return new Promise(function(res){
+    if(!/^image\//.test(file.type) || file.size < 1200000){ res(file); return; }
+    var url = URL.createObjectURL(file), im = new Image();
+    im.onload = function(){ try {
+      var s = Math.min(1, 2000/Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(im.naturalWidth*s); c.height = Math.round(im.naturalHeight*s); c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      c.toBlob(function(b){ URL.revokeObjectURL(url); res(b && b.size < file.size ? b : file); }, 'image/jpeg', .85);
+    } catch(e){ URL.revokeObjectURL(url); res(file); } };
+    im.onerror = function(){ URL.revokeObjectURL(url); res(file); }; im.src = url;
+  });
+}
+function sizeTxt(n){ return n>=1048576 ? (n/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(n/1024))+' KB'; }
+function fileOf(id){ return FILES.filter(function(f){ return f.id===id; })[0]; }
+function openF(d){
+  var url = URL.createObjectURL(d.blob);
+  if(/^image\//.test(d.mime)){
+    var o = document.createElement('div'); o.className = 'dview';
+    o.innerHTML = '<button type="button" class="dvx" aria-label="Close">&times;</button><img alt="">'; o.querySelector('img').src = url;
+    var k = function(e){ if(e.key==='Escape') shut(); }, shut = function(){ o.remove(); URL.revokeObjectURL(url); document.removeEventListener('keydown', k); };
+    o.addEventListener('click', shut); document.addEventListener('keydown', k); document.body.appendChild(o);
+  } else { var w = window.open(url,'_blank'); if(!w) saveF(d); setTimeout(function(){ URL.revokeObjectURL(url); }, 60000); }
+}
+function saveF(d){
+  var url = URL.createObjectURL(d.blob), a = document.createElement('a'), ext = (d.name.match(/\.[A-Za-z0-9]{2,5}$/)||[''])[0] || (d.mime==='application/pdf'?'.pdf':'.jpg');
+  a.href = url; a.download = (d.type+(d.label?' '+d.label:'')).replace(/[^A-Za-z0-9 _-]/g,'').trim().replace(/\s+/g,'-')+ext;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+}
+function thumb(d){
+  if(/^image\//.test(d.mime)){ if(!thumbs[d.id]) thumbs[d.id] = URL.createObjectURL(d.blob); return '<img class="dth" alt="" src="'+thumbs[d.id]+'">'; }
+  return '<span class="dth pdf">PDF</span>';
+}
+/* ---- drawing ---- */
+function filesOf(id){ return FILES.filter(function(f){ return f.ref===id; }).sort(function(a,b){ return a.added-b.added; }); }
+function thumbBtn(d, del){
+  return '<span class="ph"><button type="button" class="phb" data-pa="fview" data-id="'+d.id+'" aria-label="View '+esc(d.name)+'">'+thumb(d)+'</button>' +
+    (del ? '<button type="button" class="phx" data-pa="fdel" data-id="'+d.id+'" aria-label="Delete this photo">&times;</button>' : '') + '</span>';
+}
+/* Top: view only. Nothing here can be changed or removed. */
+function viewRow(n){
+  var open = !!shown[n.id], fl = filesOf(n.id), has = n.val !== '' && n.val != null;
+  return '<div class="nrow"><div class="ntx"><small>'+esc(n.label)+'</small>' +
+    (has ? '<b class="nval'+(open?' open':'')+'">'+esc(open ? fmtVal(n.label, n.val) : mask(n.val))+'</b>' : '') +
+    expBadge(n.exp) +
+    (fl.length ? '<div class="phs">'+fl.map(function(d){ return thumbBtn(d,false); }).join('')+'</div>' : '') + '</div>' +
+    (has ? '<div class="dbt"><button type="button" class="btn alt" data-pa="show" data-id="'+n.id+'">'+(open?'Hide':'Show')+'</button><button type="button" class="btn alt" data-pa="copy" data-id="'+n.id+'">Copy</button></div>' : '') + '</div>';
+}
+/* Bottom: setup. Add photos, edit and remove happen here only. */
+function manageRow(n){
+  var fl = filesOf(n.id), has = n.val !== '' && n.val != null;
+  return '<div class="nrow"><div class="ntx"><small>'+esc(n.label)+'</small>' +
+    (has ? '<b class="nval">'+esc(mask(n.val))+'</b>' : '') +
+    (fl.length ? '<div class="phs">'+fl.map(function(d){ return thumbBtn(d,true); }).join('')+'</div>' : '<small class="nophoto">No photo yet</small>') + '</div>' +
+    '<div class="dbt">' +
+    '<label class="btn alt">Add photo<input class="vh" type="file" accept="image/*,application/pdf" multiple data-padd="'+n.id+'"></label>' +
+    '<label class="btn alt">Camera<input class="vh" type="file" accept="image/*" capture="environment" data-padd="'+n.id+'"></label>' +
+    '<button type="button" class="btn alt" data-pa="edit" data-id="'+n.id+'">Edit</button>' +
+    '<button type="button" class="btn x" data-pa="del" data-id="'+n.id+'">Remove</button></div></div>';
+}
+function fld(l, i, c){ return '<div class="'+(c||'')+'"><label class="rl">'+l+'</label>'+i+'</div>'; }
+function draw(){
+  var e = editing ? M.nums.filter(function(n){ return n.id===editing; })[0] : null;
+  var h = '<div class="panel"><label class="f">My papers</label>' +
+    (M.nums.length ? M.nums.map(viewRow).join('') : '<p class="hint" style="margin:0">Nothing saved yet. Scroll down to Setup to add your papers.</p>') +
+    '<p class="hint" style="margin:14px 0 0">This part is for viewing only. To add, change or remove something, go to Setup below.</p></div>';
+  loose = FILES.filter(function(f){ return !f.ref; });
+  h += '<h3 class="sub" id="paSetup">Setup</h3>';
+  h += '<div class="panel"><label class="f">'+(e?'Edit paper':'Add a paper')+'</label>' +
+    (e ? '' : '<p class="rl" style="margin:0 0 8px">Tap one to start:</p><div class="chips" style="margin-bottom:14px">'+PRESETS.map(function(p){ return '<button type="button" class="chip" data-pa="preset" data-l="'+esc(p)+'">'+esc(p)+'</button>'; }).join('')+'</div>') +
+    '<form data-pf="item" class="rgrid" autocomplete="off"><input type="hidden" name="id" value="'+(e?e.id:'')+'">' +
+    fld('What is it?', '<input class="rin" name="label" required maxlength="40" placeholder="e.g. Aadhaar, Driving licence, RC book" value="'+esc(e?e.label:'')+'">', 'rwide') +
+    fld('Number (optional)', '<input class="rin" name="val" maxlength="40" autocapitalize="characters" value="'+esc(e&&e.val?e.val:'')+'">') +
+    fld('Expires on (optional)', '<input class="rin" name="exp" type="date" value="'+esc(e&&e.exp?e.exp:'')+'">') +
+    '<div class="rwide"><label class="rl">Photos (optional)</label><div class="pick">' +
+      '<label class="btn alt">Choose from gallery<input class="vh" type="file" name="files" accept="image/*,application/pdf" multiple></label>' +
+      '<label class="btn alt">Take a photo<input class="vh" type="file" name="files" accept="image/*" capture="environment"></label></div>' +
+      '<p class="hint pk" style="margin:8px 0 0">No photo chosen yet</p></div>' +
+    '<div class="rbtn"><button class="btn" type="submit">'+(e?'Save changes':'Save paper')+'</button>' +
+    (e?' <button type="button" class="btn alt" data-pa="cancel">Cancel</button>':'') + '</div></form>' +
+    '<p class="hint" style="margin:14px 0 0">Numbers stay hidden at the top until you tap Show. Everything is saved only in this browser on this phone. Keep your phone locked.</p></div>';
+  if(M.nums.length) h += '<div class="panel"><label class="f">Saved papers: add photos, edit or remove</label>'+M.nums.map(manageRow).join('')+'</div>';
+  if(!filesOK) h += '<div class="panel"><p class="hint" style="margin:0">This browser cannot save photos here. Private or incognito mode often blocks it. Open the site in a normal window.</p></div>';
+  if(loose.length) h += '<div class="panel"><label class="f">Other saved files ('+loose.length+')</label>'+loose.map(function(d){ return '<div class="drow">'+thumb(d)+'<div class="dtx"><b>'+esc(d.type)+(d.label?' · '+esc(d.label):'')+'</b><small>'+esc(d.name)+' · '+sizeTxt(d.size)+'</small></div><div class="dbt"><button type="button" class="btn alt" data-pa="fview" data-id="'+d.id+'">View</button><button type="button" class="btn x" data-pa="fdel" data-id="'+d.id+'">Remove</button></div></div>'; }).join('')+'</div>';
+  h += '<div class="panel"><div class="rbackup"><button type="button" class="btn alt" data-pa="export">Download papers backup</button>' +
+    '<label class="btn alt">Restore papers<input type="file" accept="application/json" data-pimp hidden></label>' +
+    '<p class="hint">The backup has your names, numbers and dates only, not the photos. Keep the backup file safe, it is not locked.</p></div></div>';
+  $('paBody').innerHTML = h;
+}
+function saveFiles(ref, list, label){
+  list = Array.prototype.slice.call(list||[]); if(!list.length) return Promise.resolve(0);
+  var ok = 0, bad = '';
+  var chain = Promise.resolve();
+  list.forEach(function(fl){
+    chain = chain.then(function(){
+      if(!fl.size){ return; }
+      if(fl.size > 25*1048576){ bad = 'A file over 25 MB was skipped.'; return; }
+      if(!(/^image\//.test(fl.type) || fl.type==='application/pdf')){ bad = 'Only photos and PDF files can be saved.'; return; }
+      return shrink(fl).then(function(blob){
+        var rec = {id:uid(), ref:ref, type:label||'Photo', label:'', exp:null, name:fl.name, mime:blob.type||fl.type, size:blob.size, added:Date.now(), blob:blob};
+        return dbDo('readwrite', function(s){ return s.put(rec); }).then(function(){ FILES.push(rec); ok++; });
+      });
+    });
+  });
+  return chain.then(function(){
+    if(ok && navigator.storage && navigator.storage.persist){ try { navigator.storage.persist(); } catch(x){} }
+    if(bad) note(bad, true); return ok;
+  }).catch(function(){ note('Could not save the photo. The browser may be out of space or in private mode.', true); return ok; });
+}
+/* ---- events ---- */
+var root = $('papers');
+root.addEventListener('click', function(ev){
+  var b = ev.target.closest('button[data-pa]'); if(!b) return;
+  var a = b.getAttribute('data-pa'), id = b.getAttribute('data-id');
+  var n = M.nums.filter(function(x){ return x.id===id; })[0];
+  if(a==='preset'){
+    var inp = root.querySelector('form[data-pf=item] input[name=label]'); inp.value = b.getAttribute('data-l'); inp.focus(); inp.scrollIntoView({block:'center'}); return;
+  }
+  else if(a==='show'){ shown[id] = !shown[id]; }
+  else if(a==='copy'){
+    if(!n) return;
+    var done = function(){ note(n.label+' copied'); }, fail = function(){ note('Could not copy. Tap Show and copy it by hand.', true); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(String(n.val)).then(done, fail); } else fail();
+    return;
+  }
+  else if(a==='edit'){ editing = id; draw(); var f = root.querySelector('form[data-pf=item]'); if(f) f.scrollIntoView({block:'center'}); return; }
+  else if(a==='cancel'){ editing = null; }
+  else if(a==='del'){
+    if(!n || !twice('n'+id,'Remove '+n.label+' with its photos? Tap Remove again to confirm.')) return;
+    M.nums = M.nums.filter(function(x){ return x.id!==id; }); saveN();
+    filesOf(id).forEach(function(f){ if(thumbs[f.id]){ URL.revokeObjectURL(thumbs[f.id]); delete thumbs[f.id]; } dbDo('readwrite', function(s){ return s.delete(f.id); }).catch(function(){}); });
+    FILES = FILES.filter(function(f){ return f.ref!==id; }); note('Removed');
+  }
+  else if(a==='fview'){ var d = fileOf(id); if(d) openF(d); return; }
+  else if(a==='fdel'){
+    var d3 = fileOf(id); if(!d3 || !twice('f'+id,'Remove this photo? Tap × again to confirm.')) return;
+    FILES = FILES.filter(function(x){ return x.id!==id; }); if(thumbs[id]){ URL.revokeObjectURL(thumbs[id]); delete thumbs[id]; }
+    dbDo('readwrite', function(s){ return s.delete(id); }).catch(function(){}); note('Photo deleted');
+  }
+  else if(a==='export'){
+    var blob = new Blob([JSON.stringify(M,null,1)], {type:'application/json'}), x = document.createElement('a');
+    x.href = URL.createObjectURL(blob); x.download = 'ridekeep-my-papers-backup.json'; document.body.appendChild(x); x.click(); x.remove(); setTimeout(function(){ URL.revokeObjectURL(x.href); }, 1000); return;
+  }
+  draw();
+});
+root.addEventListener('submit', function(ev){
+  var f = ev.target.closest('form[data-pf]'); if(!f) return; ev.preventDefault();
+  var d = new FormData(f), g = function(k){ return String(d.get(k)==null ? '' : d.get(k)).trim(); };
+  var label = g('label'), val = g('val'), id = g('id'), files = d.getAll('files').filter(function(x){ return x && x.size; });
+  if(/aadhaar/i.test(label) && val){
+    if(!/^\d{12}$/.test(val.replace(/[\s-]+/g,''))){ note('An Aadhaar number has 12 digits. Check it and try again.', true); return; }
+    val = val.replace(/[\s-]+/g,'');
+  }
+  if(!val && !files.length && !id){ note('Add a number, a photo or both.', true); return; }
+  var e = id ? M.nums.filter(function(x){ return x.id===id; })[0] : null;
+  if(e){ e.label = label; e.val = val; e.exp = g('exp')||null; } else { e = {id:uid(), label:label, val:val, exp:g('exp')||null}; M.nums.push(e); }
+  editing = null; saveN();
+  if(files.length){ note('Saving…'); saveFiles(e.id, files, label).then(function(k){ if(k) note(label+' saved with '+(k===1?'1 photo':k+' photos')); draw(); }); }
+  else { note(label+' saved'); draw(); }
+});
+root.addEventListener('change', function(ev){
+  var t = ev.target;
+  if(t.matches('input[data-padd]')){
+    var id = t.getAttribute('data-padd'), n = M.nums.filter(function(x){ return x.id===id; })[0], list = t.files; if(!n || !list.length) return;
+    note('Saving…'); saveFiles(id, list, n.label).then(function(k){ if(k) note(k===1?'Photo added':k+' photos added'); draw(); }); return;
+  }
+  if(t.matches('input[name=files]')){
+    var cnt = 0; Array.prototype.forEach.call(t.form.querySelectorAll('input[name=files]'), function(i){ cnt += i.files.length; });
+    var pk = t.form.querySelector('.pk'); if(pk) pk.textContent = cnt ? cnt+(cnt===1?' file chosen':' files chosen') : 'No photo chosen yet'; return;
+  }
+  if(!t.matches('input[data-pimp]')) return;
+  var file = t.files[0]; if(!file) return; var fr = new FileReader();
+  fr.onload = function(){
+    try {
+      var j = JSON.parse(fr.result); if(!j || !Array.isArray(j.nums)) throw new Error('bad');
+      if(!twice('pimp','Replace your saved papers list with this backup? Tap Restore again to confirm.')){ t.value=''; return; }
+      M = {nums:j.nums.filter(function(n){ return n && n.label; }).map(function(n){ return {id:n.id||uid(), label:String(n.label), val:n.val==null?'':String(n.val), exp:n.exp||null}; })}; saveN(); note('Backup restored. Photos are not part of the backup.'); draw();
+    } catch(err){ note('That file is not a RideKeep papers backup.', true); }
+  };
+  fr.readAsText(file);
+});
+window.papersRender = function(){ shown = {}; editing = null; draw(); };
+loadN(); loadF();
+})();
+</script>
+<script id="infoScript">
+/* ===== Info (i) buttons: English first, "View in Malayalam" switches the text ===== */
+(function(){
+var I = {
+/* ---- Home ---- */
+'Your vehicle':["The vehicle whose schedule you are following. Tap to pick or change it in Setup. If you add more vehicles, each one keeps its own checklist.","നിങ്ങൾ ഏത് വണ്ടിയുടെ ഷെഡ്യൂളാണ് നോക്കുന്നത് എന്ന് ഇവിടെ കാണിക്കുന്നു. മാറ്റാൻ ഇതിൽ അമർത്തി Setup ൽ പോകാം. കൂടുതൽ വണ്ടികൾ ചേർത്താൽ ഓരോന്നിനും സ്വന്തം ചെക്ക്‌ലിസ്റ്റ് ഉണ്ടാകും."],
+'Install the app':["Adds RideKeep to your phone's home screen so it opens like a normal app.","RideKeep ഫോണിൻ്റെ ഹോം സ്ക്രീനിൽ ചേർക്കും. അപ്പോൾ ഒരു സാധാരണ ആപ്പ് പോലെ തുറക്കാം."],
+'Maintenance checklist':["Every job your vehicle needs, with the days left until each is due. Tick a job when you finish it and its countdown starts again. The dial above shows how many jobs are on time.","വണ്ടിക്ക് വേണ്ട എല്ലാ പണികളും, ഓരോന്നിനും ഇനി എത്ര ദിവസം ബാക്കിയുണ്ടെന്നും ഇവിടെ കാണാം. ഒരു പണി ചെയ്താൽ ടിക് ചെയ്യുക, എണ്ണൽ വീണ്ടും തുടങ്ങും. മുകളിലെ ഡയൽ എത്ര പണികൾ സമയത്തിനാണെന്ന് കാണിക്കുന്നു."],
+/* ---- Statistics ---- */
+'Your numbers':["A summary of what you have logged so far.","ഇതുവരെ നിങ്ങൾ രേഖപ്പെടുത്തിയതിൻ്റെ ചുരുക്കം."],
+'Jobs logged':["The total number of times you have ticked a job as done.","ഇതുവരെ എത്ര തവണ പണി ടിക് ചെയ്തു എന്ന ആകെ എണ്ണം."],
+'This month':["Jobs you ticked off during the current month.","ഈ മാസം ടിക് ചെയ്ത പണികൾ."],
+'Due now':["Jobs that are overdue or due today.","സമയം കഴിഞ്ഞതോ ഇന്ന് ചെയ്യേണ്ടതോ ആയ പണികൾ."],
+'Items tracked':["How many jobs are on your checklist.","ചെക്ക്‌ലിസ്റ്റിൽ ആകെ എത്ര പണികൾ ഉണ്ട്."],
+'Item':["The job being tracked.","ട്രാക്ക് ചെയ്യുന്ന പണി."],
+'Times done':["How many times you have ticked this job.","ഈ പണി എത്ര തവണ ചെയ്തു."],
+'Last done':["The date you last ticked this job. \"Not yet\" means it has never been done.","ഈ പണി അവസാനമായി ചെയ്ത തീയതി. \"Not yet\" എന്നാൽ ഇതുവരെ ചെയ്തിട്ടില്ല."],
+/* ---- Setup ---- */
+'Setup':["Choose your vehicle and how you ride. RideKeep then fills in the maintenance schedule for you.","വണ്ടിയും ഓടിക്കുന്ന രീതിയും ഇവിടെ തിരഞ്ഞെടുക്കുക. അതിനനുസരിച്ച് മെയിൻ്റനൻസ് ഷെഡ്യൂൾ തനിയെ വരും."],
+'Vehicle category':["Narrows the search to motorcycles, scooters, cars or electric vehicles.","തിരച്ചിൽ ബൈക്ക്, സ്കൂട്ടർ, കാർ, ഇലക്ട്രിക് എന്നിങ്ങനെ ചുരുക്കാം."],
+'Search your vehicle model':["Type your model, for example Classic 350 or Swift, and tap it in the list. The schedule is set for that vehicle.","മോഡൽ ടൈപ്പ് ചെയ്യുക (ഉദാ: Classic 350, Swift). ലിസ്റ്റിൽ നിന്ന് തിരഞ്ഞെടുത്താൽ ആ വണ്ടിക്കുള്ള ഷെഡ്യൂൾ വരും."],
+'How much do you ride?':["Heavier use means shorter gaps between jobs. Light gives the longest gaps, heavy the shortest.","കൂടുതൽ ഓടിക്കുന്നവർക്ക് പണികൾ വേഗം വേഗം ചെയ്യേണ്ടി വരും. Light ൽ ഇടവേള കൂടുതൽ, Heavy ൽ ഏറ്റവും കുറവ്."],
+'About how many km do you ride per day?':["Used to turn kilometre-based jobs, such as an oil change every 3,000 km, into days. Leave it empty to use an estimate.","3,000 km ൽ ഓയിൽ മാറ്റുക പോലുള്ള കിലോമീറ്റർ കണക്കിലെ പണികളെ ദിവസങ്ങളാക്കി മാറ്റാൻ ഇത് ഉപയോഗിക്കുന്നു. ഒഴിച്ചിട്ടാൽ ഏകദേശ കണക്ക് എടുക്കും."],
+'Nickname (optional)':["A name of your own for this vehicle, such as \"My daily rider\".","വണ്ടിക്ക് നിങ്ങൾ ഇടുന്ന പേര്, ഉദാ: \"എൻ്റെ ദിവസ വണ്ടി\"."],
+'Repeat each job every':["How often each job repeats. Set days, kilometres or both. A job comes due when the first one is reached.","ഓരോ പണിയും എത്ര ഇടവേളയിൽ ആവർത്തിക്കണം. ദിവസമോ കിലോമീറ്ററോ രണ്ടുമോ കൊടുക്കാം. ആദ്യം എത്തുന്നത് അനുസരിച്ച് പണിയുടെ സമയമാകും."],
+'Add your own item':["Add a job that is not on the list, such as a headlight bulb.","ലിസ്റ്റിൽ ഇല്ലാത്ത ഒരു പണി ചേർക്കാം, ഉദാ: ഹെഡ്‌ലൈറ്റ് ബൾബ്."],
+'Item name':["What the job is called.","പണിയുടെ പേര്."],
+'Add item':["Adds this job to your checklist with the days or km you entered.","കൊടുത്ത ദിവസം/കിലോമീറ്റർ വെച്ച് ഈ പണി ചെക്ക്‌ലിസ്റ്റിൽ ചേർക്കും."],
+'Erase all data':["Deletes every vehicle, tick and setting saved in this browser. This cannot be undone.","ഈ ബ്രൗസറിൽ സേവ് ചെയ്ത എല്ലാ വണ്ടികളും ടിക്കുകളും സെറ്റിങ്ങുകളും മായ്ക്കും. തിരിച്ചെടുക്കാൻ പറ്റില്ല."],
+'View my checklist':["Goes back to the Home tab to see your checklist.","ചെക്ക്‌ലിസ്റ്റ് കാണാൻ Home ടാബിലേക്ക് പോകും."],
+/* ---- Maintenance jobs ---- */
+'Washing':["Removes dirt and salt that cause rust and wear.","തുരുമ്പിനും തേയ്മാനത്തിനും കാരണമാകുന്ന അഴുക്കും ഉപ്പും കളയുന്നു."],
+'Chain lubrication':["Oiling the chain reduces wear on the chain and sprockets. Do it after rain too.","ചെയിനിൽ ഓയിൽ ഇടുന്നത് ചെയിനിൻ്റെയും സ്പ്രോക്കറ്റിൻ്റെയും തേയ്മാനം കുറയ്ക്കും. മഴ നനഞ്ഞാലും ചെയ്യുക."],
+'Tyre pressure check':["Correct air pressure gives better grip, handling and tyre life.","ശരിയായ കാറ്റ് ഉണ്ടെങ്കിൽ പിടുത്തവും നിയന്ത്രണവും ടയറിൻ്റെ ആയുസ്സും കൂടും."],
+'Engine oil change':["Fresh oil protects the engine and keeps it clean. Follow your manual if it gives a different interval.","പുതിയ ഓയിൽ എൻജിനെ സംരക്ഷിക്കുകയും വൃത്തിയായി വയ്ക്കുകയും ചെയ്യും. മാനുവലിൽ വേറെ ഇടവേള പറഞ്ഞിട്ടുണ്ടെങ്കിൽ അത് പാലിക്കുക."],
+'Oil filter':["Catches dirt in the oil. Usually replaced with the oil.","ഓയിലിലെ അഴുക്ക് പിടിച്ചു വയ്ക്കും. സാധാരണ ഓയിലിനൊപ്പം മാറ്റും."],
+'Air filter':["Clean air helps fuel economy and throttle response.","ശുദ്ധമായ വായു മൈലേജിനും ആക്സിലറേഷനും സഹായിക്കും."],
+'Cabin air filter':["Cleans the air that comes into the car. Replace it when it is dirty or smells.","കാറിനുള്ളിലേക്ക് വരുന്ന വായു ശുദ്ധമാക്കും. അഴുക്കായാലോ മണം വന്നാലോ മാറ്റുക."],
+'Clutch and brake cable lube':["Oiling the cables keeps the clutch and brake levers smooth.","കേബിളുകളിൽ ഓയിൽ ഇട്ടാൽ ക്ലച്ചും ബ്രേക്കും സ്മൂത്തായി പ്രവർത്തിക്കും."],
+'Brake pad inspection':["Worn pads reduce stopping power. Check the thickness and replace if thin.","തേഞ്ഞ പാഡ് ബ്രേക്കിങ് കുറയ്ക്കും. കനം നോക്കി കനം കുറഞ്ഞെങ്കിൽ മാറ്റുക."],
+'Brake fluid':["Old fluid absorbs moisture and weakens braking. Replace it on schedule.","പഴയ ബ്രേക്ക് ഫ്ലൂയിഡ് ഈർപ്പം വലിച്ച് ബ്രേക്കിങ് കുറയ്ക്കും. സമയത്തിന് മാറ്റുക."],
+'Coolant':["Prevents overheating and corrosion in liquid-cooled engines.","ലിക്വിഡ് കൂൾഡ് എൻജിനിൽ ചൂട് കൂടുന്നതും തുരുമ്പ് പിടിക്കുന്നതും തടയും."],
+'Spark plug':["A worn plug causes hard starting and poor mileage.","തേഞ്ഞ സ്പാർക്ക് പ്ലഗ് സ്റ്റാർട്ടിങ് പ്രശ്നവും മൈലേജ് കുറവും ഉണ്ടാക്കും."],
+'Fuel filter':["Keeps dirt in the fuel away from the engine.","ഇന്ധനത്തിലെ അഴുക്ക് എൻജിനിലേക്ക് കടക്കാതെ തടയും."],
+'Battery check':["Catches a weak battery early, before the vehicle fails to start.","ബാറ്ററി ദുർബലമായാൽ സ്റ്റാർട്ട് ആകാതാകുന്നതിന് മുമ്പേ കണ്ടെത്താം."],
+'General service':["A full inspection at a workshop to find small problems early.","ചെറിയ പ്രശ്നങ്ങൾ നേരത്തെ കണ്ടെത്താൻ വർക്ക്ഷോപ്പിൽ നടത്തുന്ന പൂർണ്ണ പരിശോധന."],
+'Gear oil':["Lubricates the gearbox of a scooter or car.","സ്കൂട്ടറിൻ്റെയോ കാറിൻ്റെയോ ഗിയർ ബോക്സിനെ ലൂബ്രിക്കേറ്റ് ചെയ്യുന്ന ഓയിൽ."],
+'Drive belt and variator check':["Checks the belt and rollers that move a scooter. Worn parts cause jerking and weak pickup.","സ്കൂട്ടറിനെ ഓടിക്കുന്ന ബെൽറ്റും റോളറുകളും പരിശോധിക്കും. തേഞ്ഞാൽ കുലുക്കവും പിക്കപ്പ് കുറവും വരും."],
+'Drive belt or shaft inspection':["Checks the belt or shaft that drives the rear wheel, on bikes with no chain.","ചെയിൻ ഇല്ലാത്ത വണ്ടികളിൽ പിൻചക്രം ഓടിക്കുന്ന ബെൽറ്റോ ഷാഫ്റ്റോ പരിശോധിക്കും."],
+'Tyre rotation and alignment':["Swapping tyre positions and aligning wheels makes tyres wear evenly.","ടയറുകളുടെ സ്ഥാനം മാറ്റുകയും വീൽ അലൈൻമെൻ്റ് ചെയ്യുകയും ചെയ്താൽ ടയർ ഒരുപോലെ തേയും."],
+'Battery health check':["Checks the health of an electric vehicle's battery.","ഇലക്ട്രിക് വണ്ടിയുടെ ബാറ്ററിയുടെ ആരോഗ്യം പരിശോധിക്കുന്നു."],
+/* ---- Rentals ---- */
+'Rentals':["Run a car rental business from one place: who has which car, advance bookings, profit for each car, and reminders.","കാർ വാടകയ്ക്ക് കൊടുക്കുന്ന ബിസിനസ് ഒരിടത്ത് നോക്കാം: ഏത് കാർ ആരുടെ കയ്യിൽ, മുൻകൂർ ബുക്കിങ്, ഓരോ കാറിൻ്റെയും ലാഭം, റിമൈൻഡറുകൾ."],
+'tile:In garage':["Cars that are at your place and free to give out.","നിങ്ങളുടെ അടുത്ത് ഉള്ളതും വാടകയ്ക്ക് കൊടുക്കാൻ ഒഴിഞ്ഞതുമായ കാറുകൾ."],
+'tile:Out':["Cars that are out with a customer right now.","ഇപ്പോൾ ഒരു ഉപഭോക്താവിൻ്റെ കയ്യിലുള്ള കാറുകൾ."],
+'tile:Advance bookings':["Bookings made for future dates that have not started yet.","ഭാവി തീയതികളിലേക്ക് എടുത്തുവച്ച, ഇതുവരെ തുടങ്ങാത്ത ബുക്കിങ്ങുകൾ."],
+'tile:Needs attention':["Reminders that are overdue or coming up soon, such as insurance, pollution check or service.","ഇൻഷുറൻസ്, പൊല്യൂഷൻ, സർവീസ് പോലുള്ള, സമയം കഴിഞ്ഞതോ അടുത്തെത്തിയതോ ആയ റിമൈൻഡറുകൾ."],
+'Garage':["The board of all your cars. Green means in the garage, red means out. Tap a car to give it out or mark it returned.","നിങ്ങളുടെ എല്ലാ കാറുകളുടെയും ബോർഡ്. പച്ച എന്നാൽ ഗാരേജിൽ, ചുവപ്പ് എന്നാൽ പുറത്ത്. കാർ കൊടുക്കാനോ തിരിച്ചെടുത്തത് രേഖപ്പെടുത്താനോ അതിൽ അമർത്തുക."],
+'Bookings':["Plan cars for future dates and see which days each car is busy.","ഭാവി തീയതികളിലേക്ക് കാർ ബുക്ക് ചെയ്തുവയ്ക്കാം. ഓരോ കാറും ഏതൊക്കെ ദിവസം തിരക്കിലാണെന്ന് കാണാം."],
+'Accounts':["How much each car earned, what you spent on it, and the profit.","ഓരോ കാറും എത്ര വരുമാനം ഉണ്ടാക്കി, എത്ര ചെലവായി, ലാഭം എത്ര എന്ന് കാണിക്കുന്നു."],
+'Reminders':["Dates and kilometres to watch for each car: insurance, pollution check and service. Items turn amber when close and red when overdue.","ഓരോ കാറിനും ശ്രദ്ധിക്കേണ്ട തീയതികൾ: ഇൻഷുറൻസ്, പൊല്യൂഷൻ, സർവീസ്. അടുത്തെത്തിയാൽ മഞ്ഞ, കഴിഞ്ഞാൽ ചുവപ്പ്."],
+'Add your cars first':["Add the cars you rent out. Each car gets a tile showing whether it is in or out.","വാടകയ്ക്ക് കൊടുക്കുന്ന കാറുകൾ ആദ്യം ചേർക്കുക. ഓരോ കാറിനും അകത്താണോ പുറത്താണോ എന്ന് കാണിക്കുന്ന ടൈൽ ഉണ്ടാകും."],
+'Add a car':["Add a new car to your garage.","ഗാരേജിലേക്ക് പുതിയ കാർ ചേർക്കാം."],
+'Car name. Start typing and pick it from the list':["Type the car name and pick it from the suggestions. You can also type any name of your own.","കാറിൻ്റെ പേര് ടൈപ്പ് ചെയ്ത് വരുന്ന ലിസ്റ്റിൽ നിന്ന് തിരഞ്ഞെടുക്കുക. സ്വന്തം പേരും ടൈപ്പ് ചെയ്യാം."],
+'Registration no. (optional)':["The number plate of the car, for example KL-08 AX 2001.","കാറിൻ്റെ നമ്പർ പ്ലേറ്റ്, ഉദാ: KL-08 AX 2001."],
+'Registration no.':["The number plate of the car.","കാറിൻ്റെ നമ്പർ പ്ലേറ്റ്."],
+'Add car':["Saves this car to your garage.","ഈ കാർ ഗാരേജിൽ സേവ് ചെയ്യും."],
+'Or tap to add quickly':["Popular cars. Tap one to add it straight away.","പ്രചാരമുള്ള കാറുകൾ. ഒന്നിൽ അമർത്തിയാൽ ഉടനെ ചേരും."],
+'Load sample data to try it':["Fills the app with example cars, trips and expenses so you can try it out. You can clear them afterwards.","ഉദാഹരണ കാറുകളും ട്രിപ്പുകളും ചെലവുകളും ചേർത്ത് ആപ്പ് പരീക്ഷിച്ചു നോക്കാം. പിന്നീട് ഇവ മായ്ക്കാം."],
+'Tap a car':["IN means the car is in the garage. OUT means it is with a customer. LATE means it is past its due-back time. \"Booked\" shows its next advance booking.","IN എന്നാൽ കാർ ഗാരേജിൽ ഉണ്ട്. OUT എന്നാൽ ഉപഭോക്താവിൻ്റെ കയ്യിൽ. LATE എന്നാൽ തിരിച്ചു വരേണ്ട സമയം കഴിഞ്ഞു. \"Booked\" അടുത്ത മുൻകൂർ ബുക്കിങ് തീയതി കാണിക്കുന്നു."],
+'Close':["Closes this car's details.","ഈ കാറിൻ്റെ വിവരങ്ങൾ അടയ്ക്കും."],
+'Remove car':["Deletes this car along with its trips and expenses. This cannot be undone.","ഈ കാറിനെയും അതിൻ്റെ ട്രിപ്പുകളും ചെലവുകളും മായ്ക്കും. തിരിച്ചെടുക്കാൻ പറ്റില്ല."],
+'Give the car out':["Record a car going out to a customer.","കാർ ഒരു ഉപഭോക്താവിന് കൊടുക്കുന്നത് രേഖപ്പെടുത്തുക."],
+'Taken by':["The name of the customer who has the car.","കാർ കൊണ്ടുപോകുന്ന ഉപഭോക്താവിൻ്റെ പേര്."],
+'Phone':["The customer's phone number, so you can call them.","വിളിക്കാൻ ഉപഭോക്താവിൻ്റെ ഫോൺ നമ്പർ."],
+'Out':["The date and time the car leaves.","കാർ പുറത്തു പോകുന്ന തീയതിയും സമയവും."],
+'Due back':["When the customer should return the car. It turns LATE after this time.","ഉപഭോക്താവ് കാർ തിരിച്ചു തരേണ്ട സമയം. ഇത് കഴിഞ്ഞാൽ LATE എന്ന് കാണിക്കും."],
+'Rent (₹)':["The rent agreed with the customer, in rupees.","ഉപഭോക്താവുമായി തീരുമാനിച്ച വാടക, രൂപയിൽ."],
+'Deposit (₹)':["Money kept as security. It is returned when the car comes back in good condition.","സുരക്ഷയ്ക്കായി വാങ്ങിവയ്ക്കുന്ന തുക. കാർ നല്ല നിലയിൽ തിരിച്ചു വന്നാൽ മടക്കി കൊടുക്കും."],
+'Km now':["The odometer reading right now. Used to work out how far the car ran and when service is due.","ഇപ്പോഴത്തെ ഓഡോമീറ്റർ റീഡിങ്. എത്ര ഓടി എന്നും സർവീസ് എപ്പോഴെന്നും കണക്കാക്കാൻ ഉപയോഗിക്കുന്നു."],
+'Condition before':["Note any scratches or damage before the car leaves, so there is no argument later.","കാർ പോകുന്നതിന് മുമ്പുള്ള പോറലുകളോ കേടുകളോ എഴുതിവയ്ക്കുക. പിന്നീട് തർക്കം ഒഴിവാക്കാം."],
+'Give out':["Saves the trip and marks the car as OUT.","ട്രിപ്പ് സേവ് ചെയ്ത് കാർ OUT ആയി രേഖപ്പെടുത്തും."],
+'Give out now':["Starts a trip for this booking and fills in the customer details.","ഈ ബുക്കിങ്ങിന് ട്രിപ്പ് തുടങ്ങും, ഉപഭോക്താവിൻ്റെ വിവരങ്ങൾ തനിയെ നിറയും."],
+'Booked for this car':["Advance bookings already made for this car.","ഈ കാറിന് മുൻകൂർ എടുത്തിട്ടുള്ള ബുക്കിങ്ങുകൾ."],
+'Out since':["When the car left.","കാർ പുറത്തു പോയ സമയം."],
+'Rent / deposit':["The rent and the deposit agreed for this trip.","ഈ ട്രിപ്പിന് തീരുമാനിച്ച വാടകയും ഡെപ്പോസിറ്റും."],
+'Km out':["The odometer reading when the car left.","കാർ പോകുമ്പോഴുള്ള ഓഡോമീറ്റർ റീഡിങ്."],
+'Car came back':["Record the car coming back from the customer.","ഉപഭോക്താവിൽ നിന്ന് കാർ തിരിച്ചു വന്നത് രേഖപ്പെടുത്തുക."],
+'Returned at':["The date and time the car came back.","കാർ തിരിച്ചു വന്ന തീയതിയും സമയവും."],
+'Rent received (₹)':["The rent you actually collected. It is counted as income in Accounts.","നിങ്ങൾക്ക് കിട്ടിയ വാടക. Accounts ൽ വരുമാനമായി കണക്കാക്കും."],
+'Deposit returned':["Tick this when you have given the deposit back to the customer.","ഡെപ്പോസിറ്റ് ഉപഭോക്താവിന് മടക്കി കൊടുത്താൽ ഇത് ടിക് ചെയ്യുക."],
+'Condition on return':["Note any new damage or problems when the car comes back.","കാർ തിരിച്ചു വരുമ്പോൾ പുതിയ കേടോ പ്രശ്നമോ ഉണ്ടെങ്കിൽ എഴുതുക."],
+'Mark returned':["Closes the trip, adds the rent to your accounts and frees the car.","ട്രിപ്പ് അവസാനിപ്പിച്ച് വാടക കണക്കിൽ ചേർത്ത് കാർ ഒഴിവാക്കും."],
+'Next 14 days':["A calendar for the next two weeks. Red days the car is out, blue days it is booked, empty days it is free.","അടുത്ത രണ്ടാഴ്ചത്തെ കലണ്ടർ. ചുവപ്പ് ദിവസം കാർ പുറത്ത്, നീല ദിവസം ബുക്ക് ചെയ്തത്, ഒഴിഞ്ഞത് ഫ്രീ."],
+'legend':["Red: the car is out. Blue: the car is booked. Grey: the car is free.","ചുവപ്പ്: കാർ പുറത്താണ്. നീല: ബുക്ക് ചെയ്തിരിക്കുന്നു. ചാരനിറം: ഫ്രീ."],
+'New advance booking':["Reserve a car for a future date. The app warns you if it clashes with another booking or trip.","ഭാവിയിലെ ഒരു തീയതിക്ക് കാർ ബുക്ക് ചെയ്യുക. മറ്റൊരു ബുക്കിങ്ങുമായോ ട്രിപ്പുമായോ ക്ലാഷ് ആയാൽ അറിയിക്കും."],
+'Car':["Which car this is for.","ഏത് കാറിനാണ് എന്ന് തിരഞ്ഞെടുക്കുക."],
+'Customer':["The name of the customer who booked.","ബുക്ക് ചെയ്ത ഉപഭോക്താവിൻ്റെ പേര്."],
+'From':["The first day of the booking.","ബുക്കിങ്ങിൻ്റെ ആദ്യ ദിവസം."],
+'To':["The last day of the booking.","ബുക്കിങ്ങിൻ്റെ അവസാന ദിവസം."],
+'Advance (₹)':["Money the customer paid in advance to hold the car, in rupees.","കാർ ഉറപ്പിക്കാൻ ഉപഭോക്താവ് മുൻകൂർ തന്ന തുക, രൂപയിൽ."],
+'Save booking':["Saves this booking and blocks those days on the calendar.","ബുക്കിങ് സേവ് ചെയ്ത് ആ ദിവസങ്ങൾ കലണ്ടറിൽ ബ്ലോക്ക് ചെയ്യും."],
+'Upcoming bookings':["All future bookings. Tap the cross to cancel one.","ഭാവിയിലെ എല്ലാ ബുക്കിങ്ങുകളും. റദ്ദാക്കാൻ × അമർത്തുക."],
+'30 days':["Show figures for the last 30 days.","കഴിഞ്ഞ 30 ദിവസത്തെ കണക്ക് കാണിക്കുക."],
+'6 months':["Show figures for the last 6 months.","കഴിഞ്ഞ 6 മാസത്തെ കണക്ക് കാണിക്കുക."],
+'All time':["Show figures since you started.","തുടങ്ങിയത് മുതലുള്ള മുഴുവൻ കണക്ക് കാണിക്കുക."],
+'Rent in':["Rent money received from customers.","ഉപഭോക്താക്കളിൽ നിന്ന് കിട്ടിയ വാടക."],
+'Spent':["Money spent on the cars: service, fuel, repairs and so on.","കാറുകൾക്കായി ചെലവാക്കിയ തുക: സർവീസ്, ഇന്ധനം, റിപ്പയർ തുടങ്ങിയവ."],
+'Profit':["Rent in minus money spent. Green is profit, red is loss.","കിട്ടിയ വാടകയിൽ നിന്ന് ചെലവ് കുറച്ചത്. പച്ച ലാഭം, ചുവപ്പ് നഷ്ടം."],
+'Profit by car':["Each car's earnings, spending and profit, best car first.","ഓരോ കാറിൻ്റെയും വരുമാനം, ചെലവ്, ലാഭം. ഏറ്റവും ലാഭമുള്ളത് ആദ്യം."],
+'Trips':["How many trips the car completed in this period.","ഈ കാലയളവിൽ കാർ എത്ര ട്രിപ്പ് പൂർത്തിയാക്കി."],
+'Km run':["Total kilometres driven, from the Km out and Km now entries.","ആകെ ഓടിയ കിലോമീറ്റർ (പോകുമ്പോഴും വരുമ്പോഴുമുള്ള റീഡിങ്ങിൽ നിന്ന്)."],
+'Add an expense':["Record money spent on a car so your profit is correct.","ലാഭം ശരിയായി കിട്ടാൻ കാറിന് ചെലവായ തുക രേഖപ്പെടുത്തുക."],
+'Type':["What the money was spent on: service, brake, tyre, fuel, insurance, repair or other.","എന്തിനാണ് ചെലവായത്: സർവീസ്, ബ്രേക്ക്, ടയർ, ഇന്ധനം, ഇൻഷുറൻസ്, റിപ്പയർ, മറ്റുള്ളവ."],
+'Amount (₹)':["How much was spent, in rupees.","എത്ര രൂപ ചെലവായി."],
+'Date':["The day you spent the money.","പണം ചെലവാക്കിയ ദിവസം."],
+'Note':["Optional. A short remark, such as the workshop name.","ഇഷ്ടമുണ്ടെങ്കിൽ മാത്രം. വർക്ക്ഷോപ്പിൻ്റെ പേര് പോലുള്ള ചെറിയ കുറിപ്പ്."],
+'Add expense':["Saves this expense against the car.","ഈ ചെലവ് കാറിൻ്റെ പേരിൽ സേവ് ചെയ്യും."],
+'Recent expenses':["Your latest expenses. Tap the cross to delete one.","ഏറ്റവും പുതിയ ചെലവുകൾ. മായ്ക്കാൻ × അമർത്തുക."],
+'Dates for each car':["Fill in each car's insurance and pollution expiry dates and the km for its next service.","ഓരോ കാറിൻ്റെയും ഇൻഷുറൻസ്, പൊല്യൂഷൻ കാലാവധി തീയതികളും അടുത്ത സർവീസിനുള്ള കിലോമീറ്ററും ഇവിടെ കൊടുക്കുക."],
+'Insurance expires':["The date the insurance ends. A reminder shows 15 days before.","ഇൻഷുറൻസ് തീരുന്ന തീയതി. 15 ദിവസം മുമ്പ് റിമൈൻഡർ കാണിക്കും."],
+'Pollution check expires':["The date the pollution certificate ends. A reminder shows 15 days before.","പൊല്യൂഷൻ സർട്ടിഫിക്കറ്റ് തീരുന്ന തീയതി. 15 ദിവസം മുമ്പ് റിമൈൻഡർ കാണിക്കും."],
+'Next service at (km)':["The odometer reading when the next service is due. A reminder shows 1,000 km before.","അടുത്ത സർവീസ് വേണ്ട ഓഡോമീറ്റർ റീഡിങ്. 1,000 km മുമ്പ് റിമൈൻഡർ കാണിക്കും."],
+'Download backup':["Saves all your rental data as a file on your phone. Do this often.","നിങ്ങളുടെ റെൻ്റൽ ഡാറ്റ മുഴുവൻ ഫോണിൽ ഒരു ഫയലായി സേവ് ചെയ്യും. ഇടയ്ക്കിടെ ചെയ്യുക."],
+'Restore backup':["Loads a backup file you saved earlier. It replaces the current rental data.","മുമ്പ് സേവ് ചെയ്ത ബാക്കപ്പ് ഫയൽ തിരിച്ചെടുക്കും. ഇപ്പോഴുള്ള റെൻ്റൽ ഡാറ്റയ്ക്ക് പകരം വരും."],
+'Clear rental data':["Deletes all cars, trips, bookings, expenses and saved papers. Tap twice to confirm. This cannot be undone.","എല്ലാ കാറുകളും ട്രിപ്പുകളും ബുക്കിങ്ങുകളും ചെലവുകളും സേവ് ചെയ്ത പേപ്പറുകളും മായ്ക്കും. ഉറപ്പിക്കാൻ രണ്ടു തവണ അമർത്തണം. തിരിച്ചെടുക്കാൻ പറ്റില്ല."],
+'Documents':["Keep the papers for your cars and customers in one place: RC book, insurance, pollution certificate, driving licence, Aadhaar and more. Add a photo or PDF and open it any time.","കാറിൻ്റെയും ഉപഭോക്താക്കളുടെയും പേപ്പറുകൾ ഒരിടത്ത് സൂക്ഷിക്കാം: RC ബുക്ക്, ഇൻഷുറൻസ്, പൊല്യൂഷൻ, ലൈസൻസ്, ആധാർ തുടങ്ങിയവ. ഫോട്ടോയോ PDF ഓ ചേർത്താൽ എപ്പോൾ വേണമെങ്കിലും തുറന്ന് കാണാം."],
+'Add a paper':["Save a photo or PDF of a paper. It stays on this phone only and is never uploaded.","ഒരു പേപ്പറിൻ്റെ ഫോട്ടോയോ PDF ഓ സേവ് ചെയ്യാം. ഇത് ഈ ഫോണിൽ മാത്രമേ ഉണ്ടാകൂ, ഒരിടത്തും അപ്‌ലോഡ് ആകില്ല."],
+'Folder':["Which car the paper belongs to. Choose \"Customers and other papers\" for a customer's licence or Aadhaar.","പേപ്പർ ഏത് കാറിൻ്റേതാണ് എന്ന് തിരഞ്ഞെടുക്കുക. ഉപഭോക്താവിൻ്റെ ലൈസൻസ്, ആധാർ എന്നിവയ്ക്ക് \"Customers and other papers\" തിരഞ്ഞെടുക്കുക."],
+'Paper type':["What kind of paper it is, such as RC book, insurance, driving licence or Aadhaar.","ഏത് തരം പേപ്പറാണ് എന്ന് തിരഞ്ഞെടുക്കുക: RC ബുക്ക്, ഇൻഷുറൻസ്, ലൈസൻസ്, ആധാർ തുടങ്ങിയവ."],
+'Name or note':["Optional. For a customer's paper, write the customer's name so you can find it later.","ഇഷ്ടമുണ്ടെങ്കിൽ മാത്രം. ഉപഭോക്താവിൻ്റെ പേപ്പറാണെങ്കിൽ പിന്നീട് കണ്ടുപിടിക്കാൻ അവരുടെ പേര് എഴുതുക."],
+'Expires on (optional)':["The date this paper ends, for example insurance or pollution. The list shows amber 30 days before and red once it has expired.","ഈ പേപ്പറിൻ്റെ കാലാവധി തീരുന്ന തീയതി (ഇൻഷുറൻസ്, പൊല്യൂഷൻ തുടങ്ങിയവ). 30 ദിവസം മുമ്പ് മഞ്ഞയും കഴിഞ്ഞാൽ ചുവപ്പും കാണിക്കും."],
+'File (photo or PDF)':["Take a photo with the camera or pick a photo or PDF from your phone. Large photos are made smaller to save space.","ക്യാമറയിൽ ഫോട്ടോ എടുക്കുകയോ ഫോണിൽ നിന്ന് ഫോട്ടോ/PDF തിരഞ്ഞെടുക്കുകയോ ചെയ്യാം. വലിയ ഫോട്ടോകൾ സ്ഥലം ലാഭിക്കാൻ ചെറുതാക്കും."],
+'Save paper':["Saves the file in the chosen folder.","ഫയൽ തിരഞ്ഞെടുത്ത ഫോൾഡറിൽ സേവ് ചെയ്യും."]
+};
+var SEL = [
+ ['#rent .sec'],['#rent h3.rh0'],['#rent h4.rh'],['#rent label.f'],['#rent label.rl'],['#rent p.rl'],
+ ['#rent .rtile span',null,null,'tile:'],['#rent .atot span'],['#rent .acar div span',1],['#rent .kv span'],
+ ['#rent .chip[data-act]'],['#rent .btn'],['#rent .rchk label'],
+ ['#rent p.hint'],['#rent p.legend',null,'legend']
+];
+function norm(t){ return t.replace(/\s+/g,' ').replace(/\s*\(\d+\)\s*$/,'').replace(/₹[\d,]+\s*/,'').replace(/^\+\s*/,'').trim(); }
+function keyFor(el,pre,fixed){
+  if(fixed) return fixed;
+  var t = norm(el.firstChild && el.childNodes.length===1 ? el.textContent : el.textContent);
+  if(el.matches('#rent p.hint')){ return t.indexOf('Tap a car')===0 ? 'Tap a car' : null; }
+  if(pre && I[pre+t]) return pre+t;
+  return I[t] ? t : null;
+}
+function add(){
+  SEL.forEach(function(r){
+    var els = document.querySelectorAll(r[0]);
+    for(var i=0;i<els.length;i++){
+      var el = els[i]; if(el.hasAttribute('data-ib') || el.closest('.ibk-back')) continue;
+      var k = keyFor(el, r[3], r[2]); if(!k){ continue; }
+      if(r[1] && document.querySelector('[data-ibk="'+k.replace(/"/g,'')+'"]')) continue;
+      el.setAttribute('data-ib','1'); el.setAttribute('data-ibk',k);
+      var b = document.createElement('span'); b.className='ib'; b.setAttribute('role','button'); b.tabIndex=0;
+      b.setAttribute('aria-label','More about '+k.replace(/^tile:/,'')); b.setAttribute('data-k',k); b.textContent='i';
+      el.appendChild(b);
+    }
+  });
+}
+/* sheet */
+var back = document.createElement('div'); back.className='ibk-back';
+back.innerHTML = '<div class="ibk-sheet" role="dialog" aria-modal="true" aria-labelledby="ibkT"><button type="button" class="ibk-x" aria-label="Close">&times;</button><h4 id="ibkT"></h4><p id="ibkP"></p><div class="ibk-row"><button type="button" class="ibk-lang"></button><button type="button" class="ibk-close">Close</button></div></div>';
+document.body.appendChild(back);
+var T=back.querySelector('#ibkT'), P=back.querySelector('#ibkP'), L=back.querySelector('.ibk-lang'), cur=null, ml=false, opener=null;
+function paint(){ var d=I[cur]; P.textContent = ml ? d[1] : d[0]; P.setAttribute('lang', ml?'ml':'en'); L.textContent = ml ? 'View in English' : 'View in Malayalam'; }
+function open(k,from){ cur=k; ml=false; opener=from; T.textContent=k.replace(/^tile:/,'').replace(/^legend$/,'Calendar colours').replace(/^Tap a car$/,'Garage tiles'); paint(); back.classList.add('open'); L.focus(); }
+function close(){ back.classList.remove('open'); if(opener&&opener.focus) opener.focus(); }
+L.addEventListener('click',function(){ ml=!ml; paint(); });
+back.querySelector('.ibk-close').addEventListener('click',close);
+back.querySelector('.ibk-x').addEventListener('click',close);
+back.addEventListener('click',function(e){ if(e.target===back) close(); });
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape' && back.classList.contains('open')){ close(); return; }
+  if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('ib')){ e.preventDefault(); e.stopPropagation(); open(e.target.getAttribute('data-k'), e.target); }
+},true);
+document.addEventListener('click',function(e){
+  var t = e.target.closest && e.target.closest('.ib'); if(!t) return;
+  e.preventDefault(); e.stopPropagation(); open(t.getAttribute('data-k'), t);
+},true);
+var pend=false;
+function sched(){ if(pend) return; pend=true; requestAnimationFrame(function(){ pend=false; add(); }); }
+new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
+add();
+})();
+</script>
+</body>
+</html>
